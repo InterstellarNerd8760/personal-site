@@ -28,24 +28,57 @@ const BASELINE = {
 // Known families, newest first. Other repos in the org that publish
 // model.safetensors are discovered and added automatically.
 const KNOWN = [
-  { repo: `${ORG}/Bloom-Chat-0.2`, name: 'Chat 0.2 (experimental, old base)', kind: 'chat', size: '54M', approxMB: 229,
-    desc: 'Early assistant fine-tune on the first Bloom 0.2 base. It answers questions, often incorrectly.' },
-  { repo: `${ORG}/Bloom-Text-0.2`, name: 'Bloom 0.2 Text checkpoints', kind: 'text', size: '54M', approxMB: 229,
-    desc: 'Every Bloom 0.2 Text checkpoint as plain text completion: it continues whatever you write.' },
-  { repo: `${ORG}/Bloom-Text-0.1`, name: 'Bloom Text 0.1', kind: 'auto', size: '14M', approxMB: 65,
+  { repo: `${ORG}/Bloom-Chat-0.2`, name: 'Chat 0.2', kind: 'chat', size: '54M', approxMB: 229,
+    desc: 'Assistant fine-tune of Bloom Text 0.2. It answers questions, often incorrectly.' },
+  { repo: `${ORG}/Bloom-Text-0.2`, name: 'Text 0.2', kind: 'text', size: '54M', approxMB: 229,
+    desc: 'Base model. It continues whatever you write instead of answering.' },
+  { repo: `${ORG}/Bloom-Text-0.1`, name: 'Text 0.1', kind: 'auto', size: '14M', approxMB: 65,
     desc: 'The first 14M Bloom model. Small and fast, mostly story-like text.' }
 ];
 
-// The main model: the newest Bloom 0.2 Text checkpoint, talked to through a
-// short User:/Bloom: transcript since it is a base model, not a chat model.
-const MAIN_REPO = `${ORG}/Bloom-Text-0.2`;
-const MAIN_ID = 'bloom-0.2-text';
-const MAIN = { name: 'Bloom 0.2 Text', size: '54M',
-  desc: 'The newest Bloom checkpoint. It is still a small base model in training, so expect odd answers.' };
-const BLOOM_PREAMBLE = 'Bloom is a friendly assistant. Bloom answers each question in one or two clear sentences.\n\n' +
-  'User: What color is the sky?\nBloom: The sky looks blue because air scatters blue sunlight more than other colors.\n\n' +
-  'User: What do bees make?\nBloom: Bees make honey from the nectar of flowers.\n\n';
-const chatty = kind => kind === 'chat' || kind === 'bloom';
+const chatty = kind => kind === 'chat';
+
+function seriesVersion(m) {
+  const mm = `${m.repo || ''} ${m.name || ''}`.match(/(\d+)\.(\d+)/);
+  return mm ? +mm[1] * 1000 + +mm[2] : 0;
+}
+function seriesLabel(m) {
+  const mm = `${m.repo || ''} ${m.name || ''}`.match(/(\d+\.\d+)/);
+  return mm ? mm[1] : '';
+}
+function kindWord(m) { return m.kind === 'chat' ? 'Chat' : 'Text'; }
+function plainName(m) {
+  if (!m || m.id === 'baseline-001') return m ? (m.name || 'baseline-001') : 'Bloom';
+  const ver = seriesLabel(m);
+  return ver ? `${kindWord(m)} ${ver}` : (m.name || 'Bloom');
+}
+function revisionLabel(m) {
+  if (!m || m.id === 'baseline-001') return (m && m.versionLabel) || '';
+  if (m.rev === 'main') return 'Main';
+  if (m.rev && m.rev.startsWith('refs/pr/')) return 'PR #' + m.rev.slice(8);
+  return m.versionLabel || '';
+}
+function talkingToLabel(m) {
+  if (!m) return 'Talking to: Bloom';
+  if (m.id === 'baseline-001') return 'Talking to: baseline-001';
+  const rev = revisionLabel(m);
+  const hf = !rev ? '' : rev.startsWith('PR #') ? `HF ${rev}` : rev === 'Main' ? 'HF main' : rev;
+  return `Talking to: Bloom ${plainName(m)}${hf ? ' · ' + hf : ''}`;
+}
+function prNum(m) {
+  const r = m.rev || '';
+  return r.startsWith('refs/pr/') ? (+r.slice(8) || 0) : (r === 'main' ? -1 : 0);
+}
+// Newest chat checkpoint: higher series (0.3 > 0.2), then most recently updated, then higher PR.
+function pickNewestChat(list) {
+  const chats = list.filter(m => m.kind === 'chat');
+  if (!chats.length) return null;
+  return chats.slice().sort((a, b) =>
+    seriesVersion(b) - seriesVersion(a) ||
+    (Date.parse(b.updated) || 0) - (Date.parse(a.updated) || 0) ||
+    prNum(b) - prNum(a)
+  )[0];
+}
 
 const STARTERS = {
   chat: [
@@ -72,7 +105,7 @@ const els = {
   memory: $('[data-memory]'), economy: $('[data-economy]'), clearCache: $('[data-clear-cache]'),
   load: $('[data-load]'), loadText: $('[data-load-text]'), loadFill: $('[data-load-fill]'),
   thread: $('[data-thread]'), empty: $('[data-empty]'), starters: $('[data-starters]'), messages: $('[data-messages]'),
-  form: $('[data-form]'), input: $('[data-input]'), send: $('[data-send]'), note: $('[data-note]'), jump: $('[data-jump]')
+  form: $('[data-form]'), input: $('[data-input]'), send: $('[data-send]'), note: $('[data-note]'), talkingTo: $('[data-talking-to]'), jump: $('[data-jump]')
 };
 document.querySelectorAll('[data-home-link]').forEach(a => { a.href = CHAT_ROOT; });
 
@@ -131,6 +164,7 @@ try { backend = createBackend(); } catch (err) { console.error(err); }
 let families = [];         // [{ name, kind, size, desc, versions: [model] }]
 const models = new Map();  // id -> model
 let current = null;        // selected model
+let newest = null;         // newest chat model (default)
 let loaded = null;         // id of the model installed in the worker
 let ready = false, running = false, loadToken = 0;
 
@@ -196,92 +230,78 @@ async function discover() {
   const fams = repos.map(familyFromRepo).sort((a, b) => familyRank(b) - familyRank(a));
   const results = await Promise.all(fams.map(f => discoverFamily(f).catch(() => [])));
   const out = [];
-  fams.forEach((f, i) => { if (results[i].length) out.push({ ...f, versions: results[i], older: true }); });
-  out.push({ name: 'baseline-001', kind: 'text', size: '118.5K', desc: 'The original prototype. Kept for comparison; it produces mostly gibberish.', versions: [BASELINE], older: true });
-  // Bloom 0.2 Text = the most recently updated Text 0.2 checkpoint (main or an
-  // open PR), so a new training session shows up here on its own.
-  const text02 = out.find(f => f.repo === MAIN_REPO);
-  if (text02) {
-    const newest = text02.versions.slice().sort((a, b) => (Date.parse(b.updated) || 0) - (Date.parse(a.updated) || 0))[0];
-    const main = { ...newest, id: MAIN_ID, family: MAIN.name, name: MAIN.name, kind: 'bloom', latest: true,
-      versionLabel: newest.rev === 'main' ? 'Main' : newest.rev.replace('refs/pr/', 'PR #'), main: true };
-    main.meta = ['Newest checkpoint', main.versionLabel, newest.updated ? shortDate(newest.updated) : null].filter(Boolean).join(' · ');
-    out.unshift({ name: 'Bloom 0.2', kind: 'bloom', size: MAIN.size, desc: MAIN.desc, versions: [main], primary: true });
-  }
+  fams.forEach((f, i) => { if (results[i].length) out.push({ ...f, versions: results[i] }); });
+  out.push({ name: 'baseline-001', kind: 'text', size: '118.5K', desc: 'The original prototype. Kept for comparison; it produces mostly gibberish.', versions: [BASELINE] });
   return out;
 }
 
 /* ---------- model menu ---------- */
-const VISIBLE_VERSIONS = 3;
-const expanded = new Set();
-const kindLabel = kind => kind === 'chat' ? 'Chat' : kind === 'bloom' ? '' : kind === 'text' ? 'Text completion' : 'Text';
-let olderOpen = false;
+let allVersionsOpen = false;
+function addModelOption(parent, m, name, meta) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'model-option';
+  b.dataset.id = m.id; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(!!(current && current.id === m.id)));
+  if (current && current.id === m.id) b.setAttribute('aria-current', 'true');
+  const main = document.createElement('span'); main.className = 'opt-main';
+  const n = document.createElement('span'); n.className = 'opt-name'; n.textContent = name;
+  const metaEl = document.createElement('span'); metaEl.className = 'opt-meta'; metaEl.textContent = meta || '';
+  main.append(n, metaEl);
+  const tick = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tick.setAttribute('class', 'tick');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#i-check'); tick.append(use);
+  b.append(main, tick);
+  b.addEventListener('click', () => { closeMenus(); selectModel(m.id); });
+  parent.append(b);
+}
 function renderModelMenu() {
   els.modelMenu.replaceChildren();
-  const older = families.filter(f => f.older);
-  const showOlder = olderOpen || older.some(f => f.versions.some(v => current && current.id === v.id)) || !families.some(f => !f.older);
-  let olderBox = null;
-  for (const fam of families) {
-    if (fam.older && !olderBox) {
-      const t = document.createElement('button'); t.type = 'button'; t.className = 'model-older-toggle';
-      t.setAttribute('aria-expanded', String(showOlder));
-      const label = document.createElement('span');
-      const count = older.reduce((n, f) => n + f.versions.length, 0);
-      label.textContent = `Older versions · ${count}`;
-      const chev = document.createElement('span'); chev.className = 'chev'; chev.setAttribute('aria-hidden', 'true'); chev.textContent = showOlder ? '\u25B4' : '\u25BE';
-      t.append(label, chev);
-      t.addEventListener('click', () => { olderOpen = !showOlder; renderModelMenu(); els.modelMenu.querySelector('.model-older-toggle')?.focus(); });
-      els.modelMenu.append(t);
-      olderBox = document.createElement('div'); olderBox.className = 'model-older'; olderBox.hidden = !showOlder;
-      els.modelMenu.append(olderBox);
-    }
-    const g = document.createElement('div'); g.className = 'model-group'; 
-    const head = document.createElement('div'); head.className = 'model-group-title';
-    const s = document.createElement('strong'); s.textContent = fam.name;
-    const k = document.createElement('span'); k.textContent = [fam.size, kindLabel(fam.kind)].filter(Boolean).join(' · ');
-    head.append(s, k);
-    const d = document.createElement('p'); d.className = 'model-group-desc'; d.textContent = fam.desc;
-    g.setAttribute('aria-label', fam.name);
-    g.append(head, d);
-    const showAll = expanded.has(fam.name) || fam.versions.some((v, i) => i >= VISIBLE_VERSIONS && current && current.id === v.id);
-    fam.versions.forEach((m, vi) => {
-      if (vi >= VISIBLE_VERSIONS && !showAll) return;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'model-option'; 
-      b.dataset.id = m.id; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(!!(current && current.id === m.id)));
-      if (current && current.id === m.id) b.setAttribute('aria-current', 'true');
-      const main = document.createElement('span'); main.className = 'opt-main';
-      const n = document.createElement('span'); n.className = 'opt-name';
-      n.textContent = m.main ? m.name : m === BASELINE ? m.versionLabel : m.rev === 'main' ? 'Main' : m.rev.replace('refs/pr/', 'PR #');
-      if (m.latest && m !== BASELINE && !fam.older) { const t = document.createElement('span'); t.className = 'tag tag-latest'; t.textContent = 'latest'; n.append(t); }
-      if (!m.latest && m.rev && m.rev.startsWith('refs/pr/')) { const t = document.createElement('span'); t.className = 'tag tag-pr'; t.textContent = 'checkpoint'; n.append(t); }
-      const meta = document.createElement('span'); meta.className = 'opt-meta'; meta.textContent = m.meta || '';
-      main.append(n, meta);
-      const tick = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tick.setAttribute('class', 'tick');
-      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#i-check'); tick.append(use);
-      b.append(main, tick);
-      b.addEventListener('click', () => { closeMenus(); selectModel(m.id); });
-      g.append(b);
-    });
-    const hiddenCount = fam.versions.length - VISIBLE_VERSIONS;
-    if (hiddenCount > 0 && !showAll) {
-      const more = document.createElement('button'); more.type = 'button'; more.className = 'model-more';
-      more.textContent = `Show ${hiddenCount} earlier checkpoint${hiddenCount === 1 ? '' : 's'}`;
-      more.addEventListener('click', () => {
-        expanded.add(fam.name); renderModelMenu();
-        els.modelMenu.querySelectorAll('.model-option')[0] && [...els.modelMenu.querySelectorAll('.model-option')].find(o => o.dataset.id === fam.versions[VISIBLE_VERSIONS].id)?.focus();
-      });
-      g.append(more);
-    }
-    (fam.older ? olderBox : els.modelMenu).append(g);
+  const all = [];
+  families.forEach(f => f.versions.forEach(v => all.push(v)));
+  const newestId = newest && newest.id;
+  const others = all.filter(m => m.id !== newestId);
+  const currentInOthers = !!(current && others.some(m => m.id === current.id));
+  const showAll = allVersionsOpen || currentInOthers || !newest;
+
+  if (newest) {
+    const g = document.createElement('div'); g.className = 'model-group';
+    const meta = [revisionLabel(newest), newest.updated ? shortDate(newest.updated) : ''].filter(Boolean).join(' · ');
+    addModelOption(g, newest, `Bloom ${plainName(newest)} (newest)`, meta);
+    els.modelMenu.append(g);
   }
+
+  const t = document.createElement('button'); t.type = 'button'; t.className = 'model-older-toggle';
+  t.setAttribute('aria-expanded', String(showAll));
+  const label = document.createElement('span');
+  label.textContent = `All versions · ${others.length}`;
+  const chev = document.createElement('span'); chev.className = 'chev'; chev.setAttribute('aria-hidden', 'true'); chev.textContent = showAll ? '\u25B4' : '\u25BE';
+  t.append(label, chev);
+  t.addEventListener('click', () => { allVersionsOpen = !showAll; renderModelMenu(); els.modelMenu.querySelector('.model-older-toggle')?.focus(); });
+  els.modelMenu.append(t);
+
+  const box = document.createElement('div'); box.className = 'model-older'; box.hidden = !showAll;
+  others.slice().sort((a, b) =>
+    (b.kind === 'chat') - (a.kind === 'chat') ||
+    seriesVersion(b) - seriesVersion(a) ||
+    (Date.parse(b.updated) || 0) - (Date.parse(a.updated) || 0) ||
+    prNum(b) - prNum(a)
+  ).forEach(m => {
+    const name = [plainName(m), revisionLabel(m), m.updated ? shortDate(m.updated) : ''].filter(Boolean).join(' · ');
+    addModelOption(box, m, name, '');
+  });
+  els.modelMenu.append(box);
+
   const foot = document.createElement('p'); foot.className = 'model-menu-foot';
   foot.textContent = 'Models download once from Hugging Face and run on this device. The 54M models are about 229 MB.';
   els.modelMenu.append(foot);
 }
 function renderModelButton() {
-  els.modelName.textContent = current ? current.name : 'Bloom';
-  els.modelVersion.textContent = current ? (current === BASELINE || current.main ? '' : current.versionLabel) : '';
+  if (current) {
+    els.modelName.textContent = current === newest ? `Bloom ${plainName(current)}` : plainName(current);
+    els.modelVersion.textContent = current === newest ? 'newest' : revisionLabel(current);
+  } else {
+    els.modelName.textContent = 'Bloom';
+    els.modelVersion.textContent = '';
+  }
   els.modelDot.className = 'model-dot ' + (ready ? 'ready' : loadError ? 'error' : 'loading');
+  if (els.talkingTo) els.talkingTo.textContent = talkingToLabel(current);
 }
 
 /* ---------- loading ---------- */
@@ -451,20 +471,17 @@ els.jump.addEventListener('click', () => { stick = true; els.thread.scrollTo({ t
 /* ---------- generation ---------- */
 function buildPrompt(chat, upto, text) {
   if (!chatty(current.kind)) return text;
-  const bloom = current.kind === 'bloom';
-  const who = bloom ? 'Bloom' : 'Assistant';
-  const gap = bloom ? '\n\n' : '\n';
-  let prompt = `User: ${text}\n${who}:`;
+  let prompt = `User: ${text}\nAssistant:`;
   if (prefs.memory) {
     for (let i = upto - 1; i > 0; i--) {
       const bot = chat.messages[i], user = chat.messages[i - 1];
       if (bot.role !== 'bot' || user.role !== 'user' || bot.kind !== current.kind || !bot.text) { i--; continue; }
-      const pair = `User: ${user.text}\n${who}: ${bot.text}${gap}`;
+      const pair = `User: ${user.text}\nAssistant: ${bot.text}\n`;
       if (pair.length + prompt.length > MEMORY_CHARS) break;
       prompt = pair + prompt; i--;
     }
   }
-  return bloom ? BLOOM_PREAMBLE + prompt : prompt;
+  return prompt;
 }
 function syncControls() {
   const hasText = els.input.value.trim().length > 0;
@@ -495,7 +512,7 @@ async function runGeneration(chat, botIndex, userText) {
   const chatMode = chatty(current.kind);
   try {
     const res = await backend.generate({
-      prompt: buildPrompt(chat, botIndex - 1, userText), chat: chatMode, stopAtBlankLine: current.kind === 'bloom',
+      prompt: buildPrompt(chat, botIndex - 1, userText), chat: chatMode,
       temp: Number(prefs.temp), limit: Number(prefs.length), economy: !!prefs.economy
     }, ev => {
       const t = chatMode ? ev.text.replace(/^\s+/, '') : ev.text;
@@ -528,7 +545,7 @@ async function submit() {
   }
   els.input.value = ''; autosize();
   chat.messages.push({ role: 'user', text });
-  chat.messages.push({ role: 'bot', text: '', pending: true, modelId: current.id, modelName: current.name, modelVersion: current === BASELINE ? '' : current.versionLabel, kind: current.kind });
+  chat.messages.push({ role: 'bot', text: '', pending: true, modelId: current.id, modelName: 'Bloom ' + plainName(current), modelVersion: revisionLabel(current), kind: current.kind });
   chat.updated = Date.now(); saveStore();
   renderHistory();
   els.empty.hidden = true;
@@ -543,7 +560,7 @@ async function regenerate() {
   const i = chat.messages.length - 1;
   if (i < 1 || chat.messages[i].role !== 'bot') return;
   const userText = chat.messages[i - 1].text;
-  chat.messages[i] = { role: 'bot', text: '', pending: true, modelId: current.id, modelName: current.name, modelVersion: current === BASELINE ? '' : current.versionLabel, kind: current.kind };
+  chat.messages[i] = { role: 'bot', text: '', pending: true, modelId: current.id, modelName: 'Bloom ' + plainName(current), modelVersion: revisionLabel(current), kind: current.kind };
   const old = els.messages.children[i];
   old.replaceWith(messageNode(chat.messages[i], i, chat).wrap);
   await runGeneration(chat, i, userText);
@@ -627,11 +644,12 @@ async function start() {
   catch { families = [{ name: 'baseline-001', kind: 'text', size: '118.5K', desc: '', versions: [BASELINE] }]; }
   models.clear();
   families.forEach(f => f.versions.forEach(v => models.set(v.id, v)));
+  newest = pickNewestChat([...models.values()]);
   const params = new URLSearchParams(location.search);
   const wanted = params.get('model');
-  const pick = (wanted && [...models.values()].find(m => m.id === wanted || m.name.toLowerCase().replace(/\s+/g, '-') === wanted.toLowerCase()))
-    || models.get(MAIN_ID) || families[0].versions[0];
-  // Newest model is always the default; ?model= picks another (for links).
+  const pick = (wanted && [...models.values()].find(m => m.id === wanted || m.name.toLowerCase().replace(/\s+/g, '-') === wanted.toLowerCase() || plainName(m).toLowerCase().replace(/\s+/g, '-') === wanted.toLowerCase()))
+    || newest || families[0].versions[0] || BASELINE;
+  // Newest chat model is always the default; ?model= picks another (for links).
   selectModel(pick.id);
 }
 start();

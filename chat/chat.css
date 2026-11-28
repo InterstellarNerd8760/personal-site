@@ -238,6 +238,7 @@ svg { width: 1.15rem; height: 1.15rem; flex: none; }
 .send:disabled { background: var(--surface-2); color: var(--text-3); cursor: not-allowed; }
 .send.stop { background: var(--white); color: var(--bg); }
 .send svg { width: 1.2rem; height: 1.2rem; }
+.talking-to { max-width: var(--col); margin: 0 auto .4rem; text-align: center; font: .72rem/1.4 var(--mono); color: var(--text-2); }
 .composer-note { max-width: var(--col); margin: .45rem auto 0; text-align: center; font: .66rem/1.4 var(--mono); color: var(--text-3); }
 .jump {
   position: absolute; left: 50%; top: -2.6rem; transform: translateX(-50%); display: grid; place-items: center;
