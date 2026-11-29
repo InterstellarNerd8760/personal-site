@@ -1,12 +1,16 @@
 // Bloom chat: a full-screen chat client for every published Centauri Bloom
 // model. Inference runs in a web worker on the visitor's device; chats are
-// stored only in localStorage.
+// stored only in localStorage. Anonymous thumbs-up / thumbs-down ratings
+// can also be sent to /api/bloom-ratings when that endpoint is configured.
 import { hasWeightFile, pickWeightFile, WEIGHTS_FILE } from '/projects/centauri-bloom/inference.js?v=11';
 
 const HF = 'https://huggingface.co';
 const ORG = 'Centauri-Bloom';
 const STORE_KEY = 'bloom-chat-v1';
 const PREF_KEY = 'bloom-chat-prefs-v1';
+const SESSION_KEY = 'bloom-chat-session-v1';
+const RATINGS_KEY = 'bloom-chat-ratings-v1';
+const RATINGS_API = '/api/bloom-ratings';
 const MAX_CHATS = 60;
 const MEMORY_CHARS = 1400;
 const CHAT_ROOT = location.hostname.startsWith('chat.') ? '/' : '/chat/';
@@ -105,7 +109,7 @@ const els = {
   memory: $('[data-memory]'), economy: $('[data-economy]'), clearCache: $('[data-clear-cache]'),
   load: $('[data-load]'), loadText: $('[data-load-text]'), loadFill: $('[data-load-fill]'),
   thread: $('[data-thread]'), empty: $('[data-empty]'), starters: $('[data-starters]'), messages: $('[data-messages]'),
-  form: $('[data-form]'), input: $('[data-input]'), send: $('[data-send]'), note: $('[data-note]'), talkingTo: $('[data-talking-to]'), jump: $('[data-jump]')
+  form: $('[data-form]'), input: $('[data-input]'), send: $('[data-send]'), note: $('[data-note]'), talkingTo: $('[data-talking-to]'), jump: $('[data-jump]'), downloadRatings: $('[data-download-ratings]')
 };
 document.querySelectorAll('[data-home-link]').forEach(a => { a.href = CHAT_ROOT; });
 
@@ -123,6 +127,238 @@ function saveStore() {
 function savePrefs() { writeJSON(PREF_KEY, prefs); }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function activeChat() { return store.chats.find(c => c.id === store.activeId) || null; }
+
+function sessionId() {
+  let id = null;
+  try { id = localStorage.getItem(SESSION_KEY); } catch { /* private mode */ }
+  if (id && /^[A-Za-z0-9_-]{8,64}$/.test(id)) return id;
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  id = 's' + [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+  try { localStorage.setItem(SESSION_KEY, id); } catch { /* quota or private mode */ }
+  return id;
+}
+function ratingLog() { return readJSON(RATINGS_KEY, []); }
+function rememberRating(rec) {
+  if (!rec || !rec.id) return;
+  const rows = ratingLog().filter(r => r.id !== rec.id);
+  rows.push(rec);
+  writeJSON(RATINGS_KEY, rows.slice(-2000));
+}
+function botDraft() {
+  return {
+    role: 'bot', text: '', pending: true,
+    modelId: current.id, modelName: 'Bloom ' + plainName(current),
+    modelVersion: revisionLabel(current), kind: current.kind,
+    modelRepo: current.repo || null,
+    modelRev: current.rev || (current && current.id === 'baseline-001' ? 'baseline-001' : null),
+    modelSha: current.sha || current.expectedSha || null,
+    temp: Number(prefs.temp), maxLength: Number(prefs.length),
+    thumb: null, ratingId: 'thumb:' + uid()
+  };
+}
+function modelIdOf(msg) {
+  return (msg && msg.modelId) || (current && current.id) || '';
+}
+function botGroup(chat, index) {
+  let i = index;
+  while (i > 0 && chat.messages[i].role === 'bot') i--;
+  if (!chat.messages[i] || chat.messages[i].role !== 'user') return { userIndex: -1, bots: [index] };
+  const userIndex = i;
+  const bots = [];
+  for (let j = userIndex + 1; j < chat.messages.length; j++) {
+    if (chat.messages[j].role !== 'bot') break;
+    bots.push(j);
+  }
+  return { userIndex, bots };
+}
+function pairFromGroup(chat, index) {
+  const { userIndex, bots } = botGroup(chat, index);
+  if (userIndex < 0 || !bots.length) return null;
+  const user = chat.messages[userIndex];
+  const human = (user.humanAnswer || '').trim() || null;
+  const msgs = bots.map(i => chat.messages[i]).filter(m => m.thumb && (m.text || '').trim());
+  const seen = new Set();
+  const distinct = [];
+  for (const m of msgs) {
+    const k = m.text.replace(/\s+/g, ' ').trim();
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    distinct.push(m);
+  }
+  if (distinct.length === 1 && distinct[0].thumb === 'down' && human) {
+    const a = distinct[0];
+    return {
+      id: 'pair:' + (a.ratingId || 'a') + ':human',
+      kind: 'pair',
+      session_id: sessionId(),
+      rated_at: new Date().toISOString(),
+      source: 'chat_playground',
+      model_id: modelIdOf(a),
+      parent_repo: a.modelRepo || null,
+      parent_revision: a.modelRev || null,
+      parent_sha: a.modelSha || null,
+      prompt: user.text,
+      label: 'both_bad', chosen: null, rejected: null, a: a.text, b: null,
+      left: 'a', right: 'b', winner: null,
+      task_type: 'chat_playground',
+      temperature: a.temp ?? null,
+      max_length: a.maxLength ?? null,
+      human_answer: human
+    };
+  }
+  if (distinct.length < 2) return null;
+  const a = distinct[0], b = distinct[1];
+  const aUp = a.thumb === 'up', bUp = b.thumb === 'up';
+  const aDown = a.thumb === 'down', bDown = b.thumb === 'down';
+  let label, chosen, rejected, winner;
+  if (aUp && bDown && !bUp) { label = 'A'; chosen = a.text; rejected = b.text; winner = 'a'; }
+  else if (bUp && aDown && !aUp) { label = 'B'; chosen = b.text; rejected = a.text; winner = 'b'; }
+  else if (aDown && bDown && !aUp && !bUp) { label = 'both_bad'; chosen = null; rejected = null; winner = null; }
+  else if (aUp && bUp && !aDown && !bDown) { label = 'tie'; chosen = null; rejected = null; winner = null; }
+  else return null;
+  return {
+    id: 'pair:' + (a.ratingId || 'a') + ':' + (b.ratingId || 'b'),
+    kind: 'pair',
+    session_id: sessionId(),
+    rated_at: new Date().toISOString(),
+    source: 'chat_playground',
+    model_id: modelIdOf(b),
+    parent_repo: b.modelRepo || a.modelRepo || null,
+    parent_revision: b.modelRev || a.modelRev || null,
+    parent_sha: b.modelSha || a.modelSha || null,
+    prompt: user.text,
+    label, chosen, rejected, a: a.text, b: b.text,
+    left: 'a', right: 'b', winner,
+    task_type: 'chat_playground',
+    temperature: b.temp ?? a.temp ?? null,
+    max_length: b.maxLength ?? a.maxLength ?? null,
+    human_answer: label === 'both_bad' ? human : null
+  };
+}
+function thumbPayload(chat, index) {
+  const msg = chat.messages[index];
+  const { userIndex } = botGroup(chat, index);
+  const prompt = userIndex >= 0 ? chat.messages[userIndex].text : '';
+  return {
+    id: msg.ratingId || ('thumb:' + chat.id + ':' + index),
+    kind: 'thumb',
+    session_id: sessionId(),
+    rated_at: new Date().toISOString(),
+    source: 'chat_playground',
+    model_id: modelIdOf(msg),
+    parent_repo: msg.modelRepo || null,
+    parent_revision: msg.modelRev || null,
+    parent_sha: msg.modelSha || null,
+    prompt,
+    response: msg.text,
+    thumb: msg.thumb,
+    temperature: msg.temp ?? Number(prefs.temp),
+    max_length: msg.maxLength ?? Number(prefs.length),
+    task_type: 'chat_playground',
+    human_answer: (userIndex >= 0 && chat.messages[userIndex].humanAnswer) || null
+  };
+}
+function postRating(rec) {
+  return fetch(RATINGS_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(rec),
+    keepalive: true
+  }).then(r => r.json().catch(() => ({}))).catch(() => ({ saved: false }));
+}
+async function rateMessage(chat, index, thumb) {
+  const msg = chat.messages[index];
+  if (!msg || msg.role !== 'bot' || msg.pending) return;
+  msg.thumb = msg.thumb === thumb ? null : thumb;
+  if (!msg.ratingId) msg.ratingId = 'thumb:' + uid();
+  chat.updated = Date.now();
+  saveStore();
+  const node = els.messages.children[index];
+  if (node) fillMeta(node.querySelector('.meta'), msg, index, chat);
+  if (!msg.thumb) return;
+  const event = thumbPayload(chat, index);
+  rememberRating(event);
+  postRating(event);
+  const pair = pairFromGroup(chat, index);
+  if (pair) { rememberRating(pair); postRating(pair); }
+}
+function saveBetterAnswer(chat, index, text) {
+  const { userIndex } = botGroup(chat, index);
+  if (userIndex < 0) return;
+  const human = String(text || '').trim();
+  if (!human) return;
+  chat.messages[userIndex].humanAnswer = human.slice(0, 8000);
+  chat.updated = Date.now();
+  saveStore();
+  const pair = pairFromGroup(chat, index);
+  if (pair) { rememberRating(pair); postRating(pair); }
+  const node = els.messages.children[index];
+  if (node) fillMeta(node.querySelector('.meta'), chat.messages[index], index, chat);
+}
+function dpoLinesFromLog() {
+  const rows = ratingLog();
+  const pairs = rows.filter(r => r.kind === 'pair' && r.label);
+  const have = new Set(pairs.map(r => [r.session_id, r.model_id, r.prompt, r.a, r.b].join('\n')));
+  const thumbs = rows.filter(r => r.kind === 'thumb');
+  const groups = new Map();
+  for (const t of thumbs) {
+    const key = [t.session_id, t.model_id, t.prompt].join('\n');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(t);
+  }
+  // Reuse pairFromGroup-style synthesis from stored thumbs via a fake chat.
+  for (const group of groups.values()) {
+    const human = group.map(t => t.human_answer).find(s => typeof s === 'string' && s.trim()) || '';
+    if (group.length < 2 && !human) continue;
+    const chat = {
+      messages: [
+        { role: 'user', text: group[0].prompt, humanAnswer: human },
+        ...group.map(t => ({ role: 'bot', text: t.response, thumb: t.thumb, ratingId: t.id, modelId: t.model_id, modelRepo: t.parent_repo, modelRev: t.parent_revision, modelSha: t.parent_sha, temp: t.temperature, maxLength: t.max_length }))
+      ]
+    };
+    const pair = pairFromGroup(chat, 1);
+    if (!pair) continue;
+    const sig = [pair.session_id, pair.model_id, pair.prompt, pair.a, pair.b].join('\n');
+    if (have.has(sig)) continue;
+    have.add(sig);
+    pairs.push(pair);
+  }
+  return pairs.map(({ session_id, kind, thumb, response, ...row }) => {
+    const out = {
+      id: row.id, prompt: row.prompt, task_type: row.task_type || 'chat_playground',
+      label: row.label, left: row.left || 'a', right: row.right || 'b', winner: row.winner ?? null,
+      chosen: row.chosen ?? null, rejected: row.rejected ?? null, a: row.a, b: row.b,
+      parent_sha: row.parent_sha || null, parent_repo: row.parent_repo || null,
+      parent_revision: row.parent_revision || null, rated_at: row.rated_at,
+      source: row.source || 'chat_playground', temperature: row.temperature ?? row.temp ?? null,
+      max_length: row.max_length ?? row.maxLength ?? null, model_id: row.model_id,
+      human_answer: row.human_answer || null
+    };
+    return out;
+  });
+}
+function downloadRatings() {
+  const pairs = dpoLinesFromLog();
+  const raw = ratingLog();
+  const lines = pairs.length ? pairs : raw;
+  if (!lines.length) {
+    if (els.downloadRatings) els.downloadRatings.textContent = 'No ratings yet';
+    setTimeout(() => { if (els.downloadRatings) els.downloadRatings.textContent = 'Download my ratings'; }, 2000);
+    return;
+  }
+  const blob = new Blob(lines.map(r => JSON.stringify(r) + '\n'), { type: 'application/x-ndjson' });
+  const a = document.createElement('a');
+  const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bloom-ratings-' + stamp + '.jsonl';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  if (els.downloadRatings) {
+    els.downloadRatings.textContent = 'Downloaded ' + lines.length + (pairs.length ? ' pairs' : ' ratings');
+    setTimeout(() => { els.downloadRatings.textContent = 'Download my ratings'; }, 2200);
+  }
+}
 
 /* ---------- worker ---------- */
 function createBackend() {
@@ -433,14 +669,58 @@ function fillMeta(meta, msg, index, chat) {
     try { await navigator.clipboard.writeText(msg.text); copy.lastChild.textContent = 'Copied'; setTimeout(() => { copy.lastChild.textContent = 'Copy'; }, 1400); } catch { /* clipboard blocked */ }
   });
   meta.append(copy);
-  if (chat && index === chat.messages.length - 1) {
-    const again = document.createElement('button'); again.type = 'button'; again.className = 'act'; again.append(icon('i-retry'), document.createTextNode('Retry'));
-    again.addEventListener('click', () => regenerate());
+  if (chat) {
+    const addRate = (thumb, name, label, iconName) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'act ' + name + (msg.thumb === thumb ? ' on' : '');
+      b.setAttribute('aria-label', label);
+      b.setAttribute('aria-pressed', String(msg.thumb === thumb));
+      b.append(icon(iconName));
+      b.addEventListener('click', () => rateMessage(chat, index, thumb));
+      meta.append(b);
+      return b;
+    };
+    addRate('up', 'up', 'Thumbs up, good reply', 'i-thumb-up');
+    addRate('down', 'down', 'Thumbs down, poor reply', 'i-thumb-down');
+  }
+  const last = chat && index === chat.messages.length - 1;
+  if (last) {
+    const rated = !!msg.thumb;
+    const again = document.createElement('button'); again.type = 'button'; again.className = 'act';
+    again.append(icon('i-retry'), document.createTextNode(rated ? 'Try another' : 'Retry'));
+    again.addEventListener('click', () => rated ? addAlternative(index) : regenerate());
     again.disabled = !ready || running;
     meta.append(again);
   }
   if (msg.stats) {
     const s = document.createElement('span'); s.className = msg.stopped ? 'stopped' : ''; s.textContent = msg.stats; meta.append(s);
+  }
+  if (msg.thumb === 'down' && last && chat) {
+    const { userIndex, bots } = botGroup(chat, index);
+    const downs = bots.filter(i => chat.messages[i].thumb === 'down').length;
+    const human = userIndex >= 0 ? (chat.messages[userIndex].humanAnswer || '') : '';
+    const note = document.createElement('span'); note.className = 'rate-note';
+    note.textContent = downs >= 2
+      ? 'Both replies were poor. You can write a better answer for training.'
+      : 'Want a better reply? Try another, then rate that one too. Or write a better answer.';
+    meta.append(note);
+    const form = document.createElement('form'); form.className = 'better-answer';
+    form.addEventListener('submit', e => { e.preventDefault(); saveBetterAnswer(chat, index, box.value); });
+    const box = document.createElement('textarea');
+    box.rows = 2;
+    box.maxLength = 8000;
+    box.placeholder = 'A better answer (optional, used for training)';
+    box.setAttribute('aria-label', 'A better answer for training');
+    box.value = human;
+    const save = document.createElement('button'); save.type = 'submit'; save.className = 'text-btn';
+    save.textContent = human ? 'Update better answer' : 'Save better answer';
+    form.append(box, save);
+    if (human) {
+      const saved = document.createElement('span'); saved.className = 'rate-note'; saved.textContent = 'Saved a better answer for this question.';
+      form.append(saved);
+    }
+    meta.append(form);
   }
 }
 function renderThread() {
@@ -492,7 +772,7 @@ function syncControls() {
   els.modelButton.disabled = running;
   els.starters.querySelectorAll('button').forEach(b => { b.disabled = !ready; });
   document.querySelectorAll('[data-new-chat]').forEach(b => { b.disabled = running; });
-  els.messages.querySelectorAll('.meta .act:last-of-type').forEach(b => { if (b.textContent === 'Retry') b.disabled = !ready || running; });
+  els.messages.querySelectorAll('.meta .act').forEach(b => { if (b.textContent === 'Retry' || b.textContent === 'Try another') b.disabled = !ready || running; });
 }
 function newChat() {
   if (running) return;
@@ -545,7 +825,7 @@ async function submit() {
   }
   els.input.value = ''; autosize();
   chat.messages.push({ role: 'user', text });
-  chat.messages.push({ role: 'bot', text: '', pending: true, modelId: current.id, modelName: 'Bloom ' + plainName(current), modelVersion: revisionLabel(current), kind: current.kind });
+  chat.messages.push(botDraft());
   chat.updated = Date.now(); saveStore();
   renderHistory();
   els.empty.hidden = true;
@@ -559,11 +839,33 @@ async function regenerate() {
   if (!chat || running || !ready) return;
   const i = chat.messages.length - 1;
   if (i < 1 || chat.messages[i].role !== 'bot') return;
-  const userText = chat.messages[i - 1].text;
-  chat.messages[i] = { role: 'bot', text: '', pending: true, modelId: current.id, modelName: 'Bloom ' + plainName(current), modelVersion: revisionLabel(current), kind: current.kind };
-  const old = els.messages.children[i];
-  old.replaceWith(messageNode(chat.messages[i], i, chat).wrap);
+  if (chat.messages[i].thumb) { await addAlternative(i); return; }
+  const { userIndex } = botGroup(chat, i);
+  if (userIndex < 0) return;
+  const userText = chat.messages[userIndex].text;
+  chat.messages[i] = botDraft();
+  const oldNode = els.messages.children[i];
+  oldNode.replaceWith(messageNode(chat.messages[i], i, chat).wrap);
   await runGeneration(chat, i, userText);
+}
+async function addAlternative(fromIndex) {
+  const chat = activeChat();
+  if (!chat || running || !ready) return;
+  const index = fromIndex == null ? chat.messages.length - 1 : fromIndex;
+  if (index < 1 || chat.messages[index].role !== 'bot') return;
+  const { userIndex, bots } = botGroup(chat, index);
+  if (userIndex < 0) return;
+  const userText = chat.messages[userIndex].text;
+  const insertAt = bots[bots.length - 1] + 1;
+  chat.messages.splice(insertAt, 0, botDraft());
+  chat.updated = Date.now(); saveStore();
+  const wrap = messageNode(chat.messages[insertAt], insertAt, chat).wrap;
+  const ref = els.messages.children[insertAt];
+  if (ref) els.messages.insertBefore(wrap, ref);
+  else els.messages.append(wrap);
+  scrollToBottom(true);
+  await runGeneration(chat, insertAt, userText);
+  renderThread();
 }
 
 /* ---------- composer ---------- */
@@ -584,6 +886,7 @@ els.form.addEventListener('submit', e => {
   submit();
 });
 document.querySelectorAll('[data-new-chat]').forEach(b => b.addEventListener('click', newChat));
+if (els.downloadRatings) els.downloadRatings.addEventListener('click', downloadRatings);
 
 /* ---------- menus, drawer, settings ---------- */
 function closeMenus() {
