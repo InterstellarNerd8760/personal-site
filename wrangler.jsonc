@@ -2,15 +2,9 @@
  * Config for the existing `personal-site` Worker (westonrosch.com,
  * www.westonrosch.com, chat.westonrosch.com).
  *
- * DO NOT deploy until Weston has approved storage and these resources exist:
- *   1. D1 database named bloom-ratings  (wrangler d1 create bloom-ratings)
- *   2. Replace the placeholder database_id below with the real UUID
- *   3. Apply migrations: wrangler d1 migrations apply bloom-ratings --remote
- *   4. Worker secret RATINGS_EXPORT_SECRET (wrangler secret put RATINGS_EXPORT_SECRET)
- *
- * The zero UUID is intentional so Wrangler will not auto-provision a database
- * if this file is deployed by accident. Local `wrangler dev` still works
- * against a local SQLite file.
+ * D1 database bloom-ratings is created (id below). Apply or confirm remote
+ * migrations before a production deploy, and set Worker secret
+ * RATINGS_EXPORT_SECRET on personal-site (never commit it).
  */
 {
   "name": "personal-site",
@@ -28,7 +22,7 @@
     {
       "binding": "BLOOM_RATINGS",
       "database_name": "bloom-ratings",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "71492316-2e52-424c-9646-0108838bf42c",
       "migrations_dir": "workers/migrations"
     }
   ]
