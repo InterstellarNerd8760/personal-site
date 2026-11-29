@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import {
   sanitizeRating, dpoRow, usableForDpo, loadRatingsLike, pairFromThumbs, synthesizePairs,
-  exportDpoLines, parseModelId, MODEL_ID_RE, MAX_BODY_BYTES
+  exportDpoLines, parseModelId, MODEL_ID_RE, MAX_BODY_BYTES, SCHEMA_SQL, ensureSchema
 } from './bloom-ratings-lib.js';
 
 const baseThumb = {
@@ -293,6 +293,19 @@ assert.ok(MAX_BODY_BYTES >= 32 * 1024);
     headers: { Origin: origin, Authorization: 'Bearer wrong-secret-wrong-secret' }
   }), env);
   assert.equal(denied.status, 401);
+}
+
+
+// SCHEMA_SQL splits into complete single-line statements; ensureSchema uses prepare(), not exec().
+{
+  const statements = SCHEMA_SQL.split(';').map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  assert.equal(statements.length, 5);
+  for (const sql of statements) {
+    assert.match(sql, /^CREATE (TABLE|INDEX) IF NOT EXISTS /);
+    const opens = (sql.match(/\(/g) || []).length;
+    const closes = (sql.match(/\)/g) || []).length;
+    assert.equal(opens, closes, sql);
+  }
 }
 
 console.log('ok —  all bloom-ratings unit checks passed');

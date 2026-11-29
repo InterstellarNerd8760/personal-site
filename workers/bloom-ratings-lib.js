@@ -481,6 +481,19 @@ export function dayStamp(date = new Date()) {
   return date.toISOString().slice(0, 10);
 }
 
+// D1's exec() splits SQL on newlines, so a pretty-printed CREATE TABLE
+// throws D1_EXEC_ERROR / SQLITE_ERROR "incomplete input". Run each
+// statement through prepare() as a single line instead.
+export async function ensureSchema(db) {
+  const statements = SCHEMA_SQL
+    .split(';')
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  for (const sql of statements) {
+    await db.prepare(sql).run();
+  }
+}
+
 export function windowStart(now, size) {
   return Math.floor(now / size) * size;
 }
@@ -532,7 +545,7 @@ async function exportRatings(request, env, origin, url) {
   if (format !== 'dpo' && format !== 'raw') {
     return jsonResponse({ error: 'format must be dpo or raw.' }, 400, origin);
   }
-  await env.BLOOM_RATINGS.exec(SCHEMA_SQL);
+  await ensureSchema(env.BLOOM_RATINGS);
   const { results } = await env.BLOOM_RATINGS.prepare(
     'SELECT * FROM ratings ORDER BY rated_at ASC, id ASC'
   ).all();
@@ -617,7 +630,7 @@ async function acceptRating(request, env, origin) {
     return jsonResponse({ error: 'Ratings storage is not bound yet.', saved: false }, 503, origin);
   }
 
-  await env.BLOOM_RATINGS.exec(SCHEMA_SQL);
+  await ensureSchema(env.BLOOM_RATINGS);
   const limited = await enforceRateLimit(request, env, record.session_id);
   if (limited) return limited;
 
