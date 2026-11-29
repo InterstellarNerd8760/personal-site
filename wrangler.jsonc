@@ -1,0 +1,29 @@
+/**
+ * Config for the existing `personal-site` Worker (westonrosch.com,
+ * www.westonrosch.com, chat.westonrosch.com).
+ *
+ * D1 database bloom-ratings is created (id below). Apply or confirm remote
+ * migrations before a production deploy, and set Worker secret
+ * RATINGS_EXPORT_SECRET on personal-site (never commit it).
+ */
+{
+  "name": "personal-site",
+  "main": "workers/bloom-ratings.js",
+  "compatibility_date": "2026-11-27",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "BLOOM_RATINGS",
+      "database_name": "bloom-ratings",
+      "database_id": "71492316-2e52-424c-9646-0108838bf42c",
+      "migrations_dir": "workers/migrations"
+    }
+  ]
+}

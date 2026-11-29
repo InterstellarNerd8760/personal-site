@@ -14,6 +14,11 @@ Deployed by **Cloudflare Workers Builds** from the `main` branch: every push to 
 
 The custom domain `chat.westonrosch.com` is attached to this site's Worker in Cloudflare (Workers & Pages → Settings → Domains & Routes). The homepage (`index.html`) includes an early redirect: if the hostname is `chat.westonrosch.com` and the path is `/`, it replaces the location with `/chat/` and keeps the query string and hash. Asset paths are already absolute, so no URL rewrite rule is required.
 
+
+## Bloom chat ratings
+
+The chat playground can collect anonymous thumbs-up / thumbs-down ratings for DPO training. See [`workers/BLOOM-RATINGS.md`](workers/BLOOM-RATINGS.md) for the schema, storage options, and the Cloudflare resources that must be created (none are created automatically) before a production deploy. Until then, ratings stay in the browser and can be downloaded as JSONL.
+
 ## Checks
 
 Before merging, validate the HTML and check links:

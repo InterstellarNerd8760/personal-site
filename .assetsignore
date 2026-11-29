@@ -1,0 +1,16 @@
+.git
+.gitignore
+.assetsignore
+.gitattributes
+.wrangler
+.dev.vars
+.env
+.env.*
+node_modules
+package.json
+package-lock.json
+wrangler.jsonc
+wrangler.toml
+workers
+tools/__pycache__
+tools/export_bloom_ratings.js
