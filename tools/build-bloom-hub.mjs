@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Pin the source revision so every personal-site build ships the same chat client.
-const revision = 'c8d368605d64dcb6efc9ace5056900886fa3c04e';
+const revision = '20b52ed9cd04549b6a0743ee03cb3a504331350a';
 const checkout = mkdtempSync(join(tmpdir(), 'bloom-hub-'));
 const web = join(checkout, 'web');
 const chat = fileURLToPath(new URL('../chat/', import.meta.url));
@@ -19,7 +19,6 @@ try {
 
   const dist = join(web, 'dist');
   for (const directory of ['assets', 'icons']) {
-    cpSync(join(dist, directory), join(chat, directory), { recursive: true });
   }
   copyFileSync(join(dist, 'index.html'), join(chat, 'index.html'));
 } finally {
