@@ -19,6 +19,7 @@ try {
 
   const dist = join(web, 'dist');
   for (const directory of ['assets', 'icons']) {
+    cpSync(join(dist, directory), join(chat, directory), { recursive: true });
   }
   copyFileSync(join(dist, 'index.html'), join(chat, 'index.html'));
 } finally {
