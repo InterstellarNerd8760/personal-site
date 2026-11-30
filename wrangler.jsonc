@@ -11,6 +11,7 @@
   "main": "workers/bloom-ratings.js",
   "compatibility_date": "2026-11-27",
   "observability": { "enabled": true },
+  "build": { "command": "node tools/build-bloom-hub.mjs" },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
