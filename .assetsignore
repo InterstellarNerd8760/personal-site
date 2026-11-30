@@ -14,3 +14,5 @@ wrangler.toml
 workers
 tools/__pycache__
 tools/export_bloom_ratings.js
+
+tools/build-bloom-hub.mjs
