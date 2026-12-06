@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Pin the source revision so every personal-site build ships the same chat client.
-const revision = 'b5e2e7d2e0d0bbc770fda9f31c9ff34be1f99eb3';
+const revision = 'fa2ce8197732bf6a3dbfc349cb6bcf6067d50414';
 const checkout = mkdtempSync(join(tmpdir(), 'bloom-hub-'));
 const web = join(checkout, 'web');
 const chat = fileURLToPath(new URL('../chat/', import.meta.url));
