@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q6MDTRSW0F"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q6MDTRSW0F');</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="Vault entry #5: a bigger Bloom model, Centauri Academy updates, and a Minecraft Hunger Games prototype, with a December 5–6 addendum.">
+  <title>Bigger Models, Bigger Arenas · Weston Rosch</title>
+  <meta name="author" content="Weston Rosch">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["BlogPosting","Article"],"headline":"Bigger Models, Bigger Arenas","description":"Vault entry #5: a bigger Bloom model, Centauri Academy updates, and a Minecraft Hunger Games prototype, with a December 5–6 addendum.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"Weston Rosch","url":"https://westonrosch.com/"},"publisher":{"@type":"Person","name":"Weston Rosch","url":"https://westonrosch.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://westonrosch.com/vault/week-5/"},"url":"https://westonrosch.com/vault/week-5/","image":{"@type":"ImageObject","url":"https://westonrosch.com/og/chat.png","width":1200,"height":630},"inLanguage":"en"}</script>
+  <link rel="canonical" href="https://westonrosch.com/vault/week-5/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://westonrosch.com/vault/week-5/">
+  <meta property="og:site_name" content="Weston Rosch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bigger Models, Bigger Arenas · Weston Rosch">
+  <meta property="og:description" content="Vault entry #5: a bigger Bloom model, Centauri Academy updates, and a Minecraft Hunger Games prototype, with a December 5–6 addendum.">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:modified_time" content="2026-12-06">
+  <meta property="article:author" content="Weston Rosch">
+  <meta property="og:image" content="https://westonrosch.com/og/chat.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bloom Hub chat interface">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@rosch_weston">
+  <meta name="twitter:creator" content="@rosch_weston">
+  <meta name="twitter:image:alt" content="Bloom Hub chat interface">
+  <meta name="twitter:title" content="Bigger Models, Bigger Arenas · Weston Rosch">
+  <meta name="twitter:description" content="Vault entry #5: a bigger Bloom model, Centauri Academy updates, and a Minecraft Hunger Games prototype, with a December 5–6 addendum.">
+  <meta name="twitter:image" content="https://westonrosch.com/og/chat.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="/">Weston Rosch</a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="https://moon.westonrosch.com">Moon</a>
+      <a href="/projects/">Projects</a>
+      <a href="/vault/">Vault</a>
+      <a href="/writing/">Writing</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/about/">About</a>
+    </nav>
+    <span class="callsign">KO6OGZ<small>amateur radio</small></span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="wrap">
+      <article class="entry prose">
+        <p class="kicker"><a href="/vault/">Vault</a></p>
+        <h1>Bigger Models, Bigger Arenas</h1>
+        <p class="entry-meta">Nov 28–Dec 4, 2026 · Entry #5</p>
+        <p class="entry-meta">Published <time datetime="2026-12-06">Dec 6, 2026</time> · Includes a Dec 5–6 addendum</p>
+        <p>This week I somehow ended up working on three completely different projects at once: training a new language model, rebuilding parts of Centauri Academy, and programming a Minecraft Hunger Games event with my friends. I also found out how my NASA Space Apps project did, and had quite a bit of schoolwork to get through.</p>
+        <h2>Centauri Bloom</h2>
+        <p>The biggest technical milestone was moving Bloom from the 50-million-parameter generation to <strong>Bloom Text 0.3</strong>, a roughly 98-million-parameter language model trained from scratch.</p>
+        <p>The new architecture has 12 transformer layers, 12 attention heads, a 1,024-token context window, and a 16,384-token vocabulary. I also worked on the training pipeline, tokenizer, dataset mixture, reproducible checkpoints, and Kaggle notebooks. The target is approximately two billion training tokens.</p>
+        <p>Training continued on Kaggle throughout the week. One of the newer checkpoints improved held-out bits per byte from 0.9575 to 0.9409 over the previous session. I also got an instruction-tuned version, <strong>Bloom Chat 0.3</strong>, onto Hugging Face and made it available through the chat website.</p>
+        <p>The other major change was Bloom Hub. Instead of just hosting my own models, the chat interface can now offer multiple Bloom versions, other browser-based models, and OpenRouter. I added better model switching, prompt editing, stopping and retrying responses, and model comparisons.</p>
+        <p>I also added thumbs-up/down feedback with optional corrections and a DPO-compatible export, although the entire feedback-to-training pipeline still needs validation before using real ratings for training.</p>
+        <p>Bloom is still very small and makes plenty of mistakes. But going from a 14M model to a 50M model and now a 100M-class model in just a few weeks has been pretty interesting. It's also made me realize how much of AI development isn't actually designing the architecture. It's managing data, compute, evaluations, and everything around the model.</p>
+        <h2>Centauri Academy</h2>
+        <p>I made another substantial set of changes to <a href="https://centauriacademy.app/">Centauri Academy</a>.</p>
+        <p>The biggest visible change is the new theme system: <strong>19 different themes</strong>, including Ocean, Mars, Luna, Forest, Terminal, Aviation, and others. Some are free, others unlock as users advance through the rank system, and four are reserved for Centauri+ when that launches.</p>
+        <p>Each theme has its own visual identity and background. I also added subtle animations and fixed an issue where the backgrounds weren't filling the screen properly on mobile.</p>
+        <p>Outside of the redesign, I simplified the homepage so visitors can start studying Technician questions in one click, improved dashboard navigation and accessibility, fixed several search-engine indexing details, expanded GROL study guidance, and updated the image people see when sharing the website.</p>
+        <p>I also started work on making Academy installable as a PWA and eventually a native iOS and Android app. Both have implementation branches, but neither is a finished production release.</p>
+        <p>The site looks substantially better than it did a week ago. The next problem is getting more people to use it and improving the path from anonymous studying to free accounts without putting registration in the way.</p>
+        <h2>Minecraft Hunger Games</h2>
+        <p>This was probably the most unexpected project of the week.</p>
+        <p>A group of friends and I are organizing a Minecraft Hunger Games event, with 24 players across 12 districts, hopefully during winter break. We're making it much more elaborate than an ordinary survival tournament.</p>
+        <p>The plan includes a roughly 1,000-block-wide arena, a Cornucopia surrounded by water and flowers, forests and mountains, and a hidden underground steampunk area called Sub-A. There will also be preparation rooms, elevators, countdowns, traps, randomized loot, death cannons, and a nightly tribute ceremony.</p>
+        <p>I'm handling a lot of the technical side: datapacks, game logic, server configuration, and Gamemaker controls. I created a new GitHub repository and started with a four-player superflat prototype rather than trying to build the entire event at once.</p>
+        <p>The initial system includes player enrollment, spawn pedestals, a countdown, early-departure detection, elimination tracking, death cannons, spectator mode, and victory detection. I also worked on separate modules for randomized loot and the fallen tribute display.</p>
+        <p>We eventually settled on Minecraft Java 1.20.1 as the current target, which meant porting and consolidating the original prototype. By Friday, there was a substantial testable codebase, but plenty of actual multiplayer, visual, and server testing remained.</p>
+        <p>It's turning out to be a much bigger engineering project than I initially expected. But it should make for some really good videos if we manage to pull it off.</p>
+        <h2>Lunar Atlas, Archive, and research</h2>
+        <p>I got the results of the NASA Space Apps hackathon. Unfortunately, <strong>Centauri Lunar Atlas wasn't nominated</strong>. The top two projects in the local results also tackled lunar landing-site navigation.</p>
+        <p>I'm disappointed, but I still like the project and want to keep improving it. It was my first hackathon, and I learned a lot from building it.</p>
+        <p>I also continued thinking about Centauri Archive, the proposed modern successor to the Voyager Golden Record for a possible Fermi Explorer payload. I'd already reached out to people involved in Fermi Explorer, and I'm interested in continuing the technical work and seeing whether the project can eventually become a serious payload proposal.</p>
+        <p>Another research topic I started exploring was Kessler syndrome and the long-term sustainability of low Earth orbit. I'm particularly interested in what happens as satellite constellations grow dramatically larger, and how to model close approaches, collisions, and cascading debris.</p>
+        <h2>Everything else</h2>
+        <p>School has been taking up a fair amount of time, too.</p>
+        <p>I worked on my poetry essay about what poetry means to me, especially how much I care about rhythm and the way poems sound. I also started an aviation poetry compendium with a classmate, wrote a prose poem about staying up late perfecting tiny UI details, and made a triolet about a rocket launch.</p>
+        <p>There was also the circumcenter geometry poster, Mandarin studying, Genesis, and classical literature work. I've been continuing JV basketball as well, despite still having a lot to learn.</p>
+        <h2>Weekend update — December 5th and 6th</h2>
+        <p>Since I'm writing this entry two days late, quite a lot has already happened since Friday.</p>
+        <p><strong>Bloom kept moving.</strong> I continued instruction fine-tuning the 100M model and published additional checkpoints to Hugging Face. The successive fine-tunes were initially called Chat 0.4 and Chat 0.5, but I eventually consolidated the naming because they're all improvements within the Chat 0.3 generation.</p>
+        <p>By Sunday, the newest checkpoint, trained from the fifth pretraining session at step 46,998, was selected as the default for <a href="https://chat.westonrosch.com/">chat.westonrosch.com</a>. It achieved 71.7% on our locked arithmetic evaluation, compared with 70.2% for the previous checkpoint, and a 100% stop rate in the reported test. That's an encouraging improvement, although the model is obviously nowhere near a modern commercial LLM.</p>
+        <p>I also made some progress on the actual product side of Centauri Academy. I reviewed the first-time visitor experience and started implementing a much better conversion flow. The idea is to keep studying completely free without requiring an account, but give people a reason to register after they've actually used the site. The new branch includes optional registration prompts, Google sign-in, guest-progress syncing, and saved exam plans with daily study targets. It's undergone extensive testing, but deployment and Google authentication setup still need to be finished.</p>
+        <p><strong>Most of the weekend, though, went into Minecraft.</strong></p>
+        <p>We started moving beyond the superflat prototype and working with the actual arena world. We're planning the terrain, pedestal arrangement, district staging areas, and underground infrastructure around it.</p>
+        <p>We also started figuring out the visual identity for all twelve districts, including different glazed terracotta colors for their elevator platforms. One elevator has already been built and functions, although it still needs a lot of visual improvement.</p>
+        <p>On the code side, I worked on combining the separate datapacks, fixing problems with resetting and erasing the prototype arena, and improving the Gamemaker controls. I also expanded the concept for the nightly fallen tribute ceremony, including player portraits, district information, and ways to make the ceremony visible to players throughout the arena.</p>
+        <p>Another major goal is getting the cinematics right. I want the countdown, launch platforms, death cannons, and nightly ceremonies to look good both to players and in recordings. We're also planning around ReplayMod, proximity voice chat, and a Forge modpack for some of the more elaborate features.</p>
+        <p>By Sunday, the consolidated Java 1.20.1 prototype had been merged into GitHub, and a larger 24-tribute Capitol rehearsal package was under review. It includes a datapack, resource pack, and optional Forge extension, with automated and graphical tests. That's substantial progress, but we still need to validate everything on the actual event server with the final mods and players.</p>
+        <p>I also spent time troubleshooting my old MacBook Air, which has repeatedly made development and Minecraft setup difficult because of its limited storage and performance.</p>
+        <h2>Next week</h2>
+        <p>The main priorities are continuing Bloom training and evaluations, getting the Hunger Games systems properly integrated into the actual arena, and finishing the Centauri Academy conversion improvements.</p>
+        <p>I also want to get back to Lunar Atlas and Archive, but those might have to wait.</p>
+        <p>And, obviously, schoolwork.</p>
+        <p>The recurring problem is still having more projects than time. I think I need to get better at finishing and consolidating things rather than constantly adding something new. But this week did produce a lot of actual working software, and that's something I'm happy about.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-moon">
+    <img src="/img/moon-footer.webp" alt="" width="1600" height="280" loading="lazy" decoding="async">
+    <p class="footer-moon-credit">Moon: NASA</p>
+  </div>
+    <div class="wrap footer-inner">
+      <span>© 2026 Weston Rosch</span>
+      <nav class="footer-links" aria-label="Contact">
+        <a href="mailto:hello@westonrosch.com">hello@westonrosch.com</a>
+        <a href="https://github.com/InterstellarNerd8760" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://x.com/rosch_weston" target="_blank" rel="noreferrer">X</a>
+        <a href="https://instagram.com/rosch_weston" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+      <span>Earth imagery: NASA / ISS crew</span>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
