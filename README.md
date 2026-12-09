@@ -57,3 +57,22 @@ For a browser preview, serve the output under `/archive/` alongside the personal
 When publishing coordinated changes, land the archive source changes first. If the archive commit SHA changes when its pull request is merged, update the lockfile to the resulting commit and regenerate `archive/` before merging the personal-site pull request. Review the lockfile, generated files and any affected sitemap entries together. Run `python3 -m unittest discover -s tools -p 'test_*.py'` for the sync checks.
 
 Project listings link directly to `/archive/`. The former `/projects/centauri-archive/` address redirects to the archive, with a static redirect page for hosts that do not apply Cloudflare's `_redirects` file.
+
+## Homepage visit counter
+
+The optional counter is a guestbook detail, not a count of unique humans or
+historical traffic. It starts at zero and counts one successful homepage
+number per normal tab session (reloads reuse the same number). It may include
+automated traffic. The counter stores one aggregate number, no visitor IDs or
+cookies. A blocked or unavailable API leaves the plain welcome visible.
+
+Before production merge (which deploys automatically), apply/check the D1
+migration on the existing binding:
+
+```sh
+npx wrangler d1 migrations apply BLOOM_RATINGS --remote
+```
+
+The migration only creates its own table and preserves the count on repeat.
+Do not seed it from an estimate. Use a new local session when testing the
+homepage; this counts a visit unless you use the local fixture.
