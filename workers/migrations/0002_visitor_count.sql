@@ -1,4 +1,4 @@
--- Visitor counter. Increments on every page load (reloads included).
+-- Visit counter. One row holding the number of tab-session visits.
 -- No personal data: just a single integer counter.
 CREATE TABLE IF NOT EXISTS visitor_count (
   id INTEGER PRIMARY KEY CHECK (id = 1),

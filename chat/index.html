@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q6MDTRSW0F"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q6MDTRSW0F');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#05080f">
   <meta name="color-scheme" content="dark">
-  <title>Bloom chat · Weston Rosch</title>
+  <title>Bloom Hub · Centauri Bloom</title>
   <meta name="description" content="Chat with Centauri Bloom, a small open language model trained from scratch. Runs on your device.">
   <meta name="author" content="Weston Rosch">
   <link rel="canonical" href="https://chat.westonrosch.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chat.westonrosch.com/">
   <meta property="og:site_name" content="Weston Rosch">
-  <meta property="og:title" content="Bloom chat">
+  <meta property="og:title" content="Bloom Hub">
   <meta property="og:description" content="Chat with Centauri Bloom, a small open language model trained from scratch. Runs on your device.">
   <meta property="og:image" content="https://westonrosch.com/og/chat.png">
   <meta property="og:image:type" content="image/png">
@@ -25,13 +23,14 @@
   <meta name="twitter:site" content="@rosch_weston">
   <meta name="twitter:image" content="https://westonrosch.com/og/chat.png">
   <meta name="twitter:image:alt" content="The Bloom chat page on chat.westonrosch.com">
-  <link rel="icon" type="image/svg+xml" href="/projects/centauri-bloom/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/projects/centauri-bloom/favicon-32.png">
-  <link rel="apple-touch-icon" href="/projects/centauri-bloom/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/chat/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/chat/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/chat/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/chat/chat.css?v=4">
+  <script type="module" crossorigin src="/chat/assets/index-_Cl0A6xv.js"></script>
+  <link rel="stylesheet" crossorigin href="/chat/assets/index-B-g84J0R.css">
 </head>
 <body>
   <svg class="sprite" width="0" height="0" aria-hidden="true">
@@ -43,6 +42,7 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
     <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -54,9 +54,9 @@
   <div class="app" data-app>
     <aside class="sidebar" id="sidebar" data-sidebar aria-label="Chats">
       <div class="sidebar-head">
-        <a class="brand" href="/" data-home-link aria-label="Bloom chat home">
+        <a class="brand" href="/" aria-label="Bloom Hub home">
           <svg class="brand-mark" aria-hidden="true"><use href="#bloom-mark"/></svg>
-          <span class="brand-text">Bloom <em>chat</em></span>
+          <span class="brand-text">Bloom <em>Hub</em></span>
         </a>
         <button class="icon-btn sidebar-close" type="button" data-sidebar-close aria-label="Close chat list"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
@@ -64,7 +64,8 @@
       <p class="side-label">Recent</p>
       <nav class="history" data-history aria-label="Saved chats"></nav>
       <div class="sidebar-foot">
-        <p>Chats are saved only in this browser. Reply ratings are anonymous.</p>
+        <p>Chat history is saved in this browser. OpenRouter sends your messages to its model provider. Rating a Bloom reply shares the prompt and reply for training.</p>
+        <p><button class="text-btn" type="button" data-clear-chats>Clear chats</button></p>
         <p><button class="text-btn" type="button" data-download-ratings>Download my ratings</button></p>
         <p><a href="https://westonrosch.com/projects/centauri-bloom/">About Centauri Bloom</a> · <a href="https://westonrosch.com/">westonrosch.com</a></p>
       </div>
@@ -88,16 +89,35 @@
         <button class="icon-btn topbar-new" type="button" data-new-chat aria-label="New chat"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
         <div class="settings" id="settings" data-settings hidden>
           <p class="settings-title">Generation</p>
-          <label class="field"><span>Reply length</span><select data-length><option value="64">Short · 64</option><option value="128" selected>Medium · 128</option><option value="256">Long · 256</option></select></label>
           <label class="field"><span>Temperature</span><select data-temp><option value="0.5">0.5 · focused</option><option value="0.7" selected>0.7</option><option value="0.9">0.9</option><option value="1.1">1.1 · loose</option></select></label>
-          <label class="toggle"><input type="checkbox" data-memory> <span>Include earlier messages<small>Chat models only. Bloom was mostly tuned on single questions, so this can help or confuse it.</small></span></label>
-          <label class="toggle"><input type="checkbox" data-economy> <span>Battery saver<small>Rests between tokens and stops when the tab is hidden.</small></span></label>
+          <label class="toggle"><input type="checkbox" data-memory> <span>Include earlier messages<small>Chat models only. Earlier messages generated with the selected runtime may be included.</small></span></label>
+          <label class="toggle"><input type="checkbox" data-economy> <span>Battery saver<small>Pauses Bloom between tokens and stops generation when the tab is hidden.</small></span></label>
           <button class="text-btn" type="button" data-clear-cache>Remove downloaded models from this browser</button>
+
         </div>
+        <dialog data-compare aria-label="Try with another model">
+          <form>
+            <label>Model <select required></select></label>
+            <button type="submit">Generate reply</button>
+            <button type="button" data-compare-close>Cancel</button>
+          </form>
+        </dialog>
+        <dialog data-api-dialog aria-label="OpenRouter connection"><button type="button" data-api-close>Close</button>
+          <form class="api-settings" data-api-form>
+            <p class="settings-title">OpenRouter</p>
+            <label class="field"><span>Model ID</span><input data-api-model type="text" placeholder="provider/model" required maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+            <label class="field"><span>API key</span><input data-api-key type="password" required maxlength="256" autocomplete="off"></label>
+            <p class="api-note">The key lasts until reload. Prompts sent to API models leave this device and may incur charges on your OpenRouter account.</p>
+            <button class="text-btn" type="submit" data-api-connect>Use OpenRouter</button>
+            <button class="text-btn" type="button" data-api-disconnect hidden>Disconnect</button>
+            <p class="api-note" data-api-status role="status"></p>
+            <p class="api-note"><a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">Find a model ID</a></p>
+          </form>
+        </dialog>
       </header>
 
       <div class="load-bar" data-load hidden>
-        <div class="load-row"><span class="load-dot" aria-hidden="true"></span><span data-load-text role="status" aria-live="polite">Loading model…</span></div>
+        <div class="load-row"><span class="load-dot" aria-hidden="true"></span><span data-load-text role="status" aria-live="polite">Loading model…</span><button type="button" class="text-btn" data-download-model hidden>Download model</button><button type="button" class="text-btn" data-retry-load hidden>Load again</button></div>
         <div class="load-track"><div class="load-fill" data-load-fill></div></div>
       </div>
 
@@ -123,6 +143,5 @@
       </div>
     </main>
   </div>
-  <script src="/chat/chat.js?v=5" type="module"></script>
 </body>
 </html>
