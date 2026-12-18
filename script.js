@@ -5,20 +5,37 @@
   const menuButton = document.querySelector(".menu-btn");
   const siteNav = document.querySelector("#site-nav");
 
-  /* ---------- Visit counter: one visit per tab session ---------- */
-  const visitCountEl = document.getElementById('visitor-count-num');
-  if (visitCountEl) {
-    (async () => {
-      const visitKey = "weston-site-visit-counted";
+  /* ---------- Visit counter: one visit per tab session, kept live with GET ---------- */
+  const visitNums = document.querySelectorAll('#visitor-count-num, [data-visit-num]');
+  if (visitNums.length) {
+    const visitKey = "weston-site-visit-counted";
+    const pollMs = 10000;
+    let shown = null;
+    let pollTimer = 0;
+    let inFlight = false;
+
+    const show = (count) => {
+      shown = count;
+      const word = count === 1 ? "visit" : "visits";
+      visitNums.forEach((el) => { el.textContent = count.toLocaleString(); });
+      document.querySelectorAll("[data-visit-label]").forEach((el) => { el.textContent = word; });
+      document.querySelectorAll(".hero-visits").forEach((el) => { el.hidden = false; });
+    };
+
+    // Only the very first request of a tab session may POST. Everything after is a GET read.
+    const load = async (mayCount) => {
+      if (inFlight) return;
+      inFlight = true;
       // If sessionStorage is unavailable, only read, so reloads cannot inflate the count.
       let counted = true;
-      try { counted = sessionStorage.getItem(visitKey) === "1"; } catch {}
+      if (mayCount) { try { counted = sessionStorage.getItem(visitKey) === "1"; } catch {} }
       try {
         const res = await fetch('/api/visitor-count', { method: counted ? 'GET' : 'POST', cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           if (typeof data.count === 'number') {
-            visitCountEl.textContent = data.count.toLocaleString();
+            // A slower earlier response must not move the number backwards.
+            if (shown === null || data.count >= shown || !counted) show(data.count);
             if (!counted) {
               try { sessionStorage.setItem(visitKey, "1"); } catch {}
             }
@@ -26,8 +43,22 @@
         }
       } catch {
         // fail silently: counter is a nice-to-have
+      } finally {
+        inFlight = false;
       }
-    })();
+    };
+
+    // Poll gently: every ~10 s with a little jitter, paused while the tab is hidden.
+    const schedule = () => {
+      clearTimeout(pollTimer);
+      if (document.hidden) return;
+      pollTimer = setTimeout(async () => { await load(false); schedule(); }, pollMs * (0.9 + Math.random() * 0.2));
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { clearTimeout(pollTimer); return; }
+      load(false).then(schedule);
+    });
+    load(true).then(schedule);
   }
 
   /* Optional site appearance; shared across pages, no network or account required. */

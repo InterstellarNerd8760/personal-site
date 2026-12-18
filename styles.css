@@ -533,3 +533,23 @@ html[data-theme="rustic"] .visitor-count {
 html[data-theme="rustic"] .visitor-count #visitor-count-num {
   color: #285a43;
 }
+
+/* Live visit count in the homepage hero */
+.hero-visits {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 1.8rem 0 0;
+  font: 500 .82rem/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.hero-visits[hidden] { display: none; }
+.hero-visits-num {
+  font: 400 1.9rem/1 var(--serif);
+  letter-spacing: 0;
+  margin-right: .15rem;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
