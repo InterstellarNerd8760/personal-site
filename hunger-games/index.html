@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101111">
+<meta name="description" content="Minecraft Hunger Games, a fan-made event by Weston Rosch and friends.">
+<title>Minecraft Hunger Games · Weston Rosch</title>
+<link rel="stylesheet" href="event.css">
+<script src="event.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+<header class="masthead"><span>Weston Rosch &amp; friends</span><span>Community-made event</span></header>
+<div class="hero">
+<img src="cornucopia.jpg" alt="The Cornucopia pavilion at sunset in Minecraft" width="1536" height="960" fetchpriority="high">
+<h1><span>Minecraft</span>Hunger Games</h1>
+</div>
+<div class="body">
+<section aria-labelledby="watch">
+<h2 id="watch">Watch the Games</h2>
+<p>Trailer and episodes coming later.</p>
+</section>
+<section aria-labelledby="play">
+<h2 id="play">Get ready for the Games</h2>
+<p class="platform">Minecraft Java 1.20.1 · Client setup</p>
+<p><strong>Resource pack:</strong> Download not posted yet. It contains the event textures and sounds; if the server offers it, accept the in-game prompt.</p>
+<p><strong>Client mods:</strong> No final requirements confirmed. Simple Voice Chat is planned; install it only if the organizers confirm it for players. Don’t copy the staff or server mods into Prism.</p>
+<details>
+<summary>Terminal setup · Linux</summary>
+<div class="detail">
+<p>Open your instance’s <strong>resourcepacks</strong> folder in a terminal. Replace both placeholders with the download URL and SHA-256 from the organizers. This only downloads and checks the resource pack; it does not install any mods.</p>
+<label class="sr-only" for="setup-prompt">Resource pack terminal command</label>
+<textarea id="setup-prompt" rows="8" readonly spellcheck="false">bash -euo pipefail -c &#x27;
+url=$1
+sha=$2
+out=Hunger-Games-Resources.zip
+[[ $url == https://* &amp;&amp; $sha =~ ^[0-9a-fA-F]{64}$ ]] || { echo &quot;Supply the organizer’s HTTPS URL and SHA-256.&quot; &gt;&amp;2; exit 2; }
+[[ ! -e $out &amp;&amp; ! -L $out ]] || { echo &quot;$out already exists.&quot; &gt;&amp;2; exit 2; }
+tmp=$(mktemp .hg-resource.XXXXXX)
+cleanup() { rm -f -- &quot;$tmp&quot;; }
+trap cleanup EXIT
+curl -q --fail --silent --show-error --location --proto &quot;=https&quot; --proto-redir &quot;=https&quot; --output &quot;$tmp&quot; -- &quot;$url&quot;
+printf &quot;%s  %s\n&quot; &quot;$sha&quot; &quot;$tmp&quot; | sha256sum --check --status || { echo &quot;Checksum mismatch.&quot; &gt;&amp;2; exit 1; }
+unzip -tq &quot;$tmp&quot; &gt;/dev/null
+ln -- &quot;$tmp&quot; &quot;$out&quot;
+printf &quot;Saved %s in %s\n&quot; &quot;$out&quot; &quot;$PWD&quot;
+&#x27; _ &#x27;PASTE_OFFICIAL_HTTPS_URL&#x27; &#x27;PASTE_OFFICIAL_SHA256&#x27;</textarea>
+<div class="copyline"><button id="copy-prompt" type="button">Copy command</button><span id="copy-status" role="status"></span></div>
+</div>
+</details>
+</section>
+</div>
+</main>
+</body>
+</html>
