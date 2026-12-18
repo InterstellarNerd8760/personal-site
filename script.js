@@ -5,6 +5,30 @@
   const menuButton = document.querySelector(".menu-btn");
   const siteNav = document.querySelector("#site-nav");
 
+  /* ---------- Visit counter: one visit per tab session ---------- */
+  const visitCountEl = document.getElementById('visitor-count-num');
+  if (visitCountEl) {
+    (async () => {
+      const visitKey = "weston-site-visit-counted";
+      // If sessionStorage is unavailable, only read, so reloads cannot inflate the count.
+      let counted = true;
+      try { counted = sessionStorage.getItem(visitKey) === "1"; } catch {}
+      try {
+        const res = await fetch('/api/visitor-count', { method: counted ? 'GET' : 'POST', cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.count === 'number') {
+            visitCountEl.textContent = data.count.toLocaleString();
+            if (!counted) {
+              try { sessionStorage.setItem(visitKey, "1"); } catch {}
+            }
+          }
+        }
+      } catch {
+        // fail silently: counter is a nice-to-have
+      }
+    })();
+  }
 
   /* Optional site appearance; shared across pages, no network or account required. */
   const themeKey = "weston-site-theme";
