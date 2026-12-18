@@ -30,7 +30,7 @@ const MODELS = [
   {
     id: 'chat-0.2',
     label: 'Bloom Chat 0.2',
-    detail: 'Assistant fine-tune · coming soon',
+    detail: 'Assistant fine-tune · checking files',
     source: 'hf',
     repo: 'Centauri-Bloom/Bloom-Chat-0.2',
     revision: 'main',
@@ -41,8 +41,8 @@ const MODELS = [
   },
   {
     id: 'text-0.1',
-    label: 'Bloom Text 0.1 (14M) · Latest',
-    detail: 'Latest published 14M checkpoint · about 65 MB',
+    label: 'Bloom Text 0.1 (14M) · Lightweight default',
+    detail: 'Published 14M checkpoint · about 65 MB',
     source: 'hf',
     repo: 'Centauri-Bloom/Bloom-Text-0.1',
     revision: 'main',
@@ -242,7 +242,7 @@ async function refreshRelease() {
   }
 }
 function optionLabel(model) {
-  return model.disabled ? model.label + ' · coming soon' : model.label;
+  return model.disabled ? model.label + ' · not loaded here' : model.label;
 }
 function renderModelSelect() {
   if (!modelSelect) return;
@@ -425,7 +425,7 @@ async function selectSource(id) {
       if (modelSelect) modelSelect.value = 'baseline';
       try {
         await loadBaseline(signal);
-        status.textContent = 'Latest 14M checkpoint unavailable; using verified baseline-001.';
+        status.textContent = '14M checkpoint unavailable; using verified baseline-001.';
       } catch {
         status.textContent = 'Automatic weights unavailable. Select a local model.safetensors file below.';
       }
