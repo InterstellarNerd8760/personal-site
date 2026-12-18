@@ -701,3 +701,27 @@ async function enforceRateLimit(request, env, sessionId) {
   return null;
 }
 
+/* Visitor counter: increments on every page load (reloads included).
+   No personal data: just a single integer stored in D1. */
+export async function handleVisitorCount(request, env, origin) {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  }
+  if (request.method !== 'GET') {
+    return jsonResponse({ error: 'Method not allowed' }, 405, origin);
+  }
+
+  const now = new Date().toISOString();
+  // Atomically create the row if missing, otherwise increment. Returns the new count.
+  const row = await env.BLOOM_RATINGS.prepare(
+    `INSERT INTO visitor_count (id, count, updated_at) VALUES (1, 1, ?)
+     ON CONFLICT(id) DO UPDATE SET count = count + 1, updated_at = ?
+     RETURNING count`
+  )
+    .bind(now, now)
+    .first();
+
+  const count = row && typeof row.count === 'number' ? row.count : 1;
+  return jsonResponse({ count }, 200, origin, { 'Cache-Control': 'no-cache' });
+}
+

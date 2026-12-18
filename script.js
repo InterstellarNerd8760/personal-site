@@ -5,6 +5,23 @@
   const menuButton = document.querySelector(".menu-btn");
   const siteNav = document.querySelector("#site-nav");
 
+  /* ---------- Visitor counter (counts every page load, reloads included) ---------- */
+  const visitorCountEl = document.getElementById('visitor-count-num');
+  if (visitorCountEl) {
+    (async () => {
+      try {
+        const res = await fetch('/api/visitor-count', { cache: 'no-cache' });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.count === 'number') {
+            visitorCountEl.textContent = data.count.toLocaleString();
+          }
+        }
+      } catch {
+        // fail silently: counter is a nice-to-have
+      }
+    })();
+  }
 
   /* Optional site appearance; shared across pages, no network or account required. */
   const themeKey = "weston-site-theme";
