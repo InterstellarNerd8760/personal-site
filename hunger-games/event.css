@@ -254,3 +254,15 @@ button:hover { border-color: var(--warm); }
     padding-top: 24px;
   }
 }
+
+.installer { margin-top: 14px; }
+.pick { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+.pick label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); flex: 1 1 180px; }
+.pick label[hidden] { display: none; }
+.pick select, .pick input {
+  font: inherit; color: var(--fg); background: #191918; border: 1px solid var(--line);
+  min-height: 44px; padding: 6px 10px; border-radius: 0; min-width: 0;
+}
+.pick select:focus-visible, .pick input:focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; }
+.note { font-size: .85rem; color: var(--muted); }
+.note:empty { display: none; }
