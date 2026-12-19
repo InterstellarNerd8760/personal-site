@@ -81,7 +81,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     if (manual) L.push('for d in ' + cands.join(" ") + '; do [ -z "$dir" ] && dir=$d; done');
     L = L.concat([
       'if [ -z "$dir" ]; then echo "Could not find that folder. Download the zip above and put it in your instance\'s resourcepacks folder."; exit 1; fi',
-      'if [ ! -d "$dir" ] && [ "$(basename "$dir")" != resourcepacks ]; then',
+      'if [ "$(basename "$dir")" != resourcepacks ]; then',
       '  if [ -d "$dir/minecraft/resourcepacks" ]; then dir="$dir/minecraft/resourcepacks"',
       '  elif [ -d "$dir/.minecraft/resourcepacks" ]; then dir="$dir/.minecraft/resourcepacks"',
       '  elif [ -d "$dir/minecraft" ]; then dir="$dir/minecraft/resourcepacks"',
