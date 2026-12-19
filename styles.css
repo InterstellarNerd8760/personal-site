@@ -553,3 +553,14 @@ html[data-theme="rustic"] .visitor-count #visitor-count-num {
   color: var(--white);
   font-variant-numeric: tabular-nums;
 }
+
+
+/* Poetry collection */
+.poem-list { margin-top: clamp(2.4rem, 5vw, 3.6rem); }
+.poem { padding: clamp(1.8rem, 4vw, 2.6rem) 0; border-top: 1px solid var(--line); }
+.poem h2 { margin: 0 0 1rem; font: 400 clamp(1.7rem, 3vw, 2.35rem)/1.12 var(--serif); letter-spacing: -.015em; color: var(--white); }
+.poem-note { margin: -.35rem 0 1rem; font: 400 .92rem/1.45 var(--serif); font-style: italic; color: var(--text-2); }
+.poem-note a { color: var(--sky); text-underline-offset: 3px; }
+.poem-lines { margin: 0; max-width: 36rem; white-space: pre-line; font: 400 clamp(1.08rem, 1.6vw, 1.22rem)/1.55 var(--serif); color: var(--text); }
+.poem-prose { margin: 0; max-width: 38rem; font: 400 clamp(1.05rem, 1.5vw, 1.16rem)/1.65 var(--serif); color: var(--text); }
+.poem-list .band-links { margin-top: 1.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
