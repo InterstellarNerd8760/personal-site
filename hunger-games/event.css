@@ -142,6 +142,7 @@ p { margin: 9px 0 14px; max-width: 68ch; }
 ol { margin: 8px 0 16px; padding-left: 1.2rem; max-width: 68ch; }
 li { margin: 6px 0; }
 li a, p a { color: var(--warm); }
+code { overflow-wrap: anywhere; font-size: .85em; }
 
 .lede { color: var(--fg); font-size: 1.05rem; }
 
