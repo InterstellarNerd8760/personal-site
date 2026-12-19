@@ -1,56 +1,180 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101111">
-<meta name="description" content="Minecraft Hunger Games, a fan-made event by Weston Rosch and friends.">
-<title>Minecraft Hunger Games · Weston Rosch</title>
-<link rel="stylesheet" href="event.css">
-<script src="event.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101111">
+  <meta name="description" content="Fan-made Minecraft Hunger Games by Weston Rosch and friends. Custom arena and tribute gameplay for Java 1.20.1. Trailer and episodes coming later.">
+  <title>Minecraft Hunger Games · Weston Rosch</title>
+  <meta name="author" content="Weston Rosch">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://westonrosch.com/hunger-games/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://westonrosch.com/hunger-games/">
+  <meta property="og:site_name" content="Weston Rosch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Minecraft Hunger Games · Weston Rosch">
+  <meta property="og:description" content="Fan-made Minecraft Hunger Games by Weston Rosch and friends. Custom arena and tribute gameplay for Java 1.20.1. Trailer and episodes coming later.">
+  <meta property="og:image" content="https://westonrosch.com/og/hunger-games.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Minecraft Hunger Games, a fan-made event by Weston Rosch. The Cornucopia at sunset.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@rosch_weston">
+  <meta name="twitter:creator" content="@rosch_weston">
+  <meta name="twitter:title" content="Minecraft Hunger Games · Weston Rosch">
+  <meta name="twitter:description" content="Fan-made Minecraft Hunger Games by Weston Rosch and friends. Custom arena and tribute gameplay for Java 1.20.1. Trailer and episodes coming later.">
+  <meta name="twitter:image" content="https://westonrosch.com/og/hunger-games.png">
+  <meta name="twitter:image:alt" content="Minecraft Hunger Games, a fan-made event by Weston Rosch. The Cornucopia at sunset.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="event.css">
+  <script src="event.js" defer></script>
 </head>
 <body>
-<main class="wrap">
-<header class="masthead"><span>Weston Rosch &amp; friends</span><span>Community-made event</span></header>
-<div class="hero">
-<img src="cornucopia.jpg" alt="The Cornucopia pavilion at sunset in Minecraft" width="1536" height="960" fetchpriority="high">
-<h1><span>Minecraft</span>Hunger Games</h1>
-</div>
-<div class="body">
-<section aria-labelledby="watch">
-<h2 id="watch">Watch the Games</h2>
-<p>Trailer and episodes coming later.</p>
-</section>
-<section aria-labelledby="play">
-<h2 id="play">Get ready for the Games</h2>
-<p class="platform">Minecraft Java 1.20.1 · Client setup</p>
-<p><strong>Resource pack:</strong> Download not posted yet. It contains the event textures and sounds; if the server offers it, accept the in-game prompt.</p>
-<p><strong>Client mods:</strong> No final requirements confirmed. Simple Voice Chat is planned; install it only if the organizers confirm it for players. Don’t copy the staff or server mods into Prism.</p>
-<details>
-<summary>Terminal setup · Linux</summary>
-<div class="detail">
-<p>Open your instance’s <strong>resourcepacks</strong> folder in a terminal. Replace both placeholders with the download URL and SHA-256 from the organizers. This only downloads and checks the resource pack; it does not install any mods.</p>
-<label class="sr-only" for="setup-prompt">Resource pack terminal command</label>
-<textarea id="setup-prompt" rows="8" readonly spellcheck="false">bash -euo pipefail -c &#x27;
+  <a class="skip" href="#content">Skip to content</a>
+  <main id="content" class="wrap">
+    <header class="masthead">
+      <a class="home" href="https://westonrosch.com/">← westonrosch.com</a>
+      <a href="https://westonrosch.com/projects/">Projects</a>
+    </header>
+    <div class="hero">
+      <img src="cornucopia.jpg" alt="The Cornucopia pavilion at sunset in Minecraft" width="1536" height="960" fetchpriority="high">
+      <h1><span>Minecraft</span>Hunger Games</h1>
+    </div>
+    <div class="body">
+      <div class="intro">
+        <p class="lede">A fan-made event by Weston Rosch and friends: a custom arena and tribute gameplay. Trailer and episodes are coming later.</p>
+        <div class="actions">
+          <a class="button" href="https://discord.gg/pt2N6C5D5B">Join the Discord</a>
+          <a class="button solid" href="https://github.com/InterstellarNerd8760/hunger-games-mc-/releases/latest">Get latest client setup</a>
+        </div>
+      </div>
+      <section aria-labelledby="watch">
+        <h2 id="watch">Watch the Games</h2>
+        <p>Trailer and episodes coming later.</p>
+      </section>
+      <section aria-labelledby="play">
+        <h2 id="play">Get ready for the Games</h2>
+        <p class="platform">Minecraft Java 1.20.1 · Forge 47.4.28 · Java 17</p>
+        <p>Most of the match runs on the server. Your computer still needs the Forge client, the event mods, and the resource pack.</p>
+        <p>A packaged player zip is not published yet. <a href="https://github.com/InterstellarNerd8760/hunger-games-mc-/releases/latest">Get latest client setup</a> opens the GitHub releases page. When a release is there, that page and its player manifest are the exact mod list.</p>
+
+        <h3>Resource pack</h3>
+        <p>The resource pack is not posted yet. It has the event textures and sounds. If the server offers the pack, you can accept that prompt when it is turned on.</p>
+        <p>Download the resource pack zip, verify the checksum if one is provided, then put the zip in your instance’s resourcepacks folder.</p>
+        <p>Or run one of these from that folder. Paste the organizer’s HTTPS link and SHA-256 into the command. It downloads to a temporary file, checks the checksum and the zip, then moves the file into place. It does not install mods, and it will not replace a file that is already there.</p>
+
+        <details>
+          <summary>Linux</summary>
+          <div class="detail">
+            <label class="sr-only" for="setup-linux">Linux resource pack command</label>
+            <textarea id="setup-linux" rows="16" readonly spellcheck="false">bash -euo pipefail -c '
 url=$1
 sha=$2
 out=Hunger-Games-Resources.zip
-[[ $url == https://* &amp;&amp; $sha =~ ^[0-9a-fA-F]{64}$ ]] || { echo &quot;Supply the organizer’s HTTPS URL and SHA-256.&quot; &gt;&amp;2; exit 2; }
-[[ ! -e $out &amp;&amp; ! -L $out ]] || { echo &quot;$out already exists.&quot; &gt;&amp;2; exit 2; }
-tmp=$(mktemp .hg-resource.XXXXXX)
-cleanup() { rm -f -- &quot;$tmp&quot;; }
+[[ $url =~ ^[hH][tT][tT][pP][sS]://[^[:space:]]+$ &amp;&amp; $sha =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Supply the organizer HTTPS URL and SHA-256." &gt;&amp;2; exit 2; }
+[[ ! -e $out &amp;&amp; ! -L $out ]] || { echo "$out already exists." &gt;&amp;2; exit 2; }
+tmp=$(mktemp ./.hg-resource.XXXXXX)
+cleanup() { rm -f -- "$tmp"; }
 trap cleanup EXIT
-curl -q --fail --silent --show-error --location --proto &quot;=https&quot; --proto-redir &quot;=https&quot; --output &quot;$tmp&quot; -- &quot;$url&quot;
-printf &quot;%s  %s\n&quot; &quot;$sha&quot; &quot;$tmp&quot; | sha256sum --check --status || { echo &quot;Checksum mismatch.&quot; &gt;&amp;2; exit 1; }
-unzip -tq &quot;$tmp&quot; &gt;/dev/null
-ln -- &quot;$tmp&quot; &quot;$out&quot;
-printf &quot;Saved %s in %s\n&quot; &quot;$out&quot; &quot;$PWD&quot;
-&#x27; _ &#x27;PASTE_OFFICIAL_HTTPS_URL&#x27; &#x27;PASTE_OFFICIAL_SHA256&#x27;</textarea>
-<div class="copyline"><button id="copy-prompt" type="button">Copy command</button><span id="copy-status" role="status"></span></div>
-</div>
-</details>
-</section>
-</div>
-</main>
+curl -q --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --output "$tmp" -- "$url"
+printf "%s  %s\n" "$sha" "$tmp" | sha256sum --check --status || { echo "Checksum mismatch." &gt;&amp;2; exit 1; }
+unzip -tq "$tmp" &gt;/dev/null || { echo "Not a valid zip." &gt;&amp;2; exit 1; }
+ln -- "$tmp" "$out"
+trap - EXIT
+rm -f -- "$tmp"
+printf "Saved %s in %s\n" "$out" "$PWD"
+' _ 'PASTE_OFFICIAL_HTTPS_URL' 'PASTE_OFFICIAL_SHA256'</textarea>
+            <div class="copyline"><button type="button" data-copy="#setup-linux" data-status="#status-linux">Copy Linux command</button><span id="status-linux" role="status"></span></div>
+          </div>
+        </details>
+        <details>
+          <summary>macOS</summary>
+          <div class="detail">
+            <label class="sr-only" for="setup-macos">macOS resource pack command</label>
+            <textarea id="setup-macos" rows="16" readonly spellcheck="false">bash -euo pipefail -c '
+url=$1
+sha=$2
+out=Hunger-Games-Resources.zip
+[[ $url =~ ^[hH][tT][tT][pP][sS]://[^[:space:]]+$ &amp;&amp; $sha =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Supply the organizer HTTPS URL and SHA-256." &gt;&amp;2; exit 2; }
+[[ ! -e $out &amp;&amp; ! -L $out ]] || { echo "$out already exists." &gt;&amp;2; exit 2; }
+tmp=$(mktemp ./.hg-resource.XXXXXX)
+cleanup() { rm -f -- "$tmp"; }
+trap cleanup EXIT
+curl -q --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --output "$tmp" -- "$url"
+printf "%s  %s\n" "$sha" "$tmp" | shasum -a 256 -c --status || { echo "Checksum mismatch." &gt;&amp;2; exit 1; }
+unzip -tq "$tmp" &gt;/dev/null || { echo "Not a valid zip." &gt;&amp;2; exit 1; }
+ln "$tmp" "$out"
+trap - EXIT
+rm -f "$tmp"
+printf "Saved %s in %s\n" "$out" "$PWD"
+' _ 'PASTE_OFFICIAL_HTTPS_URL' 'PASTE_OFFICIAL_SHA256'</textarea>
+            <div class="copyline"><button type="button" data-copy="#setup-macos" data-status="#status-macos">Copy macOS command</button><span id="status-macos" role="status"></span></div>
+          </div>
+        </details>
+        <details>
+          <summary>Windows</summary>
+          <div class="detail">
+            <p>PowerShell. The download uses <code>curl.exe</code> (included with Windows 10 and later). The checksum uses <code>Get-FileHash</code>.</p>
+            <label class="sr-only" for="setup-windows">Windows resource pack command</label>
+            <textarea id="setup-windows" rows="32" readonly spellcheck="false">&amp; {
+  $ErrorActionPreference = 'Stop'
+  $url = 'PASTE_OFFICIAL_HTTPS_URL'
+  $sha = 'PASTE_OFFICIAL_SHA256'
+  $out = 'Hunger-Games-Resources.zip'
+  if ($url -notmatch '^https://\S+$' -or $sha -notmatch '^[0-9a-fA-F]{64}$') {
+    Write-Error 'Supply the organizer HTTPS URL and SHA-256.'
+    return
+  }
+  if (Test-Path -LiteralPath $out) {
+    Write-Error "$out already exists."
+    return
+  }
+  $tmp = Join-Path (Get-Location).Path ('.hg-resource.' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+  try {
+    &amp; curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --output "$tmp" -- "$url"
+    if ($LASTEXITCODE -ne 0) { throw 'Download failed.' }
+    $hash = (Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash
+    if ($hash -ne $sha.ToUpperInvariant()) { throw 'Checksum mismatch.' }
+    if (-not ('System.IO.Compression.ZipFile' -as [type])) {
+      Add-Type -AssemblyName System.IO.Compression.FileSystem
+    }
+    $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $tmp).Path)
+    try {
+      foreach ($entry in $zip.Entries) {
+        if ($entry.FullName.EndsWith('/')) { continue }
+        $stream = $entry.Open()
+        try { $stream.CopyTo([System.IO.Stream]::Null) } finally { $stream.Dispose() }
+      }
+    } finally {
+      $zip.Dispose()
+    }
+    Move-Item -LiteralPath $tmp -Destination $out
+    Write-Output ("Saved {0} in {1}" -f $out, (Get-Location).Path)
+  } catch {
+    Write-Error $_.Exception.Message
+  } finally {
+    if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
+  }
+}</textarea>
+            <div class="copyline"><button type="button" data-copy="#setup-windows" data-status="#status-windows">Copy Windows command</button><span id="status-windows" role="status"></span></div>
+          </div>
+        </details>
+
+        <h3>Client mod setup</h3>
+        <ol>
+          <li>Install <a href="https://prismlauncher.org/">Prism Launcher</a>, or another launcher you prefer.</li>
+          <li>Create a Minecraft Java 1.20.1 instance with Forge 47.4.28. Use Java 17.</li>
+          <li>Install the client mods from the official modpack release linked above. Players need Simple Voice Chat and the other event mods. Do not install mods from a separate list.</li>
+          <li>Do not copy staff-only or server-only mods unless the organizers say so.</li>
+          <li>Put the matching resource pack in that instance and turn it on.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
 </body>
 </html>

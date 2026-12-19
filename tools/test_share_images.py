@@ -25,6 +25,7 @@ PUBLIC_PAGES = {
     "projects/wall-e/index.html": "/og/wall-e.png",
     "projects/wall-e/wiring/index.html": "/og/wall-e-wiring.png",
     "experiments/index.html": "/og/experiments.png",
+    "hunger-games/index.html": "/og/hunger-games.png",
     "writing/index.html": "/og/writing.png",
     "writing/poetry/index.html": "/og/poetry.png",
     "writing/ai-and-the-future-of-humanity/index.html": "/og/ai-and-the-future-of-humanity.png",

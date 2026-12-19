@@ -1,13 +1,14 @@
-const button = document.querySelector('#copy-prompt');
-const promptBox = document.querySelector('#setup-prompt');
-const status = document.querySelector('#copy-status');
-button.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(promptBox.value);
-    status.textContent = 'Copied.';
-  } catch {
-    promptBox.focus();
-    promptBox.select();
-    status.textContent = 'Selected. Press Ctrl+C to copy.';
-  }
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  const box = document.querySelector(button.getAttribute("data-copy"));
+  const status = document.querySelector(button.getAttribute("data-status"));
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(box.value);
+      status.textContent = "Copied.";
+    } catch {
+      box.focus();
+      box.select();
+      status.textContent = "Selected. Press Ctrl+C to copy.";
+    }
+  });
 });
