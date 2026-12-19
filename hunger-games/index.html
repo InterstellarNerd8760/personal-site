@@ -61,10 +61,40 @@
         <h2 id="play">Get ready for the Games</h2>
         <p class="platform">Minecraft Java 1.20.1 · Forge 47.4.28 · Java 17</p>
         <p>Most of the match runs on the server. Your computer still needs the Forge client, the event mods, and the resource pack.</p>
-        <p>A packaged player zip is not published yet. <a href="https://github.com/InterstellarNerd8760/hunger-games-mc-/releases/latest">Get latest client setup</a> opens the GitHub releases page. When a release is there, that page and its player manifest are the exact mod list.</p>
-
         <h3>Resource pack</h3>
-        <p><a href="Hunger-Games-Resources-1.20.1.zip" download>Download the resource pack</a>, then put the zip in your instance's <code>resourcepacks</code> folder without unzipping it and turn it on in Options, Resource Packs.</p>
+        <p><a href="Hunger-Games-Resources-1.20.1.zip" download>Download the resource pack</a>. It has the Capitol textures and sounds, including the Fallen Anthem. Put the zip in your instance's <code>resourcepacks</code> folder without unzipping it, then turn it on in Options, Resource Packs.</p>
+
+        <div class="installer">
+          <p>Or have a command put it there for you. Pick your system and launcher.</p>
+          <div class="pick">
+            <label>System
+              <select id="os">
+                <option value="linux">Linux</option>
+                <option value="mac">macOS</option>
+                <option value="windows">Windows</option>
+              </select>
+            </label>
+            <label>Launcher
+              <select id="launcher">
+                <option value="prism">Prism Launcher</option>
+                <option value="vanilla">Official Minecraft Launcher</option>
+                <option value="curseforge">CurseForge</option>
+                <option value="modrinth">Modrinth App</option>
+                <option value="other">Other launcher</option>
+              </select>
+            </label>
+            <label id="instance-label">Instance name
+              <input id="instance" type="text" autocomplete="off" spellcheck="false" placeholder="exa-hunger-games">
+            </label>
+            <label id="folder-label" hidden>Instance folder
+              <input id="folder" type="text" autocomplete="off" spellcheck="false" placeholder="/path/to/instance">
+            </label>
+          </div>
+          <p class="note" id="pick-note"></p>
+          <label class="sr-only" for="install-cmd">Install command</label>
+          <textarea id="install-cmd" rows="8" readonly spellcheck="false"></textarea>
+          <div class="copyline"><button type="button" data-copy="#install-cmd" data-status="#status-install">Copy command</button><span id="status-install" role="status"></span></div>
+        </div>
 
         <h3>Client mod setup</h3>
         <ol>
