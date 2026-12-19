@@ -20,7 +20,6 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   var note = document.getElementById("pick-note");
   var out = document.getElementById("install-cmd");
   var URL_ = "https://westonrosch.com/hunger-games/Hunger-Games-Resources-1.20.1.zip";
-  var SHA = "c7f12a545ef1caab1c04beb9628a1c1a01a24b16b22210a835f8a2dd0a65a64b";
   var NAME = "Hunger-Games-Resources-1.20.1.zip";
 
   var ua = navigator.userAgent;
@@ -52,9 +51,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     var L = [
       "bash <<'HG_INSTALL'",
       "url='" + URL_ + "'",
-      "sha='" + SHA + "'",
       "name='" + NAME + "'",
-      'sum() { (sha256sum "$1" 2>/dev/null || shasum -a 256 "$1") | cut -d" " -f1; }',
       "dirs=()"
     ];
     if (l === "vanilla") {
@@ -75,12 +72,12 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       'if [ "${#dirs[@]}" = 0 ]; then echo "No instances found for this launcher. Download the zip from https://westonrosch.com/hunger-games/ and put it in your instance\'s resourcepacks folder."; exit 1; fi',
       'tmp=$(mktemp) || exit 1',
       'if ! curl -fsSL -o "$tmp" "$url"; then echo "Download failed."; rm -f "$tmp"; exit 1; fi',
-      'if [ "$(sum "$tmp")" != "$sha" ]; then echo "The download did not match. Try again."; rm -f "$tmp"; exit 1; fi',
+      'if [ "$(head -c 2 "$tmp")" != PK ] || ! unzip -tq "$tmp" >/dev/null 2>&1; then echo "The download was not a valid resource pack zip. Try again."; rm -f "$tmp"; exit 1; fi',
       'for dir in "${dirs[@]}"; do',
       '  mkdir -p "$dir" || continue',
       '  dest="$dir/$name"',
       '  if [ -e "$dest" ]; then',
-      '    if [ "$(sum "$dest")" = "$sha" ]; then echo "Already installed: $dest"; continue; fi',
+      '    if cmp -s "$tmp" "$dest"; then echo "Already installed: $dest"; continue; fi',
       '    bak="$dest.bak-$(date +%Y%m%d-%H%M%S)"; mv "$dest" "$bak"; echo "Kept your old $name as $bak"',
       "  fi",
       '  cp "$tmp" "$dest" && echo "Installed: $dest"',
@@ -97,7 +94,6 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       "& {",
       "  $ErrorActionPreference = 'Stop'",
       "  $url = '" + URL_ + "'",
-      "  $sha = '" + SHA + "'",
       "  $name = '" + NAME + "'",
       "  $dirs = @()"
     ];
@@ -121,12 +117,12 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       "  if ($dirs.Count -eq 0) { Write-Host 'No instances found for this launcher. Download the zip from https://westonrosch.com/hunger-games/ and put it in your instance''s resourcepacks folder.'; return }",
       "  $tmp = Join-Path $env:TEMP ('hg-' + [guid]::NewGuid().ToString('N') + '.zip')",
       "  Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $tmp",
-      "  if ((Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash -ne $sha.ToUpper()) { Write-Host 'The download did not match. Try again.'; Remove-Item -LiteralPath $tmp; return }",
+      "  try { Add-Type -AssemblyName System.IO.Compression.FileSystem; $z = [System.IO.Compression.ZipFile]::OpenRead($tmp); $ok = [bool]($z.Entries | Where-Object { $_.FullName -eq 'pack.mcmeta' }); $z.Dispose() } catch { $ok = $false }; if (-not $ok) { Write-Host 'The download was not a valid resource pack zip. Try again.'; Remove-Item -LiteralPath $tmp; return }",
       "  foreach ($dir in $dirs) {",
       "    New-Item -ItemType Directory -Force -Path $dir | Out-Null",
       "    $dest = Join-Path $dir $name",
       "    if (Test-Path -LiteralPath $dest) {",
-      "      if ((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -eq $sha.ToUpper()) { Write-Host \"Already installed: $dest\"; continue }",
+      "      if ((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -eq (Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash) { Write-Host \"Already installed: $dest\"; continue }",
       "      $bak = \"$dest.bak-\" + (Get-Date -Format 'yyyyMMdd-HHmmss'); Move-Item -LiteralPath $dest -Destination $bak; Write-Host \"Kept your old $name as $bak\"",
       "    }",
       "    Copy-Item -LiteralPath $tmp -Destination $dest",
