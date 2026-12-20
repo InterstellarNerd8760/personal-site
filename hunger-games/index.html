@@ -45,55 +45,53 @@
       <h1><span>Minecraft</span>Hunger Games</h1>
     </div>
     <div class="body">
-      <div class="intro">
-        <p class="lede">A fan-made event by Weston Rosch and friends: a custom arena and tribute gameplay. Trailer and episodes are coming later.</p>
+      <section class="join-card" id="installer" aria-labelledby="play">
+        <p class="eyebrow">Arena rehearsal · Dec 20</p>
+        <h2 id="play">Play as a tribute</h2>
+        <p class="platform">Minecraft Java 1.20.1<br>Forge 47.4.32 · Java 17</p>
         <div class="actions">
+          <a class="button solid" href="Tribute-Rehearsal-1.20.1.zip" download>Download tribute profile ↓</a>
           <a class="button" href="https://discord.gg/pt2N6C5D5B">Join the Discord</a>
-          <a class="button solid" href="#installer">How to join</a>
         </div>
-      </div>
-      <section aria-labelledby="watch">
-        <h2 id="watch">Watch the Games</h2>
-        <p>Trailer and episodes coming later.</p>
+        <p class="note">CurseForge import ZIP · 12 mods including voice chat. The launcher downloads the mods. Keep the ZIP intact.</p>
+        <p class="note">First rehearsal build. A fresh player join is still being tested.</p>
       </section>
-      <section id="installer" aria-labelledby="play">
-        <h2 id="play">Join the arena rehearsal</h2>
-        <p class="platform">Minecraft Java 1.20.1 · Forge 47.4.32 · Java 17</p>
-        <p>We’re still testing the player mod list. Check with the host in Discord for the current files and server address before installing anything.</p>
-        <ol>
-          <li>Use a separate launcher profile with its own game folder. If you already have a working setup, keep it intact.</li>
-          <li>Use the files for your role. Start without extra mods. The built arena still needs Forge.</li>
-          <li>In Multiplayer, set <strong>Server Resource Packs</strong> to <strong>Prompt</strong> or <strong>Enabled</strong>. Join and accept the pack if asked. You can skip the old pack commands.</li>
+      <section aria-labelledby="instructions">
+        <h2 id="instructions">How to join</h2>
+        <ol class="steps">
+          <li><strong>Import the ZIP.</strong> Open Minecraft in the <a href="https://www.curseforge.com/download/app">CurseForge app</a>. Select <b>Import → Choose .zip file</b> and pick the download above. Keep your usual profile separate.</li>
+          <li><strong>Launch the new profile.</strong> Wait for the downloads to finish, then press Play on <b>Hunger Games - Tribute Rehearsal</b>.</li>
+          <li><strong>Add the server.</strong> Get the address privately from the host in Discord. In Minecraft, choose <b>Multiplayer → Add Server</b>. Paste the address and set <b>Server Resource Packs</b> to <b>Enabled</b>. Select Done, then Join Server.</li>
+          <li><strong>Wait in the lobby.</strong> Let the required pack load. Press <b>V</b> to set up voice chat. When staff open check-in, follow their instructions for your district and prep room.</li>
         </ol>
-        <p class="note">The server pack supplies visuals and sounds. It can’t install Forge or mods. If you’ve built here before, check with the host before joining. Enrollment can clear your inventory.</p>
-
+        <p class="note">Returning builders and staff should check with the host before joining. Joining as a tribute can clear your arena inventory.</p>
         <details>
-          <summary>Tributes, Gamemakers and camera crew</summary>
+          <summary>Already have a working setup?</summary>
           <div class="detail">
-            <p><strong>Tributes</strong> use the player profile. Once the event lobby is open, wait for your district assignment. You don’t need to run a staff command.</p>
-            <p><strong>Gamemakers</strong> need the staff role on the server. Use the matching Capitol Broadcast build for the K console. Check with the host before adding Gamemaker V11.</p>
-            <p><strong>Camera crew</strong> should confirm spectator access first. Screen recording works without a replay mod.</p>
-            <p><strong>Proximity voice</strong> is optional for joining. To talk in game, use Simple Voice Chat for Forge 1.20.1, version 2.6.28.</p>
+            <p>Keep it. Reconnect with server packs enabled. The server supplies the seal, countdown graphics and anthem. Disable older local Capitol packs if you hear a bell or see plain text.</p>
+            <p>Tributes can try the base profile without Gamemaker V11. For full portraits, uniforms and border effects, ask the host for the matching Capitol Broadcast file. Different builds share a filename.</p>
           </div>
         </details>
         <details>
-          <summary>Compare mod versions</summary>
+          <summary>Gamemakers and camera crew</summary>
           <div class="detail">
-            <p>These versions were on the arena server on <time datetime="2026-12-19">December 19, 2026</time>. Only install the files the host confirms for your role. Use this list to check for version mismatches.</p>
-            <p><strong>Gameplay</strong><br>
-              Arsenal 1.5.1+1.20.1<br>
-              Copper Age Backport 0.1.5.1-pre<br>
-              Backported Spears 1.6.0<br>
-              TaCZ 1.2.0-hotfix2</p>
-            <p><strong>Libraries</strong><br>
-              Cloth Config 11.1.136<br>
-              Curios 5.14.1+1.20.1<br>
-              Player Animator 1.0.2-rc1+1.20<br>
-              Ranged Weapon API 2.3.4+1.20.1<br>
-              Shield API 2.2.0+1.20.1<br>
-              Spell Engine 1.10.10+1.20.1<br>
-              Spell Power 1.6.1+1.20.1</p>
-            <p>Different builds of <code>capitol-broadcast-0.1.0.jar</code> share the same filename. If versions look right and you still can’t join, compare the file checksum with the host.</p>
+            <p>Confirm your role with the host before connecting. Gamemakers need the matching Capitol Broadcast build for the <b>K</b> console. Only install Gamemaker V11 if you use its separate staff panel.</p>
+            <p>Camera crew should confirm spectator access and test recording before the round.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Check the 12 mod versions</summary>
+          <div class="detail">
+            <p>These Forge files match the arena server on December 20. The ZIP imports them together.</p>
+            <ul class="modlist"><li><a href="https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero/files/10115732">TaCZ 1.2.0-hotfix2</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/arsenal-rpg-series/files/9004172">Arsenal 1.5.1</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/backported-spears/files/10051769">Backported Spears 1.6.0</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/copper-age-backport/files/9051958">Copper Age Backport 0.1.5.1-pre</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat/files/10250537">Simple Voice Chat 2.6.28</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/cloth-config/files/5729105">Cloth Config 11.1.136</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/curios/files/6418456">Curios 5.14.1</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/playeranimator/files/4587214">Player Animator 1.0.2-rc1</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/ranged-weapon-api/files/8890972">Ranged Weapon API 2.3.4</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/shield-api/files/8890500">Shield API 2.2.0</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/spell-engine/files/9046120">Spell Engine 1.10.10</a></li><li><a href="https://www.curseforge.com/minecraft/mc-mods/spell-power/files/8981606">Spell Power 1.6.1</a></li></ul>
+          </div>
+        </details>
+        <details>
+          <summary>Can’t connect or hear anyone?</summary>
+          <div class="detail">
+            <p><strong>Mod mismatch</strong> — Check the selected profile and Forge version. Send the host the exact error privately, especially if it names Capitol or Gamemaker. Leave out extra mods for your first join.</p>
+            <p><strong>Pack declined</strong> — Select the server, choose Edit and set Server Resource Packs to Enabled. Reconnect and wait for loading to finish.</p>
+            <p><strong>Voice chat</strong> — Press V and check your microphone and output. If Bluetooth audio breaks up, try your computer’s built-in mic with earbuds for output.</p>
           </div>
         </details>
         <details>
@@ -103,13 +101,8 @@
             <p>Leave out all minimaps, Freecam, Fullbright, X-ray, ESP, combat or movement cheats, bots and Jenny Mod. Get approval before using any unlisted extras.</p>
           </div>
         </details>
-        <details>
-          <summary>Can’t connect?</summary>
-          <div class="detail">
-            <p>Send the host a private message with the exact error, the time and time zone, your launcher and Forge version, and whether you saw the resource pack prompt. Crop personal details out of screenshots.</p>
-          </div>
-        </details>
       </section>
+      <footer class="intro note">A fan-made Minecraft event by Weston Rosch and friends. Trailer and episodes coming later.</footer>
     </div>
   </main>
 </body>

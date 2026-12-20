@@ -266,3 +266,17 @@ button:hover { border-color: var(--warm); }
 .pick select:focus-visible, .pick input:focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; }
 .note { font-size: .85rem; color: var(--muted); }
 .note:empty { display: none; }
+
+#installer { scroll-margin-top: 24px; }
+.join-card { align-self: start; padding: clamp(16px, 2.1vw, 28px); border: 1px solid var(--line); background: #191917; }
+.join-card .eyebrow { margin: 0 0 14px; color: var(--warm); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.join-card .actions { flex-direction: column; }
+.join-card .actions a { width: 100%; }
+.steps { margin: 18px 0; }
+.steps li { margin: 0 0 15px; padding-left: 6px; }
+.steps li::marker { color: var(--warm); font-weight: 650; }
+.steps strong, .steps b { color: var(--fg); }
+.steps b { font-weight: 500; }
+.modlist { padding-left: 18px; }
+.modlist a { display: inline-block; padding: 5px 0; }
+footer.note { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); }
