@@ -32,7 +32,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="event.css">
-  <script src="event.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -50,54 +49,66 @@
         <p class="lede">A fan-made event by Weston Rosch and friends: a custom arena and tribute gameplay. Trailer and episodes are coming later.</p>
         <div class="actions">
           <a class="button" href="https://discord.gg/pt2N6C5D5B">Join the Discord</a>
-          <a class="button solid" href="#installer">Get latest client setup</a>
+          <a class="button solid" href="#installer">How to join</a>
         </div>
       </div>
       <section aria-labelledby="watch">
         <h2 id="watch">Watch the Games</h2>
         <p>Trailer and episodes coming later.</p>
       </section>
-      <section aria-labelledby="play">
-        <h2 id="play">Get ready for the Games</h2>
-        <p class="platform">Minecraft Java 1.20.1 · Forge 47.4.28 · Java 17</p>
-        <p>Most of the match runs on the server. Your computer still needs the Forge client, the event mods, and the resource pack.</p>
-        <h3>Resource pack</h3>
-        <p><a href="Hunger-Games-Resources-1.20.1.zip" download>Download the resource pack</a>. It has the Capitol textures and sounds, including the Fallen Anthem. Put the zip in your instance's <code>resourcepacks</code> folder without unzipping it, then turn it on in Options, Resource Packs.</p>
-
-        <div class="installer" id="installer">
-          <p>Or have a command put it there for you. Pick your system and launcher.</p>
-          <div class="pick">
-            <label>System
-              <select id="os">
-                <option value="linux">Linux</option>
-                <option value="mac">macOS</option>
-                <option value="windows">Windows</option>
-              </select>
-            </label>
-            <label>Launcher
-              <select id="launcher">
-                <option value="prism">Prism Launcher</option>
-                <option value="vanilla">Official Minecraft Launcher</option>
-                <option value="curseforge">CurseForge</option>
-                <option value="modrinth">Modrinth App</option>
-                <option value="other">Other launcher</option>
-              </select>
-            </label>
-          </div>
-          <p class="note" id="pick-note"></p>
-          <label class="sr-only" for="install-cmd">Install command</label>
-          <textarea id="install-cmd" rows="8" readonly spellcheck="false"></textarea>
-          <div class="copyline"><button type="button" data-copy="#install-cmd" data-status="#status-install">Copy command</button><span id="status-install" role="status"></span></div>
-        </div>
-
-        <h3>Client mod setup</h3>
+      <section id="installer" aria-labelledby="play">
+        <h2 id="play">Join the arena rehearsal</h2>
+        <p class="platform">Minecraft Java 1.20.1 · Forge 47.4.32 · Java 17</p>
+        <p>We’re still testing the player mod list. Check with the host in Discord for the current files and server address before installing anything.</p>
         <ol>
-          <li>Install <a href="https://prismlauncher.org/">Prism Launcher</a>, or another launcher you prefer.</li>
-          <li>Create a Minecraft Java 1.20.1 instance with Forge 47.4.28. Use Java 17.</li>
-          <li>Install the event mods in that instance. Players need Simple Voice Chat and the other event mods. The command above installs the resource pack.</li>
-          <li>Do not copy staff-only or server-only mods unless the organizers say so.</li>
-          <li>Put the matching resource pack in that instance and turn it on.</li>
+          <li>Use a separate launcher profile with its own game folder. If you already have a working setup, keep it intact.</li>
+          <li>Use the files for your role. Start without extra mods. The built arena still needs Forge.</li>
+          <li>In Multiplayer, set <strong>Server Resource Packs</strong> to <strong>Prompt</strong> or <strong>Enabled</strong>. Join and accept the pack if asked. You can skip the old pack commands.</li>
         </ol>
+        <p class="note">The server pack supplies visuals and sounds. It can’t install Forge or mods. If you’ve built here before, check with the host before joining. Enrollment can clear your inventory.</p>
+
+        <details>
+          <summary>Tributes, Gamemakers and camera crew</summary>
+          <div class="detail">
+            <p><strong>Tributes</strong> use the player profile. Once the event lobby is open, wait for your district assignment. You don’t need to run a staff command.</p>
+            <p><strong>Gamemakers</strong> need the staff role on the server. Use the matching Capitol Broadcast build for the K console. Check with the host before adding Gamemaker V11.</p>
+            <p><strong>Camera crew</strong> should confirm spectator access first. Screen recording works without a replay mod.</p>
+            <p><strong>Proximity voice</strong> is optional for joining. To talk in game, use Simple Voice Chat for Forge 1.20.1, version 2.6.28.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Compare mod versions</summary>
+          <div class="detail">
+            <p>These versions were on the arena server on <time datetime="2026-12-19">December 19, 2026</time>. Only install the files the host confirms for your role. Use this list to check for version mismatches.</p>
+            <p><strong>Gameplay</strong><br>
+              Arsenal 1.5.1+1.20.1<br>
+              Copper Age Backport 0.1.5.1-pre<br>
+              Backported Spears 1.6.0<br>
+              TaCZ 1.2.0-hotfix2</p>
+            <p><strong>Libraries</strong><br>
+              Cloth Config 11.1.136<br>
+              Curios 5.14.1+1.20.1<br>
+              Player Animator 1.0.2-rc1+1.20<br>
+              Ranged Weapon API 2.3.4+1.20.1<br>
+              Shield API 2.2.0+1.20.1<br>
+              Spell Engine 1.10.10+1.20.1<br>
+              Spell Power 1.6.1+1.20.1</p>
+            <p>Different builds of <code>capitol-broadcast-0.1.0.jar</code> share the same filename. If versions look right and you still can’t join, compare the file checksum with the host.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Allowed extras and fair play</summary>
+          <div class="detail">
+            <p>The event rules allow Distant Horizons, Better FPS, render distance improvements, Iris, Sodium, Replay and shaders that don’t reveal players or loot. Check compatibility with the event profile before adding any of them.</p>
+            <p>Leave out all minimaps, Freecam, Fullbright, X-ray, ESP, combat or movement cheats, bots and Jenny Mod. Get approval before using any unlisted extras.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can’t connect?</summary>
+          <div class="detail">
+            <p>Send the host a private message with the exact error, the time and time zone, your launcher and Forge version, and whether you saw the resource pack prompt. Crop personal details out of screenshots.</p>
+          </div>
+        </details>
       </section>
     </div>
   </main>
