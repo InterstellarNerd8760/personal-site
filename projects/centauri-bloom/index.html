@@ -82,7 +82,7 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:ligh
           <p><span class="bloom-state">118.5K</span> <span>baseline-001 — original prototype.</span></p>
           <p><span class="bloom-state">14M</span> <span><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.1">Bloom Text 0.1</a> — first larger checkpoint; 13,989,888 parameters.</span></p>
           <p><span class="bloom-state">~50M</span> <span><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.2">Bloom Text 0.2</a> and <a href="https://huggingface.co/Centauri-Bloom/Bloom-Chat-0.2">Bloom Chat 0.2</a> — second-generation base and instruction-tuned experiments.</span></p>
-          <p><span class="bloom-state">98.4M</span> <span><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3">Bloom Text 0.3</a> and <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/9">Bloom Chat 0.3</a> — current generation; chat candidates are published as Hugging Face PR revisions.</span></p>
+          <p><span class="bloom-state">98.4M</span> <span><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3">Bloom Text 0.3</a> and <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/9">Bloom Chat 0.3</a> — current generation. Text is the base model; Chat is instruction-tuned from that base, with the same parameter count. Chat candidates live in Hugging Face PR revisions.</span></p>
         </div>
         <div class="bloom-spec"><div><strong>98.4M</strong><span>Parameters</span></div><div><strong>12</strong><span>Transformer layers</span></div><div><strong>12</strong><span>Attention heads</span></div><div><strong>768</strong><span>Hidden width</span></div><div><strong>1,024</strong><span>Context tokens</span></div><div><strong>16,384</strong><span>Vocabulary</span></div></div>
         <p>Exact parameter count: 98,425,344. The initial target was roughly 2B tokens. <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/8">Text session 5</a> reports 46,998 steps and 3.08B cumulative token exposures. <a href="https://github.com/InterstellarNerd8760/centauri-bloom/pull/50">Training implementation</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/pull/51">Architecture and inference verification</a> · <a href="https://huggingface.co/Centauri-Bloom">Model repositories</a>.</p>
@@ -121,13 +121,14 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:ligh
         <h3>Bloom Chat 0.3: instruction tuning (session 5)</h3>
         <p>The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/hf/Bloom-Chat-0.3-session5-README.md">checkpoint's training record</a> reports 108,105 instruction examples added on top of the session 5 Text 0.3 base. This checkpoint is <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/9">Hugging Face PR #9</a>.</p>
         <ul>
-          <li>Private contributor instruction mix: 60,000 examples. Raw examples are not redistributed.</li>
+          <li>Contributor instruction mix: 60,000 examples. The session record identifies the contributor data, but does not pin the exact public dataset URL and revision used in this run.</li>
           <li><a href="https://huggingface.co/datasets/HuggingFaceTB/smoltalk">SmolTalk</a>: 16,000 examples.</li>
           <li>Bloom-generated arithmetic: 16,000 examples.</li>
           <li><a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a>: 3,500 examples.</li>
           <li>Everyday conversations: 2,005 examples.</li>
           <li>Multi-turn memory, additional math, and concatenated examples: 10,600 combined, calculated from the reported total. The training record does not break those slices out individually.</li>
         </ul>
+        <p><strong>Can I build my own?</strong> Yes. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/tree/main/bloom-100m">100M training code and shard builder</a> are public, and the model weights can be downloaded. Starting from a published checkpoint and training your own variant is different from rebuilding the shipped checkpoint: the exact prepared Text shards and the complete versioned Chat data mix are not linked in the public release record. See the <a href="https://github.com/InterstellarNerd8760/centauri-bloom#model-lineage-and-rebuilding">model lineage and rebuild notes</a>.</p>
         <p>The locked arithmetic benchmark is held out. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/unified-training.md">older unified trainer</a> documented a separate instruction recipe with Dolly-15k, OpenAssistant Conversations (OASST1), GSM8K training examples, and private contributor data; that list is not the session 5 manifest.</p>
         <details class="bloom-kaggle">
           <summary>Earlier Bloom datasets</summary>
