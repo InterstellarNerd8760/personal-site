@@ -67,7 +67,7 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:ligh
   </header>
   <main id="main" class="page project-page bloom-page" tabindex="-1">
     <div class="wrap entry prose">
-      <p class="kicker"><a href="/projects/">Projects</a> / Open research · Updated <time datetime="2026-12-15">December 15, 2026</time></p>
+      <p class="kicker"><a href="/projects/">Projects</a> / Open research · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
       <section class="bloom-hero" aria-labelledby="bloom-title">
         <div><h1 id="bloom-title">Centauri <em>Bloom.</em></h1>
         <p class="entry-meta"><span class="dot dot-dev"></span> Experimental models · Training paused · Contributions welcome</p>
@@ -118,9 +118,17 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:ligh
             </tbody>
           </table>
         </div>
-        <h3>Chat post-training</h3>
-        <p>The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/unified-training.md">documented instruction-tuning mix</a> combines a private contributor instruction set with <a href="https://huggingface.co/datasets/databricks/databricks-dolly-15k">Dolly-15k</a> (CC BY-SA 3.0), English first-turn replies from <a href="https://huggingface.co/datasets/OpenAssistant/oasst1">OpenAssistant Conversations (OASST1)</a> (Apache 2.0), and the <a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a> training split (MIT). This is a separate stage from base pretraining. The recipe is not a per-checkpoint manifest for Chat 0.3, and the private instruction examples are not redistributed.</p>
-        <p><a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/post-training.md">Experimental post-training</a> also documents generated tasks and training-split GSM8K for reward-based experiments. The locked arithmetic benchmark is held out, not a training dataset.</p>
+        <h3>Bloom Chat 0.3: instruction tuning (session 5)</h3>
+        <p>The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/hf/Bloom-Chat-0.3-session5-README.md">checkpoint's training record</a> reports 108,105 instruction examples added on top of the session 5 Text 0.3 base. This checkpoint is <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/9">Hugging Face PR #9</a>.</p>
+        <ul>
+          <li>Private contributor instruction mix: 60,000 examples. Raw examples are not redistributed.</li>
+          <li><a href="https://huggingface.co/datasets/HuggingFaceTB/smoltalk">SmolTalk</a>: 16,000 examples.</li>
+          <li>Bloom-generated arithmetic: 16,000 examples.</li>
+          <li><a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a>: 3,500 examples.</li>
+          <li>Everyday conversations: 2,005 examples.</li>
+          <li>Multi-turn memory, additional math, and concatenated examples: 10,600 combined, calculated from the reported total. The training record does not break those slices out individually.</li>
+        </ul>
+        <p>The locked arithmetic benchmark is held out. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/unified-training.md">older unified trainer</a> documented a separate instruction recipe with Dolly-15k, OpenAssistant Conversations (OASST1), GSM8K training examples, and private contributor data; that list is not the session 5 manifest.</p>
         <details class="bloom-kaggle">
           <summary>Earlier Bloom datasets</summary>
           <ul>
