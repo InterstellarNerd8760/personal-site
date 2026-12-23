@@ -1,3 +1,5 @@
+import json
+import re
 import subprocess
 import tempfile
 import unittest
@@ -6,7 +8,10 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
-from sync_centauri_archive import ROOT, SITE_ORIGIN, install_site, load_lock, page_path, source_checkout
+from sync_centauri_archive import (
+    GITHUB_SOURCE, LANDING_DESCRIPTION, LANDING_TITLE, ROOT, SITE_ORIGIN,
+    install_site, load_lock, page_path, source_checkout,
+)
 
 
 class PageLinks(HTMLParser):
@@ -16,6 +21,7 @@ class PageLinks(HTMLParser):
         self.references = []
         self.canonical = None
         self.refresh = None
+        self.meta = {}
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attrs):
@@ -25,8 +31,30 @@ class PageLinks(HTMLParser):
             self.links.append(attrs['href'])
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonical = attrs.get('href')
+        if tag == 'meta' and (name := attrs.get('name') or attrs.get('property')):
+            self.meta[name] = attrs.get('content')
         if tag == 'meta' and attrs.get('http-equiv', '').lower() == 'refresh':
             self.refresh = attrs.get('content')
+
+
+def assert_landing_metadata(test, path):
+    html = path.read_text(encoding='utf-8')
+    page = PageLinks(path)
+    test.assertEqual(page.canonical, SITE_ORIGIN + '/archive/')
+    test.assertEqual(page.meta['og:url'], page.canonical)
+    test.assertEqual(page.meta['robots'], 'index, follow, max-image-preview:large')
+    for key in ('og:title', 'twitter:title'):
+        test.assertEqual(page.meta[key], LANDING_TITLE)
+    for key in ('description', 'og:description', 'twitter:description'):
+        test.assertEqual(page.meta[key], LANDING_DESCRIPTION)
+    data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])
+    test.assertEqual(data['@type'], 'CollectionPage')
+    test.assertEqual(data['url'], page.canonical)
+    test.assertEqual(data['description'], page.meta['description'])
+    test.assertIn(data['relatedLink'], page.links)
+    test.assertIn(GITHUB_SOURCE, page.links)
+    test.assertIn('https://www.fermiexplorer.org/', page.links)
+    test.assertIn('not an approved payload', html)
 
 
 class SourceCheckoutTests(unittest.TestCase):
@@ -160,6 +188,17 @@ class InstallSiteTests(unittest.TestCase):
         self.assertIn('href="/archive/images?record=photos/earth.jpg&amp;category=earth#result"', nested)
         self.assertIn('href="https://example.org/edition.html"', nested)
 
+    def test_landing_metadata_is_regenerated_and_only_applies_to_archive_root(self):
+        self.page('index.html', """<main id="main"><section class="wrap archive-hero">
+<p class="intro">From the standalone site.</p></section></main>""")
+        self.page('knowledge/index.html', """<head><title>Knowledge</title>
+<meta name="description" content="Knowledge directory"></head><main id="main">Knowledge</main>""")
+        self.install()
+        assert_landing_metadata(self, self.output / 'index.html')
+        nested_path = self.output / 'knowledge/index.html'
+        self.assertEqual(PageLinks(nested_path).meta['description'], 'Knowledge directory')
+        self.assertNotIn('application/ld+json', nested_path.read_text(encoding='utf-8'))
+
     def test_pinned_legacy_menu_only_includes_built_pages(self):
         self.page('index.html')
         self.page('brief.html')
@@ -190,6 +229,9 @@ class InstallSiteTests(unittest.TestCase):
 
 
 class PublishedRoutesTests(unittest.TestCase):
+    def test_published_archive_landing_matches_generated_metadata(self):
+        assert_landing_metadata(self, ROOT / 'archive/index.html')
+
     def test_project_listings_link_directly_to_archive(self):
         for filename in ('index.html', 'projects/index.html'):
             with self.subTest(filename=filename):
