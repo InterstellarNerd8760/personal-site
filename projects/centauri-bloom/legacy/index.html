@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="Run early Centauri Bloom checkpoints in the browser and inspect their published training metrics. For current models, visit the main Bloom project page.">
+  <title>Legacy Bloom Playground &amp; Checkpoint Metrics | Centauri Bloom</title>
+  <meta name="author" content="Weston Rosch">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://westonrosch.com/projects/centauri-bloom/legacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://westonrosch.com/projects/centauri-bloom/legacy/">
+  <meta property="og:site_name" content="Weston Rosch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Legacy Bloom Playground &amp; Checkpoint Metrics | Centauri Bloom">
+  <meta property="og:description" content="Run early Centauri Bloom checkpoints in the browser and inspect their published training metrics. For current models, visit the main Bloom project page.">
+  <meta property="og:image" content="https://westonrosch.com/og/centauri-bloom.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Centauri Bloom project artwork">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@rosch_weston">
+  <meta name="twitter:creator" content="@rosch_weston">
+  <meta name="twitter:image:alt" content="Centauri Bloom project artwork">
+  <meta name="twitter:title" content="Legacy Bloom Playground &amp; Checkpoint Metrics | Centauri Bloom">
+  <meta name="twitter:description" content="Run early Centauri Bloom checkpoints in the browser and inspect their published training metrics. For current models, visit the main Bloom project page.">
+  <meta name="twitter:image" content="https://westonrosch.com/og/centauri-bloom.png">
+  <link rel="icon" type="image/svg+xml" href="/projects/centauri-bloom/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/projects/centauri-bloom/favicon-32.png">
+  <link rel="apple-touch-icon" href="/projects/centauri-bloom/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/projects/centauri-bloom/bloom.css?v=9">
+<style id="bloom-control-colors">
+#bloom-playground .bloom-chat button,#bloom-playground .bloom-chat select,#bloom-playground .bloom-chat select option{color:#f2f5f8!important;background:#18283b!important;border:1px solid #53677d!important;appearance:none;-webkit-appearance:none;text-shadow:none!important}
+#bloom-playground .bloom-chat button.bloom-control-primary{color:#082131!important;background:#86c7e5!important;border-color:#86c7e5!important}
+#bloom-playground .bloom-chat button:disabled{color:#a9b9ca!important;background:#172334!important;border-color:#53677d!important;opacity:1!important}
+#bloom-playground .bloom-chat button:not(:disabled):hover{filter:brightness(1.12)}
+#bloom-playground .bloom-chat select{appearance:auto;-webkit-appearance:menulist;color-scheme:dark}
+html[data-theme="rustic"] #bloom-playground .bloom-chat button,html[data-theme="rustic"] #bloom-playground .bloom-chat select,html[data-theme="rustic"] #bloom-playground .bloom-chat select option{color:#28251e!important;background:#fcf8f0!important;border-color:#796f60!important}
+html[data-theme="rustic"] #bloom-playground .bloom-chat button.bloom-control-primary{color:#fffaf2!important;background:#285a43!important;border-color:#285a43!important}
+html[data-theme="rustic"] #bloom-playground .bloom-chat button:disabled{color:#655d50!important;background:#e8dfd0!important;border-color:#998c78!important}
+html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:light}
+</style>
+</head>
+<body class="subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="/">Weston Rosch</a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="https://moon.westonrosch.com" target="_blank" rel="noopener noreferrer">Moon</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/vault/">Vault</a>
+      <a href="/writing/">Writing</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/about/">About</a>
+    </nav>
+    <span class="callsign">KO6OGZ<small>amateur radio</small></span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+  </header>
+  <main id="main" class="page project-page bloom-page" tabindex="-1">
+    <div class="wrap entry prose">
+      <p class="kicker"><a href="/projects/centauri-bloom/">← Back to Centauri Bloom</a></p>
+      <h1>Legacy Bloom Playground &amp; Metrics</h1>
+      <section class="bloom-section" id="bloom-playground" aria-labelledby="playground-title">
+        <p class="bloom-eyebrow">Historical inference</p><h2 id="playground-title">Legacy Bloom Playground</h2>
+        <p>This playground retains earlier checkpoints for historical comparison. For the current 98.4M generation and newer chat candidates, use <a href="https://chat.westonrosch.com/">Bloom Hub</a>. Larger checkpoints require more memory and download time.</p>
+        <div class="bloom-chat">
+          <header class="bloom-chat-head"><div><span class="bloom-chat-kicker">CENTAURI / BLOOM</span><strong>Text playground</strong></div><span class="bloom-local"><span aria-hidden="true">●</span> On-device</span></header>
+          <div class="bloom-chat-model"><label>Model <select data-bloom-model><option value="text-0.2">Bloom Text 0.2 (50M)</option><option value="chat-0.2" disabled>Bloom Chat 0.2 · checking availability</option><option value="text-0.1" selected>Bloom Text 0.1 (14M)</option><option value="baseline">baseline-001 · 118.5K</option></select></label><div class="bloom-model-info"><p role="status">Loading model…</p><p data-bloom-meta></p></div></div>
+          <div class="bloom-chat-log" data-bloom-log aria-label="Text completions"><div class="bloom-empty" data-bloom-empty><span class="bloom-chat-kicker">BEGIN AN EXPERIMENT</span><h3>What will Bloom write?</h3><p>Choose a starter or enter your own text.</p><div class="bloom-starters"><button type="button" data-starter="Once upon a time, there was a little robot">A little robot</button><button type="button" data-starter="The dog was hungry, so">Finish a sentence</button><button type="button" data-starter="One day, a spaceship landed">A spaceship</button></div></div></div>
+          <form class="bloom-composer" data-bloom-form><label for="bloom-prompt" class="bloom-chat-kicker">PROMPT</label><textarea id="bloom-prompt" maxlength="2048" rows="3" placeholder="Once upon a time…" aria-describedby="bloom-keyboard-hint" required></textarea>
+            <p id="bloom-keyboard-hint" class="bloom-chat-kicker">Enter to send · Shift+Enter for a new line</p><div class="bloom-composer-tools"><label>Length <select data-bloom-length><option value="48" selected>48 tokens</option><option value="128">128 tokens</option><option value="256">256 tokens</option></select></label><label>Temperature <select data-bloom-temp><option>0.5</option><option selected>0.8</option><option>1.0</option></select></label><label class="bloom-economy"><input type="checkbox" data-bloom-economy checked> Economy mode</label></div>
+            <div class="bloom-activity" data-bloom-activity hidden><div class="bloom-activity-row"><span class="bloom-activity-dot" aria-hidden="true"></span><span data-bloom-activity-text role="status" aria-live="polite">Generating locally…</span></div><progress data-bloom-activity-progress aria-label="Generated output toward maximum length" value="0" max="48"></progress></div><div class="bloom-chat-actions"><button class="bloom-control bloom-control-secondary" type="button" data-bloom-clear>Clear</button><button class="bloom-control bloom-control-secondary" type="button" data-bloom-retry disabled>Retry</button><span class="bloom-action-spacer"></span><button class="bloom-control bloom-control-secondary" type="button" data-bloom-stop disabled>Stop</button><button class="bloom-control bloom-control-primary" type="submit" data-bloom-generate disabled>Generate ↗</button></div>
+          </form><p class="bloom-chat-foot">Prompts and output stay on this device. The 50M model is a large download and uses more CPU than the 14M checkpoint. Generation uses a KV cache and runs in a background worker so the page stays responsive. Economy mode pauses between tokens; longer outputs use more CPU. Stop if your device becomes unusually hot.</p>
+        </div>
+        <details class="bloom-advanced"><summary>Model files &amp; advanced options</summary><p data-bloom-file-links><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.2" target="_blank" rel="noopener noreferrer">Bloom Text 0.2 (50M) ↗</a> · <a href="https://huggingface.co/Centauri-Bloom/Bloom-Chat-0.2" target="_blank" rel="noopener noreferrer">Bloom Chat 0.2 ↗</a> · <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.1" target="_blank" rel="noopener noreferrer">Bloom Text 0.1 (14M) ↗</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/releases/download/baseline-001-experimental/model.safetensors" target="_blank" rel="noopener noreferrer">baseline-001 · 118.5K ↗</a></p><label>Local compatible checkpoint <input type="file" accept=".safetensors"></label></details>
+      </section>
+      <section class="bloom-section" aria-labelledby="research">
+        <p class="bloom-eyebrow">Historical checkpoint metadata</p>
+        <h2 id="research">Live metrics for the selected legacy checkpoint.</h2>
+        <div class="bloom-release-head"><span class="bloom-chat-kicker">SELECTED CHECKPOINT / BLOOM-TEXT-0.1</span><p data-bloom-release-status role="status">Fetching Hugging Face metadata…</p></div>
+        <div class="bloom-spec bloom-metrics bloom-live-grid"><div><strong data-release-params>—</strong><span>Architecture parameters</span></div><div><strong data-release-step>—</strong><span>Training step</span></div><div><strong data-release-tokens>—</strong><span>Latest run tokens (reported)</span></div><div><strong data-release-total-tokens>—</strong><span>Cumulative token exposures</span></div><div><strong data-release-target-tokens>—</strong><span>Supervised response targets</span></div><div><strong data-release-updates>—</strong><span>Latest run optimizer updates</span></div><div><strong data-release-examples>—</strong><span>Training examples</span></div><div><strong data-release-val-examples>—</strong><span>Validation examples</span></div><div><strong data-release-loss>—</strong><span>Validation loss</span></div><div><strong data-release-train-loss>—</strong><span>Training loss</span></div><div><strong data-release-perplexity>—</strong><span>Validation perplexity</span></div><div><strong data-release-context>—</strong><span>Context tokens</span></div><div><strong data-release-vocab>—</strong><span>Vocabulary</span></div><div><strong data-release-layers>—</strong><span>Transformer layers</span></div><div><strong data-release-heads>—</strong><span>Attention heads</span></div><div><strong data-release-width>—</strong><span>Hidden width</span></div><div><strong data-release-lr>—</strong><span>Learning rate</span></div><div><strong data-release-batch>—</strong><span>Batch size</span></div><div><strong data-release-accum>—</strong><span>Gradient accumulation</span></div><div><strong data-release-elapsed>—</strong><span>Training duration</span></div></div><p class="bloom-release-details" data-release-details>Version and revision will appear when available.</p><p class="bloom-release-details" data-release-warning hidden></p><p class="bloom-release-details" data-release-provenance></p><details class="bloom-live-raw"><summary>All published metrics and architecture fields</summary><p>Values supplied by the selected Hugging Face revision. Missing metrics are not estimated.</p><pre data-release-raw>Waiting for live metadata…</pre></details><p><button class="bloom-control bloom-control-secondary" type="button" data-release-refresh>Refresh metrics</button></p>
+        <p><a data-bloom-card href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.1" target="_blank" rel="noopener noreferrer">Published weights and model card ↗</a></p>
+        <p>These live metrics follow the selected legacy checkpoint; the <a href="/projects/centauri-bloom/#models">main project page</a> describes the current generation.</p>
+        <p><a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues" target="_blank" rel="noopener noreferrer">Follow the research issues ↗</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-moon">
+    <img src="/img/moon-footer.webp" alt="" width="1600" height="280" loading="lazy" decoding="async">
+    <p class="footer-moon-credit">Moon: NASA</p>
+  </div>
+    <div class="wrap footer-inner">
+      <span>© 2026 Weston Rosch</span>
+      <span class="visitor-count" id="visitor-count"><span id="visitor-count-num">—</span> <span data-visit-label>visits</span></span>
+      <nav class="footer-links" aria-label="Contact">
+        <a href="mailto:hello@westonrosch.com">hello@westonrosch.com</a>
+        <a href="https://github.com/InterstellarNerd8760" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://x.com/rosch_weston" target="_blank" rel="noreferrer">X</a>
+        <a href="https://instagram.com/rosch_weston" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+      <span>Earth imagery: NASA / ISS crew</span>
+    </div>
+  </footer>
+  <script src="/script.js" defer></script>
+  <script src="/projects/centauri-bloom/playground.js?v=11" type="module"></script>
+</body>
+</html>
