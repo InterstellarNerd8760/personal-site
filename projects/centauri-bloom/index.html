@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05080f">
-  <meta name="description" content="Centauri Bloom is an open-source small language model experiment: 14M, 50M and 98M models, benchmarks, on-device chat and a compute-limited roadmap.">
+  <meta name="description" content="Centauri Bloom is an open-source small language model project. Explore its experimental 98.4M Text and Chat checkpoints, benchmarks, and browser demo.">
   <title>Centauri Bloom | Small Open-Source Language Models</title>
   <meta name="author" content="Weston Rosch">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Weston Rosch">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Centauri Bloom | Small Open-Source Language Models">
-  <meta property="og:description" content="Centauri Bloom is an open-source small language model experiment: 14M, 50M and 98M models, benchmarks, on-device chat and a compute-limited roadmap.">
+  <meta property="og:description" content="Centauri Bloom is an open-source small language model project. Explore its experimental 98.4M Text and Chat checkpoints, benchmarks, and browser demo.">
   <meta property="og:image" content="https://westonrosch.com/og/centauri-bloom.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   <meta name="twitter:creator" content="@rosch_weston">
   <meta name="twitter:image:alt" content="The Centauri Bloom project page on Weston Rosch's website">
   <meta name="twitter:title" content="Centauri Bloom | Small Open-Source Language Models">
-  <meta name="twitter:description" content="Centauri Bloom is an open-source small language model experiment: 14M, 50M and 98M models, benchmarks, on-device chat and a compute-limited roadmap.">
+  <meta name="twitter:description" content="Centauri Bloom is an open-source small language model project. Explore its experimental 98.4M Text and Chat checkpoints, benchmarks, and browser demo.">
   <meta name="twitter:image" content="https://westonrosch.com/og/centauri-bloom.png">
   <link rel="icon" type="image/svg+xml" href="/projects/centauri-bloom/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/projects/centauri-bloom/favicon-32.png">
@@ -48,7 +48,7 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat button.bloom-control-pri
 html[data-theme="rustic"] #bloom-playground .bloom-chat button:disabled{color:#655d50!important;background:#e8dfd0!important;border-color:#998c78!important}
 html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:light}
 </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Centauri Bloom | Small Open-Source Language Models","description":"Centauri Bloom is an open-source small language model experiment: 14M, 50M and 98M models, benchmarks, on-device chat and a compute-limited roadmap.","url":"https://westonrosch.com/projects/centauri-bloom/","dateModified":"2026-12-17","inLanguage":"en","mainEntity":{"@type":"SoftwareSourceCode","name":"Centauri Bloom","codeRepository":"https://github.com/InterstellarNerd8760/centauri-bloom","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":["Python","JavaScript"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://westonrosch.com/projects/centauri-bloom/#page","name":"Centauri Bloom | Small Open-Source Language Models","description":"Centauri Bloom is an open-source small language model project. Explore its experimental 98.4M Text and Chat checkpoints, benchmarks, and browser demo.","url":"https://westonrosch.com/projects/centauri-bloom/","dateModified":"2026-12-22","inLanguage":"en","author":{"@id":"https://westonrosch.com/#person"},"relatedLink":["https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3","https://chat.westonrosch.com/","https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/200m-readiness.md"],"mainEntity":{"@type":"SoftwareSourceCode","@id":"https://westonrosch.com/projects/centauri-bloom/#project","name":"Centauri Bloom","description":"Independent research project for small language models trained from scratch. Text 0.3 is a 98,425,344-parameter base model; Chat 0.3 is instruction-tuned from that base.","codeRepository":"https://github.com/InterstellarNerd8760/centauri-bloom","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":["Python","JavaScript"],"url":"https://westonrosch.com/projects/centauri-bloom/"}}</script>
 </head>
 <body class="subpage">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +72,7 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:ligh
         <div><h1 id="bloom-title">Centauri <em>Bloom.</em></h1>
         <p class="entry-meta"><span class="dot dot-dev"></span> Experimental models · Training paused · Contributions welcome</p>
         <p class="bloom-tagline">Open-source small language models, built from scratch for research.</p>
-        <p>Centauri Bloom is an independent open-source experiment in training small language models from random initialization on accessible hardware. It grew from a tiny prototype to a 98.4-million-parameter model with instruction-tuned chat variants. Regular training is paused due to compute constraints; source code, experimental checkpoints and contributor resources remain available.</p>
+        <p>Centauri Bloom is an independent open-source research project started by Weston Rosch to train small language models from scratch on accessible hardware. <strong>Bloom Text 0.3</strong> is the 98.4-million-parameter base model. <strong>Bloom Chat 0.3</strong> is instruction-tuned from it and has the same parameter count. Both are experimental; the <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3">Hugging Face model card</a> links to their pinned checkpoints. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/200m-readiness.md">200M-parameter Bloom 0.4</a> is a target, not a released model.</p>
         <p class="project-actions"><a class="btn btn-solid" href="https://github.com/InterstellarNerd8760/centauri-bloom" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn btn-ghost" href="https://discord.gg/mThAEaEgWf" target="_blank" rel="noopener noreferrer">Join Discord ↗</a><a class="btn btn-ghost" href="https://chat.westonrosch.com/">Chat with Bloom</a><a class="btn btn-ghost" href="#models">Models &amp; benchmarks</a><a class="btn btn-ghost" href="#contribute">Contribute</a></p></div><svg viewBox="0 0 240 240" aria-hidden="true" class="bloom-mark"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(0 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(60 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(120 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(180 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(240 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(300 120 120)"/><circle cx="120" cy="120" r="11"/><circle cx="120" cy="120" r="105" stroke-dasharray="1 8"/></g></svg>
       </section>
       <section class="bloom-section" id="models" aria-labelledby="models-title">
@@ -95,7 +95,7 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:ligh
 <tr><th scope="row">Session 5</th><td>71.7%</td><td>0.7914</td><td><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/9">Session 5 report</a></td></tr></tbody></table></div>
         <p><strong>Base-model evaluation:</strong> Held-out bits per byte fell from 0.8567 in <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/6">Text session 4</a> to 0.8485 in <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/8">Text session 5</a> on the same shard set. This is separate from chat arithmetic and loss. See the <a href="https://github.com/InterstellarNerd8760/centauri-bloom/pull/52">earlier pretraining run</a>, <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/9/files">session 5 evaluation files</a>, and <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/bloom-100m/bloom100m/evaluate.py">evaluation code</a>.</p>
         <p><strong>Earlier 14M benchmark:</strong> <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues/21#issuecomment-7185317878">9/48 points across 24 manually graded prompts</a>. This used a different rubric and cannot be compared to the arithmetic table. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/unified-training.md">50M training notes</a> are also available.</p>
-        <h3>Community evaluation</h3><p>Independent community benchmark work has also been undertaken. Numerical results will be included when the report and evaluation procedure can be verified. Bloom still makes factual, reasoning and coding errors; it is not a reliable general-purpose assistant.</p>
+        <h3>Community evaluation</h3><p>A <a href="https://github.com/InterstellarNerd8760/centauri-bloom/tree/main/experiments/chat-03-session5-cpu">separate CPU reproduction</a> matched Chat 0.3 session 5’s locked arithmetic score of 147/205 (71.7%). It did not reproduce validation loss. A <a href="https://github.com/InterstellarNerd8760/centauri-bloom/tree/main/experiments/chat-03-sign-diagnostic">separate signed-arithmetic diagnostic</a> found zero correct negative answers across 24 attempts. Neither is a general reliability score; Bloom still makes factual, reasoning, and coding errors.</p>
         <p class="project-actions"><a class="btn btn-solid" href="https://chat.westonrosch.com/">Try Bloom Chat 0.3</a><a class="btn btn-ghost" href="https://github.com/InterstellarNerd8760/centauri-bloom/issues/21">Contribute benchmarks ↗</a></p>
       </section>
       <section class="bloom-section" id="datasets" aria-labelledby="datasets-title">
@@ -121,12 +121,12 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:ligh
         <h3>Bloom Chat 0.3: instruction tuning (session 5)</h3>
         <p>The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/hf/Bloom-Chat-0.3-session5-README.md">checkpoint's training record</a> reports 108,105 instruction examples added on top of the session 5 Text 0.3 base. This checkpoint is <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/9">Hugging Face PR #9</a>.</p>
         <ul>
-          <li>Contributor instruction mix: 60,000 examples. The session record identifies the contributor data, but does not pin the exact public dataset URL and revision used in this run.</li>
-          <li><a href="https://huggingface.co/datasets/HuggingFaceTB/smoltalk">SmolTalk</a>: 16,000 examples.</li>
+          <li>Contributor instruction mix: 60,000 selected; 59,768 used in training and 232 held out. The exact public dataset URL and revision have not been verified.</li>
+          <li><a href="https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk">SmolTalk (smol-smoltalk subset)</a>: 16,000 examples.</li>
           <li>Bloom-generated arithmetic: 16,000 examples.</li>
           <li><a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a>: 3,500 examples.</li>
           <li>Everyday conversations: 2,005 examples.</li>
-          <li>Multi-turn memory, additional math, and concatenated examples: 10,600 combined, calculated from the reported total. The training record does not break those slices out individually.</li>
+          <li>Additional examples include multi-turn memory, extra math, and concatenated samples. The public record does not pin the full prepared mixture and split.</li>
         </ul>
         <p><strong>Can I build my own?</strong> Yes. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/tree/main/bloom-100m">100M training code and shard builder</a> are public, and the model weights can be downloaded. Starting from a published checkpoint and training your own variant is different from rebuilding the shipped checkpoint: the exact prepared Text shards and the complete versioned Chat data mix are not linked in the public release record. See the <a href="https://github.com/InterstellarNerd8760/centauri-bloom#model-lineage-and-rebuilding">model lineage and rebuild notes</a>.</p>
         <p>The locked arithmetic benchmark is held out. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/unified-training.md">older unified trainer</a> documented a separate instruction recipe with Dolly-15k, OpenAssistant Conversations (OASST1), GSM8K training examples, and private contributor data; that list is not the session 5 manifest.</p>
@@ -144,7 +144,7 @@ html[data-theme="rustic"] #bloom-playground .bloom-chat select{color-scheme:ligh
         <p class="bloom-eyebrow">Future direction</p><h2 id="roadmap-title">Scale when compute allows.</h2>
         <div class="bloom-progress">
           <p><span class="bloom-state">Current</span> <span>~100M: preserve existing models and improve evaluation, documentation and reproducibility. No regular training scheduled.</span></p>
-          <p><span class="bloom-state bloom-pending">Possible</span> <span>~200M: a future experiment if contributor interest, data, evaluation and compute align. Not an announced release.</span></p>
+          <p><span class="bloom-state bloom-pending">Target</span> <span><a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/200m-readiness.md">Bloom 0.4 (~200M)</a>: the next experimental size target, pending data, evaluation, and compute. No new training run or release announced.</span></p>
           <p><span class="bloom-state bloom-planned">Deferred</span> <span>1B: outside the current budget; reconsider only with substantial donated GPU capacity or thousands of dollars in compute credits. No delivery date.</span></p>
         </div>
         <p>The original collaborative training ambition remains a research direction, not a functioning distributed network. Contributions remain welcome, including evaluation, data audits, inference, reproducibility and compute support. Get in touch through <a href="https://discord.gg/mThAEaEgWf">Discord</a>, <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues">GitHub</a> or the contact links below.</p>
