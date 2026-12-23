@@ -36,6 +36,19 @@ SOURCE_REPO = "https://github.com/InterstellarNerd8760/centauri-archive"
 SITE_ORIGIN = "https://westonrosch.com"
 GITHUB_SOURCE = "https://github.com/InterstellarNerd8760/centauri-archive"
 
+LANDING_TITLE = "Centauri Archive: Open-Source Record of Earth · Weston Rosch"
+LANDING_DESCRIPTION = (
+    "Centauri Archive is Weston Rosch's open-source digital prototype for a self-describing "
+    "record of Earth, with an encyclopedia, image library and decoding experiments."
+)
+LANDING_INTRO = (
+    "Centauri Archive is Weston Rosch’s independent, open-source project to build a compact, "
+    "self-describing record of Earth, life and human civilization. The digital prototype includes "
+    "an encyclopedia, a credited image library and decoding experiments. A passive carrier is "
+    'only a proposal for <a href="https://www.fermiexplorer.org/">Fermi Explorer</a>, '
+    f'not an approved payload. <a href="{GITHUB_SOURCE}">Source repository</a>.'
+)
+
 GTAG = """  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q6MDTRSW0F"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q6MDTRSW0F');</script>
 """
@@ -334,6 +347,28 @@ def rewrite_zip_links(html: str) -> str:
     return html
 
 
+def landing_schema(page_url: str) -> str:
+    data = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": LANDING_TITLE,
+        "url": page_url,
+        "description": LANDING_DESCRIPTION,
+        "inLanguage": "en",
+        "author": {"@type": "Person", "name": "Weston Rosch"},
+        "relatedLink": GITHUB_SOURCE,
+    }
+    return f'  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
+
+
+def describe_landing(main: str) -> str:
+    return re.sub(
+        r'(<section class="wrap archive-hero"[^>]*>.*?<p class="intro">).*?(</p>)',
+        lambda match: match[1] + LANDING_INTRO + match[2],
+        main, count=1, flags=re.S,
+    )
+
+
 def decorate_page(path: Path, filename: str, pages: set[str]):
     html = path.read_text(encoding="utf-8")
     html = rewrite_zip_links(html)
@@ -347,6 +382,12 @@ def decorate_page(path: Path, filename: str, pages: set[str]):
     body_class = body_classes(html, filename)
     main = extract_main(html)
     outside_main = html.replace(main, "", 1)
+    structured_data = ""
+    if filename == "index.html":
+        title = escape(LANDING_TITLE)
+        description = escape(LANDING_DESCRIPTION)
+        main = describe_landing(main)
+        structured_data = landing_schema(page_url)
     trailing = extract_trailing_scripts(outside_main)
     styles = extra_stylesheets(html)
     scripts = extra_scripts(outside_main)
@@ -365,7 +406,7 @@ def decorate_page(path: Path, filename: str, pages: set[str]):
   <meta property="og:description" content="{description}">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
-{styles}{scripts}</head>
+{structured_data}{styles}{scripts}</head>
 <body class="{body_class}">
 {SITE_HEADER}{subnav(outside_main, filename, pages)}
 {rewrite_page_links(main, filename, pages)}
