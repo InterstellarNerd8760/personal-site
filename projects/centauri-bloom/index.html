@@ -66,14 +66,14 @@
       </section>
       <section class="bloom-section" id="models" aria-labelledby="models-title">
         <p class="bloom-eyebrow">Model family</p><h2 id="models-title">Current public models.</h2>
-        <p>Text models complete prompts; Chat models are instruction-tuned variants, not separate parameter scales. All are experimental.</p>
+        <p>Text models complete prompts; Chat models are instruction-tuned variants, not separate parameter scales. The public 0.3 checkpoints and browser demo remain available; 0.4 is a separate base-model training experiment.</p>
         <div class="bloom-progress">
           <p><span class="bloom-state">98.4M</span> <span><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3">Bloom Text 0.3</a> and <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/9">Bloom Chat 0.3</a> — current generation. Text is the base model; Chat is instruction-tuned from that base, with the same parameter count. Chat candidates live in Hugging Face PR revisions.</span></p>
         </div>
         <p class="bloom-release-details"><a href="./legacy/#model-history">Earlier generations, datasets and benchmarks (118K–50M) ↗</a></p>
         <div class="bloom-spec"><div><strong>98.4M</strong><span>Parameters</span></div><div><strong>12</strong><span>Transformer layers</span></div><div><strong>12</strong><span>Attention heads</span></div><div><strong>768</strong><span>Hidden width</span></div><div><strong>1,024</strong><span>Context tokens</span></div><div><strong>16,384</strong><span>Vocabulary</span></div></div>
         <p>Exact parameter count: 98,425,344. The initial target was roughly 2B tokens. <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/8">Text session 5</a> reports 46,998 steps and 3.08B cumulative token exposures. <a href="https://github.com/InterstellarNerd8760/centauri-bloom/pull/50">Training implementation</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/pull/51">Architecture and inference verification</a> · <a href="https://huggingface.co/Centauri-Bloom">Model repositories</a>.</p>
-        <h3>Reported evaluation results</h3>
+        <h3>Reported evaluation results · 0.3</h3>
         <p>Successive Chat 0.3 candidates improved on the same locked 205-item exact-match arithmetic evaluation with chat-formatted prompts. The loss column measures validation loss on assistant tokens; lower is better. These are maintainer-reported results, not broad capability scores or independently reproduced measurements.</p>
         <div class="bloom-spec"><div><strong>71.7%</strong><span>Arithmetic accuracy (147/205)</span></div><div><strong>0.7914</strong><span>Validation loss</span></div><div><strong>100%</strong><span>Reported stop rate</span></div></div>
         <div role="region" aria-label="Chat benchmark comparison" tabindex="0" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><caption>Chat 0.3 revisions, December 2026</caption><thead><tr><th scope="col">HF revision</th><th scope="col">Arithmetic</th><th scope="col">Validation loss</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Session 2</th><td>67.3%</td><td>0.8662</td><td><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3/discussions/3">Session 2 report</a></td></tr>
@@ -87,11 +87,11 @@
       <section class="bloom-section" id="datasets" aria-labelledby="datasets-title">
         <p class="bloom-eyebrow">Data provenance</p>
         <h2 id="datasets-title">What Bloom trained on.</h2>
-        <h3>Bloom Text 0.3: base pretraining (98.4M)</h3>
-        <p>Bloom Text 0.3 was trained from scratch. The seven sources below make up the <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/bloom-100m/bloom100m/sources.py">documented shard recipe</a>. The percentages are target shares, not measured proportions for an individual checkpoint. Small curated sources can come in below target.</p>
-        <div role="region" aria-label="Bloom Text 0.3 pretraining datasets" tabindex="0" style="overflow-x:auto">
+        <h3>Bloom Text 0.3 and 0.4: base pretraining</h3>
+        <p>Bloom Text 0.3 was trained from scratch. The first 0.4 training milestone reused the existing seven-source English-oriented text mixture below, not a 0.3 checkpoint. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/bloom-100m/bloom100m/sources.py">documented shard recipe</a> lists target shares, not measured source proportions for a particular checkpoint. Small curated sources can come in below target.</p>
+        <div role="region" aria-label="Bloom Text pretraining datasets" tabindex="0" style="overflow-x:auto">
           <table style="width:100%;border-collapse:collapse;text-align:left">
-            <caption>Text 0.3 pretraining sources and target mix</caption>
+            <caption>Existing Text pretraining mixture and target shares</caption>
             <thead><tr><th scope="col">Source</th><th scope="col">What it adds</th><th scope="col">Target share</th><th scope="col">Source terms</th></tr></thead>
             <tbody>
               <tr><th scope="row"><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu">FineWeb-Edu</a></th><td>Educational web text, sample-10BT</td><td>72%</td><td>ODC-By 1.0; underlying web rights vary</td></tr>
@@ -117,7 +117,7 @@
         <p><strong>Can I build my own?</strong> Yes. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/tree/main/bloom-100m">100M training code and shard builder</a> are public, and the model weights can be downloaded. Starting from a published checkpoint and training your own variant is different from rebuilding the shipped checkpoint: the exact prepared Text shards and the complete versioned Chat data mix are not linked in the public release record. See the <a href="https://github.com/InterstellarNerd8760/centauri-bloom#model-lineage-and-rebuilding">model lineage and rebuild notes</a>.</p>
         <p>The locked arithmetic benchmark is held out. The <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/unified-training.md">older unified trainer</a> documented a separate instruction recipe with Dolly-15k, OpenAssistant Conversations (OASST1), GSM8K training examples, and private contributor data; that list is not the session 5 manifest.</p>
         <p>For the prototype, earlier 14M and 50M datasets and their evaluation results, see the <a href="./legacy/#model-history">historical model archive</a>.</p>
-        <p>The website-writing pilot, Wikipedia-heavy expansion and 0.4 experiment have separate inventories. GoodWiki is a filtered slice, not a full Wikipedia dump. See the <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues/11">ongoing dataset audit</a> for provenance and licensing review.</p>
+        <p>GoodWiki is the existing filtered Wikipedia slice, not a full dump. A larger English Wikipedia stage, website-writing pilot and 0.4 instruction tuning are not part of the verified 0.4 milestone. See the <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues/11">ongoing dataset audit</a> for provenance and licensing review.</p>
       </section>
 
       <section class="bloom-section" id="roadmap" aria-labelledby="roadmap-title">
@@ -144,15 +144,15 @@
       <section class="bloom-section" id="train" aria-labelledby="training-tracks">
         <p class="bloom-eyebrow">Training / Contribute compute</p>
         <h2 id="training-tracks">Train the model.</h2>
-        <p>Historical training tools remain available. The first 0.4 pretraining milestone is complete; coordinate further experiments and pin the intended parent checkpoint before running or uploading candidates. The unified notebook covers earlier generations; the <a href="https://github.com/InterstellarNerd8760/centauri-bloom/pull/50">100M training implementation</a> provides newer Kaggle tools.</p>
+        <p>Historical training tools remain available. For 0.4, coordinate with the maintainer before starting a run; use the exact 0.4 configuration, tokenizer, compatible shards and full resumable parent checkpoint recorded for the run. See the <a href="./training/#checkpoint-title">checkpoint lineage</a> and <a href="https://github.com/InterstellarNerd8760/centauri-bloom/tree/main/bloom-100m">pretraining implementation</a> (the public 0.3 config is not a 0.4 resume). The older 100M Kaggle tools and unified notebook below are historical references.</p>
         <div class="bloom-roles bloom-single-trainer"><article>
-          <h3>Bloom Trainer</h3>
+          <h3>Earlier-generation Bloom Trainer</h3>
           <p>Earlier-generation trainer with configurable datasets and step budgets. Review the training guide for supported checkpoints, authorized datasets and candidate submission.</p>
           <div class="bloom-training-options"><a class="btn btn-solid" href="https://colab.research.google.com/github/InterstellarNerd8760/centauri-bloom/blob/main/notebooks/bloom-trainer.ipynb" target="_blank" rel="noopener noreferrer">Open trainer ↗</a><a class="btn btn-ghost" href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/unified-training.md" target="_blank" rel="noopener noreferrer">Training guide ↗</a></div>
           <p>Choose a GPU, confirm data permission, authorize, train, and review the submitted PR before merging.</p>
           <details class="bloom-kaggle"><summary>Upload recovery</summary><p>If a completed run fails to upload, use its saved Drive folder. No retraining is necessary.</p><p><a href="https://colab.research.google.com/github/InterstellarNerd8760/centauri-bloom/blob/main/notebooks/bloom-upload-recovery.ipynb" target="_blank" rel="noopener noreferrer">Open upload recovery ↗</a></p></details>
         </article></div>
-        <p><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.1/discussions" target="_blank" rel="noopener noreferrer">Review submissions ↗</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues" target="_blank" rel="noopener noreferrer">Training issues ↗</a></p>
+        <p><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.1/discussions" target="_blank" rel="noopener noreferrer">Historical submissions ↗</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues" target="_blank" rel="noopener noreferrer">Training issues ↗</a></p>
       </section>
       <section class="bloom-section" aria-labelledby="contribute">
         <p class="bloom-eyebrow">03 / Participate</p>
