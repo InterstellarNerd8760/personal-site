@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +21,17 @@ try {
   for (const directory of ['assets', 'icons']) {
     cpSync(join(dist, directory), join(chat, directory), { recursive: true });
   }
-  copyFileSync(join(dist, 'index.html'), join(chat, 'index.html'));
+  // The upstream pinned build provides OG text but not explicit X text tags.
+  // Retain the upstream copy as the source of truth and derive only missing tags.
+  let html = readFileSync(join(dist, 'index.html'), 'utf8');
+  for (const field of ['title', 'description']) {
+    if (!html.includes(`name="twitter:${field}"`)) {
+      const source = html.match(new RegExp(`<meta property="og:${field}" content="([^"]+)">`));
+      if (!source) throw new Error(`Bloom Hub missing og:${field}`);
+      html = html.replace('</head>', `  <meta name="twitter:${field}" content="${source[1]}">\n</head>`);
+    }
+  }
+  writeFileSync(join(chat, 'index.html'), html);
 } finally {
   rmSync(checkout, { recursive: true, force: true });
 }
