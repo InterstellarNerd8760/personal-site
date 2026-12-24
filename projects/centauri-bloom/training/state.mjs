@@ -54,3 +54,11 @@ export function freshness(state,now=Date.now()){
   const age=Math.max(0,now-date(state.heartbeat.at));
   return {label:age>maxAge?"Stale · last observed running":"Last observed running",stale:age>maxAge};
 }
+
+// Only accepted session IDs count; the rehearsal is not a numbered training session.
+export function sessionLabel(state,id=state.latest?.session_id){
+  if(!state.sessions.has(id))return "Session not yet observed";
+  if(id==="text04-rehearsal")return "Rehearsal";
+  const number=[...state.sessions].filter(s=>s!=="text04-rehearsal").indexOf(id)+1;
+  return "Session "+number;
+}
