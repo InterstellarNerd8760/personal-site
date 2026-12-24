@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="Measured training progress for the experimental Centauri Bloom Text 0.4 model.">
+  <title>Training Monitor | Centauri Bloom</title>
+  <link rel="canonical" href="https://westonrosch.com/projects/centauri-bloom/training/">
+  <link rel="icon" type="image/svg+xml" href="/projects/centauri-bloom/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="../bloom.css?v=9">
+  <link rel="stylesheet" href="./monitor.css">
+</head>
+<body class="subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="/">Weston Rosch</a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="https://moon.westonrosch.com" target="_blank" rel="noopener noreferrer">Moon</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/vault/">Vault</a>
+      <a href="/writing/">Writing</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/about/">About</a>
+    </nav>
+    <span class="callsign">KO6OGZ<small>amateur radio</small></span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+  </header>
+
+  <main id="main" class="page project-page bloom-page bloom-monitor" tabindex="-1">
+    <div class="wrap entry prose">
+      <p class="kicker"><a href="/projects/">Projects</a> / <a href="../">Centauri Bloom</a> / Training</p>
+      <div class="monitor-heading">
+        <div><p class="bloom-eyebrow">Open research / 200M class</p><h1>Training <em>Bloom.</em></h1>
+          <p class="monitor-intro">An observed record of Bloom Text 0.4 pretraining, not a model release.</p></div>
+        <p class="monitor-badge" id="status-badge">Last observed running</p>
+      </div>
+      <div class="monitor-source">
+        <p id="freshness" role="status">Observed snapshot · <time datetime="2026-12-24T00:48:34.363Z">24 Dec 2026 · 00:48 UTC</time>. Automatic provider connection not yet configured.</p>
+        <button type="button" id="refresh" class="monitor-refresh" disabled>Check for new snapshot</button>
+      </div>
+      <section class="monitor-progress" aria-labelledby="progress-title">
+        <div class="monitor-progress-label"><p class="bloom-eyebrow" id="progress-title">Current session cap</p><strong id="session-percent">33.0%</strong></div>
+        <p class="monitor-token-total"><span id="exposures">32.96M</span> <span class="monitor-token-unit">/ <span id="cap">100.01M</span> token exposures</span></p>
+        <progress id="session-progress" value="32964608" max="100007936" aria-label="Cumulative tokens toward current session cap"></progress>
+        <p class="monitor-subline" id="step-session">Step 503 / 1,526 · 473 steps since resume · 30,998,528 exposures this session</p>
+        <p class="monitor-subline" id="remaining">Estimated remaining at last observed rate: 1h 10m 47s (not a guarantee).</p>
+        <p class="monitor-plan">Full training schedule (planning, not a commitment): <strong id="plan">4B</strong> exposures. Current cap above is separate.</p>
+      </section>
+      <section class="monitor-metrics" aria-label="Observed training metrics">
+        <div><span>Session elapsed</span><strong id="session-time">32m 44s</strong><small>Trainer wall time</small></div>
+        <div><span>Cumulative elapsed</span><strong id="total-time">35m 23s</strong><small>Recorded trainer time only</small></div>
+        <div><span>Session throughput</span><strong id="throughput">15,783</strong><small>Tokens / second, includes evaluation &amp; checkpoint</small></div>
+        <div><span>Train loss</span><strong id="loss">5.4595</strong><small id="loss-step">Observed step 503 · logging rank</small></div>
+        <div><span>Validation</span><strong id="val-bpb">1.9356 <small>bpb</small></strong><small id="val-step">Measured at step 400</small></div>
+        <div><span>Skipped updates</span><strong id="skips">0</strong><small>Exposures may include skipped updates</small></div>
+      </section>
+      <section class="monitor-section" aria-labelledby="curves-title">
+        <div class="monitor-section-head"><div><p class="bloom-eyebrow">Measured samples</p><h2 id="curves-title">Loss history.</h2></div><p>Lower is better. Different units, separate scales.</p></div>
+        <div class="monitor-curves">
+          <figure><figcaption>Training loss · current session <span>Cross entropy</span></figcaption><div id="train-chart" class="monitor-chart" aria-hidden="true">Chart requires JavaScript.</div></figure>
+          <figure><figcaption>Held-out validation <span>Bits per byte</span></figcaption><div id="val-chart" class="monitor-chart" aria-hidden="true">Chart requires JavaScript.</div></figure>
+        </div>
+        <details class="monitor-history"><summary>Read measured history as a table</summary><div class="monitor-table-scroll" tabindex="0" role="region" aria-label="Training observations"><table><thead><tr><th scope="col">Session</th><th scope="col">Step</th><th scope="col">Exposures</th><th scope="col">Train loss</th><th scope="col">Validation bpb</th></tr></thead><tbody id="history"><tr><td>Rehearsal</td><td>30</td><td>1,966,080</td><td>7.8950</td><td>3.0986</td></tr><tr><td>Continuation</td><td>400</td><td>26,214,400</td><td>5.4257</td><td>1.9356</td></tr><tr><td>Continuation</td><td>503</td><td>32,964,608</td><td>5.4595</td><td>—</td></tr></tbody></table></div></details>
+      </section>
+      <section class="monitor-section" aria-labelledby="checkpoint-title">
+        <p class="bloom-eyebrow">Resume and verification</p><h2 id="checkpoint-title">Checkpoint lineage.</h2>
+        <dl class="monitor-keyval">
+          <div><dt>Session</dt><dd id="session-name">100M continuation</dd></div>
+          <div><dt>Resumed from</dt><dd id="resumed">Step 30 · 1,966,080 exposures</dd></div>
+          <div><dt>Latest in-session save</dt><dd id="local-checkpoint">Step 400 · not yet durable</dd></div>
+          <div><dt>Verified durable checkpoint</dt><dd id="durable-checkpoint">Step 30 · 1,966,080 exposures</dd></div>
+          <div><dt>Current data stage</dt><dd id="dataset">Existing English-oriented seven-source text mixture</dd></div>
+          <div><dt>Model / compute</dt><dd id="architecture">197,655,552 parameters · 2 × NVIDIA Tesla T4</dd></div>
+        </dl>
+        <p class="monitor-note">A periodic save is not necessarily available outside the active compute session. A durable checkpoint is shown only after its output is verified. A completed session is not a released model.</p>
+        <p class="monitor-note">The public monitor contains sanitized metrics only. An observation may be delayed; it does not advance progress between updates.</p>
+        <p><a href="../">← Centauri Bloom</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues/82">Monitor implementation ↗</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-moon">
+    <img src="/img/moon-footer.webp" alt="" width="1600" height="280" loading="lazy" decoding="async">
+    <p class="footer-moon-credit">Moon: NASA</p>
+  </div>
+    <div class="wrap footer-inner">
+      <span>© 2026 Weston Rosch</span>
+      <span class="visitor-count" id="visitor-count"><span id="visitor-count-num">—</span> <span data-visit-label>visits</span></span>
+      <nav class="footer-links" aria-label="Contact">
+        <a href="mailto:hello@westonrosch.com">hello@westonrosch.com</a>
+        <a href="https://github.com/InterstellarNerd8760" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://x.com/rosch_weston" target="_blank" rel="noreferrer">X</a>
+        <a href="https://instagram.com/rosch_weston" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+      <span>Earth imagery: NASA / ISS crew</span>
+    </div>
+  </footer>
+  <script src="/script.js" defer></script>
+  <script type="module" src="./monitor.mjs"></script>
+</body>
+</html>
