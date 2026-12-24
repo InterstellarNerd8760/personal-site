@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {accept,ingest,freshState,freshness} from "./state.mjs";
+import {accept,ingest,freshState,freshness,sessionLabel} from "./state.mjs";
 const doc=JSON.parse(readFileSync(new URL("./status.json",import.meta.url)));
 const seeded=()=>{const s=freshState();assert.equal(ingest(s,doc),14);return s};
 test("observed seed: training, validation, local and durable are independent",()=>{const s=seeded();assert.equal(s.latest.step,503);assert.equal(s.latest.tokens_seen,32964608);assert.equal(s.validation.step,400);assert.equal(s.validation.bpb,1.9356);assert.equal(s.local.step,400);assert.equal(s.durable.step,30);assert.equal(s.durable.tokens,1966080)});
@@ -9,3 +9,25 @@ test("replay and old packets cannot move counts or refresh staleness",()=>{const
 test("timed checkpoint null validation does not erase measurement",()=>{const s=seeded();const next={...s.latest,sequence:14,event_type:"checkpoint_local",step:510,tokens_seen:33423360,reported_at:"2026-12-24T00:49:00Z",checkpoint_step:510,validation_step:null,validation_bpb:null};assert.equal(accept(s,next),true);assert.equal(s.validation.step,400);assert.equal(s.heartbeat.step,503);assert.equal(s.local.step,510);assert.equal(s.durable.step,30)});
 test("resume only from durable checkpoint; abandoned observations are excluded from lineage",()=>{const s=seeded(),p=s.latest;assert.equal(accept(s,{...p,session_id:"bad",sequence:1,session_start_step:400,session_start_tokens:26214400}),false);assert.equal(accept(s,{...p,session_id:"resume-2",sequence:1,step:31,tokens_seen:2031616,session_start_step:30,session_start_tokens:1966080,session_elapsed_sec:5,reported_at:"2026-12-24T00:50:00Z",last_heartbeat_step:31,last_heartbeat_at:"2026-12-24T00:50:00Z",validation_step:null,validation_bpb:null,checkpoint_status:"none",checkpoint_step:null}),true);assert.equal(s.latest.step,31);assert.equal(s.series.length,1);assert.equal(s.history.filter(r=>r.abandoned).length,13);assert.equal(s.lineageSeries.length,2);assert.equal(accept(s,{...p,sequence:999,reported_at:"2026-12-24T00:51:00Z"}),false)});
 test("invalid documents and schema rejected",()=>{const s=freshState();assert.equal(ingest(s,{schema_version:1,events:[{step:2}]}),0);assert.equal(s.latest,null)});
+
+test("numbered session labels count accepted continuations, exclude rehearsal and stay stable on replay",()=>{
+  const s=seeded(),p=s.latest;
+  assert.equal(sessionLabel(s,"text04-rehearsal"),"Rehearsal");
+  assert.equal(sessionLabel(s),"Session 1");
+  assert.equal(sessionLabel(s,"text04-200m-continuation"),"Session not yet observed");
+  assert.equal(accept(s,{...p,session_id:"text04-200m-continuation",sequence:1,session_start_step:400,session_start_tokens:26214400}),false);
+  assert.equal(sessionLabel(s),"Session 1");
+  const completed={...p,sequence:14,step:1526,tokens_seen:100007936,reported_at:"2026-12-24T02:00:00Z",status:"completed",durable_checkpoint_step:1526,durable_checkpoint_tokens:100007936,durable_checkpoint_reported_at:"2026-12-24T02:00:00Z"};
+  assert.equal(accept(s,completed),true);
+  const second={...completed,session_id:"text04-200m-continuation",sequence:1,step:3052,tokens_seen:200015872,session_start_step:1526,session_start_tokens:100007936,reported_at:"2026-12-24T04:00:00Z",durable_checkpoint_step:3052,durable_checkpoint_tokens:200015872,durable_checkpoint_reported_at:"2026-12-24T04:00:00Z",session_elapsed_sec:6200};
+  assert.equal(accept(s,second),true);
+  assert.equal(sessionLabel(s),"Session 2");
+  assert.equal(sessionLabel(s,p.session_id),"Session 1");
+  const third={...second,session_id:"text04-500m-continuation",sequence:1,step:3053,tokens_seen:200081408,session_start_step:3052,session_start_tokens:200015872,session_target_step:7630,session_elapsed_sec:4,reported_at:"2026-12-24T04:10:00Z",status:"running"};
+  assert.equal(accept(s,third),true);
+  assert.equal(sessionLabel(s),"Session 3");
+  assert.equal(s.durable.step,3052);
+  assert.equal(accept(s,{...second,sequence:999,reported_at:"2026-12-24T04:11:00Z"}),false);
+  assert.equal(sessionLabel(s),"Session 3");
+  assert.equal(sessionLabel(s,second.session_id),"Session 2");
+});

@@ -44,7 +44,7 @@
         <button type="button" id="refresh" class="monitor-refresh" disabled>Check for new snapshot</button>
       </div>
       <section class="monitor-progress" aria-labelledby="progress-title">
-        <div class="monitor-progress-label"><p class="bloom-eyebrow" id="progress-title">Current session cap</p><strong id="session-percent">33.0%</strong></div>
+        <div class="monitor-progress-label"><p class="bloom-eyebrow" id="progress-title">Session 1 · Current session cap</p><strong id="session-percent">33.0%</strong></div>
         <p class="monitor-token-total"><span id="exposures">32.96M</span> <span class="monitor-token-unit">/ <span id="cap">100.01M</span> token exposures</span></p>
         <progress id="session-progress" value="32964608" max="100007936" aria-label="Cumulative tokens toward current session cap"></progress>
         <p class="monitor-subline" id="step-session">Step 503 / 1,526 · 473 steps since resume · 30,998,528 exposures this session</p>
@@ -65,12 +65,12 @@
           <figure><figcaption>Training loss · current session <span>Cross entropy</span></figcaption><div id="train-chart" class="monitor-chart" aria-hidden="true">Chart requires JavaScript.</div></figure>
           <figure><figcaption>Held-out validation <span>Bits per byte</span></figcaption><div id="val-chart" class="monitor-chart" aria-hidden="true">Chart requires JavaScript.</div></figure>
         </div>
-        <details class="monitor-history"><summary>Read measured history as a table</summary><div class="monitor-table-scroll" tabindex="0" role="region" aria-label="Training observations"><table><thead><tr><th scope="col">Session</th><th scope="col">Step</th><th scope="col">Exposures</th><th scope="col">Train loss</th><th scope="col">Validation bpb</th></tr></thead><tbody id="history"><tr><td>Rehearsal</td><td>30</td><td>1,966,080</td><td>7.8950</td><td>3.0986</td></tr><tr><td>Continuation</td><td>400</td><td>26,214,400</td><td>5.4257</td><td>1.9356</td></tr><tr><td>Continuation</td><td>503</td><td>32,964,608</td><td>5.4595</td><td>—</td></tr></tbody></table></div></details>
+        <details class="monitor-history"><summary>Read measured history as a table</summary><div class="monitor-table-scroll" tabindex="0" role="region" aria-label="Training observations"><table><thead><tr><th scope="col">Session</th><th scope="col">Step</th><th scope="col">Exposures</th><th scope="col">Train loss</th><th scope="col">Validation bpb</th></tr></thead><tbody id="history"><tr><td>Rehearsal</td><td>30</td><td>1,966,080</td><td>7.8950</td><td>3.0986</td></tr><tr><td>Session 1</td><td>400</td><td>26,214,400</td><td>5.4257</td><td>1.9356</td></tr><tr><td>Session 1</td><td>503</td><td>32,964,608</td><td>5.4595</td><td>—</td></tr></tbody></table></div></details>
       </section>
       <section class="monitor-section" aria-labelledby="checkpoint-title">
         <p class="bloom-eyebrow">Resume and verification</p><h2 id="checkpoint-title">Checkpoint lineage.</h2>
         <dl class="monitor-keyval">
-          <div><dt>Session</dt><dd id="session-name">100M continuation</dd></div>
+          <div><dt>Session</dt><dd id="session-name">Session 1</dd></div>
           <div><dt>Resumed from</dt><dd id="resumed">Step 30 · 1,966,080 exposures</dd></div>
           <div><dt>Latest in-session save</dt><dd id="local-checkpoint">Step 400 · not yet durable</dd></div>
           <div><dt>Verified durable checkpoint</dt><dd id="durable-checkpoint">Step 30 · 1,966,080 exposures</dd></div>
