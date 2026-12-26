@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05080f">
-  <meta name="description" content="Measured token exposures, loss and checkpoint progress for Bloom pretraining runs, including the 197.7M-parameter Bloom Text 0.4 run.">
+  <meta name="description" content="Measured token exposures, loss and checkpoint progress for the experimental 197.7M-parameter Bloom Text 0.4 pretraining run.">
   <title>Training Monitor | Centauri Bloom</title>
   <link rel="canonical" href="https://westonrosch.com/projects/centauri-bloom/training/">
   <link rel="icon" type="image/svg+xml" href="/projects/centauri-bloom/favicon.svg">
@@ -21,19 +21,19 @@
   <meta property="og:site_name" content="Weston Rosch">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Training Monitor | Centauri Bloom">
-  <meta property="og:description" content="Measured token exposures, loss and checkpoint progress for Bloom pretraining runs, including the 197.7M-parameter Bloom Text 0.4 run.">
+  <meta property="og:description" content="Measured token exposures, loss and checkpoint progress for the experimental 197.7M-parameter Bloom Text 0.4 pretraining run.">
   <meta property="og:image" content="https://westonrosch.com/og/centauri-bloom-training.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Bloom training monitor: token exposures, train and validation loss, checkpoint lineage across published runs.">
+  <meta property="og:image:alt" content="Bloom Text 0.4 training monitor: token exposures, train and validation loss, checkpoint lineage.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@rosch_weston">
   <meta name="twitter:creator" content="@rosch_weston">
   <meta name="twitter:title" content="Training Monitor | Centauri Bloom">
-  <meta name="twitter:description" content="Measured token exposures, loss and checkpoint progress for Bloom pretraining runs, including the 197.7M-parameter Bloom Text 0.4 run.">
+  <meta name="twitter:description" content="Measured token exposures, loss and checkpoint progress for the experimental 197.7M-parameter Bloom Text 0.4 pretraining run.">
   <meta name="twitter:image" content="https://westonrosch.com/og/centauri-bloom-training.png">
-  <meta name="twitter:image:alt" content="Bloom training monitor: token exposures, train and validation loss, checkpoint lineage across published runs.">
+  <meta name="twitter:image:alt" content="Bloom Text 0.4 training monitor: token exposures, train and validation loss, checkpoint lineage.">
 </head>
 <body class="subpage">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,17 +56,13 @@
       <p class="kicker"><a href="/projects/">Projects</a> / <a href="../">Centauri Bloom</a> / Training</p>
       <div class="monitor-heading">
         <div><p class="bloom-eyebrow">Open research / 200M class</p><h1>Training <em>Bloom.</em></h1>
-          <p class="monitor-intro">An observed record of Bloom pretraining runs, not a model release.</p></div>
+          <p class="monitor-intro">An observed record of Bloom Text 0.4 pretraining, not a model release.</p></div>
         <p class="monitor-badge" id="status-badge">Last observed running</p>
       </div>
       <div class="monitor-source">
         <p id="freshness" role="status">Observed snapshot · <time datetime="2026-12-24T00:48:34.363Z">24 Dec 2026 · 00:48 UTC</time>. Automatic provider connection not yet configured.</p>
         <button type="button" id="refresh" class="monitor-refresh" disabled>Check for new snapshot</button>
       </div>
-      <section class="monitor-runs-section" aria-labelledby="runs-title">
-        <div class="monitor-section-head"><div><p class="bloom-eyebrow">Published sessions</p><h2 id="runs-title">Observed runs.</h2></div><p>Select a run to inspect its metrics.</p></div>
-        <div id="run-list" class="monitor-runs" role="list"><p>Runs load with JavaScript.</p></div>
-      </section>
       <section class="monitor-progress" aria-labelledby="progress-title">
         <div class="monitor-progress-label"><p class="bloom-eyebrow" id="progress-title">Session 1 · Current session cap</p><strong id="session-percent">33.0%</strong></div>
         <p class="monitor-token-total"><span id="exposures">32.96M</span> <span class="monitor-token-unit">/ <span id="cap">100.01M</span> token exposures</span></p>
@@ -98,11 +94,10 @@
           <div><dt>Resumed from</dt><dd id="resumed">Step 30 · 1,966,080 exposures</dd></div>
           <div><dt>Latest in-session save</dt><dd id="local-checkpoint">Step 400 · not yet durable</dd></div>
           <div><dt>Verified durable checkpoint</dt><dd id="durable-checkpoint">Step 30 · 1,966,080 exposures</dd></div>
-          <div><dt>Model / lineage</dt><dd id="model">bloom-text-0.4 · bloom04-text-from-scratch</dd></div>
           <div><dt>Current data stage</dt><dd id="dataset">Existing English-oriented seven-source text mixture</dd></div>
           <div><dt>Model / compute</dt><dd id="architecture">197,655,552 parameters · 2 × NVIDIA Tesla T4</dd></div>
         </dl>
-        <p class="monitor-note">Each trainer session publishes its own session ID under a lineage and model. Sessions that resume from the same durable checkpoint appear as separate branches; the selected branch is plotted as the checkpoint lineage. A periodic save is not necessarily available outside the active compute session. A durable checkpoint is shown only after its output is verified. A completed session is not a released model.</p>
+        <p class="monitor-note">A periodic save is not necessarily available outside the active compute session. A durable checkpoint is shown only after its output is verified. A completed session is not a released model.</p>
         <p class="monitor-note">The public monitor contains sanitized metrics only. An observation may be delayed; it does not advance progress between updates.</p>
         <p><a href="../">← Centauri Bloom</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues/82">Monitor implementation ↗</a></p>
       </section>
