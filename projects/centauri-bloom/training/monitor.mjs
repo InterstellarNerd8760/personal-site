@@ -1,4 +1,4 @@
-import {freshState,ingest,freshness,sessionLabel} from "./state.mjs";
+import {freshState,ingest,freshness,sessionLabel,selectRun,runList} from "./state.mjs";
 const $=id=>document.getElementById(id), set=(id,v)=>{$(id).textContent=v;};
 const state=freshState();
 const FEED="https://raw.githubusercontent.com/InterstellarNerd8760/centauri-bloom/refs/heads/training-telemetry/status.json";
@@ -28,18 +28,30 @@ function chart(host,points,key){
   for(const r of rows)svg.append(create("circle",{cx:X(r.step),cy:Y(r[key]),r:2.5,fill:color}));
   el.append(svg)
 }
+function renderRuns(){
+  const host=$("run-list");if(!host)return;host.replaceChildren();
+  const list=runList(state);
+  if(!list.length){host.textContent="No runs published.";return}
+  for(const r of list){
+    const b=document.createElement("button");b.type="button";b.className="monitor-run";b.dataset.active=String(r.active);b.setAttribute("aria-pressed",String(r.active));
+    const title=document.createElement("strong");title.textContent=r.model+" · "+sessionLabel(state,r.session);
+    const sub=document.createElement("span");sub.textContent=r.lineage+" · "+(typeof r.latest.hardware==="string"?r.latest.hardware:"hardware unstated")+" · step "+num(r.latest.step)+" · "+r.latest.status;
+    b.append(title,sub);b.addEventListener("click",()=>{if(selectRun(state,r.session))render()});host.append(b);
+  }
+}
 function render(){
   const p=state.latest;if(!p)return;
+  renderRuns();
   const cap=Number.isSafeInteger(p.session_target_tokens)?p.session_target_tokens:(p.step>p.session_start_step?Math.round((p.tokens_seen-p.session_start_tokens)/(p.step-p.session_start_step)*p.session_target_step):null);
   if(cap>0){set("session-percent",Math.min(100,100*p.tokens_seen/cap).toFixed(1)+"%");set("cap",compact(cap));$("session-progress").max=cap;$("session-progress").value=Math.min(cap,p.tokens_seen)}
-  set("progress-title",sessionLabel(state)+" · Current session cap");
+  set("progress-title",p.model_id+" · "+sessionLabel(state)+" · Current session cap");
   set("exposures",compact(p.tokens_seen));set("step-session","Step "+num(p.step)+" / "+num(p.session_target_step)+" · "+num(p.step-p.session_start_step)+" steps since resume · "+num(p.tokens_seen-p.session_start_tokens)+" exposures this session");
   set("remaining",p.status==="running"&&cap>0&&Number.isFinite(p.tokens_per_sec)&&p.tokens_per_sec>0?"Estimated remaining at last observed rate: "+duration(Math.max(0,cap-p.tokens_seen)/p.tokens_per_sec)+" (not a guarantee).":"Remaining-time estimate unavailable or session ended.");
   set("plan",compact(p.target_tokens));set("session-time",duration(p.session_elapsed_sec));set("total-time",duration(p.cumulative_elapsed_sec));set("throughput",num(p.tokens_per_sec));set("loss",dec(p.loss));set("loss-step","Observed step "+num(p.step)+" · logging rank");
   set("val-bpb",dec(state.validation?.bpb)+(state.validation?" bpb":""));set("val-step",state.validation?"Measured at step "+num(state.validation.step):"No verified validation");
-  set("skips",num(p.skipped_steps));set("session-name",sessionLabel(state));set("resumed","Step "+num(p.session_start_step)+" · "+num(p.session_start_tokens)+" exposures");set("local-checkpoint",state.local?"Step "+num(state.local.step)+(state.durable?.step>=state.local.step?" · verified durable":" · not yet durable"):"No in-session save observed");set("durable-checkpoint",state.durable?"Step "+num(state.durable.step)+" · "+num(state.durable.tokens)+" exposures":"No durable checkpoint verified");set("dataset",typeof p.dataset_stage==="string"?p.dataset_stage:"—");set("architecture",num(p.parameters)+" parameters"+(typeof p.hardware==="string"?" · "+p.hardware:""));
+  set("skips",num(p.skipped_steps));set("session-name",sessionLabel(state));set("resumed","Step "+num(p.session_start_step)+" · "+num(p.session_start_tokens)+" exposures");set("local-checkpoint",state.local?"Step "+num(state.local.step)+(state.durable?.step>=state.local.step?" · verified durable":" · not yet durable"):"No in-session save observed");set("durable-checkpoint",state.durable?"Step "+num(state.durable.step)+" · "+num(state.durable.tokens)+" exposures":"No durable checkpoint verified");set("model",p.model_id+" · "+p.lineage);set("dataset",typeof p.dataset_stage==="string"?p.dataset_stage:"—");set("architecture",num(p.parameters)+" parameters"+(typeof p.hardware==="string"?" · "+p.hardware:""));
   chart("train-chart",state.series,"loss");chart("val-chart",state.lineageSeries,"val");
-  const body=$("history");body.replaceChildren();for(const r of state.history){const row=document.createElement("tr");for(const v of [sessionLabel(state,r.session)+(r.abandoned?" (abandoned branch)":""),num(r.step),num(r.tokens),dec(r.loss),dec(r.val)]){const td=document.createElement("td");td.textContent=v;row.append(td)}body.append(row)}
+  const body=$("history");body.replaceChildren();for(const r of state.history){const row=document.createElement("tr");for(const v of [sessionLabel(state,r.session)+(r.abandoned?" (other branch)":""),num(r.step),num(r.tokens),dec(r.loss),dec(r.val)]){const td=document.createElement("td");td.textContent=v;row.append(td)}body.append(row)}
   status()
 }
 let inFlight=false,timer;
