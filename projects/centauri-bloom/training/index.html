@@ -57,27 +57,27 @@
       <div class="monitor-heading">
         <div><p class="bloom-eyebrow">Open research / 200M class</p><h1>Training <em>Bloom.</em></h1>
           <p class="monitor-intro">An observed record of Bloom Text 0.4 pretraining, not a model release.</p></div>
-        <p class="monitor-badge" id="status-badge">Last observed running</p>
+        <p class="monitor-badge" id="status-badge">Last observed completed</p>
       </div>
       <div class="monitor-source">
-        <p id="freshness" role="status">Observed snapshot · <time datetime="2026-12-24T00:48:34.363Z">24 Dec 2026 · 00:48 UTC</time>. Automatic provider connection not yet configured.</p>
+        <p id="freshness" role="status">Observed provider snapshot · <time datetime="2026-12-27T06:57:10Z">27 Dec 2026 · 06:57 UTC</time>. Values remain at the last verified observation.</p>
         <button type="button" id="refresh" class="monitor-refresh" disabled>Check for new snapshot</button>
       </div>
       <section class="monitor-progress" aria-labelledby="progress-title">
-        <div class="monitor-progress-label"><p class="bloom-eyebrow" id="progress-title">Session 1 · Current session cap</p><strong id="session-percent">33.0%</strong></div>
-        <p class="monitor-token-total"><span id="exposures">32.96M</span> <span class="monitor-token-unit">/ <span id="cap">100.01M</span> token exposures</span></p>
-        <progress id="session-progress" value="32964608" max="100007936" aria-label="Cumulative tokens toward current session cap"></progress>
-        <p class="monitor-subline" id="step-session">Step 503 / 1,526 · 473 steps since resume · 30,998,528 exposures this session</p>
-        <p class="monitor-subline" id="remaining">Estimated remaining at last observed rate: 1h 10m 47s (not a guarantee).</p>
+        <div class="monitor-progress-label"><p class="bloom-eyebrow" id="progress-title">Session 6 · Current session cap</p><strong id="session-percent">99.8%</strong></div>
+        <p class="monitor-token-total"><span id="exposures">2B</span> <span class="monitor-token-unit">/ <span id="cap">2B</span> token exposures</span></p>
+        <progress id="session-progress" value="1995898880" max="2000027648" aria-label="Cumulative tokens toward current session cap"></progress>
+        <p class="monitor-subline" id="step-session">Step 30,455 / 30,518 · 7,567 steps since resume · 495,910,912 exposures this session</p>
+        <p class="monitor-subline" id="remaining">Remaining-time estimate unavailable or session ended.</p>
         <p class="monitor-plan">Full training schedule (planning, not a commitment): <strong id="plan">4B</strong> exposures. Current cap above is separate.</p>
       </section>
       <section class="monitor-metrics" aria-label="Observed training metrics">
-        <div><span>Session elapsed</span><strong id="session-time">32m 44s</strong><small>Trainer wall time</small></div>
-        <div><span>Cumulative elapsed</span><strong id="total-time">35m 23s</strong><small>Recorded trainer time only</small></div>
-        <div><span>Session throughput</span><strong id="throughput">15,783</strong><small>Tokens / second, includes evaluation &amp; checkpoint</small></div>
-        <div><span>Train loss</span><strong id="loss">5.4595</strong><small id="loss-step">Observed step 503 · logging rank</small></div>
-        <div><span>Validation</span><strong id="val-bpb">1.9356 <small>bpb</small></strong><small id="val-step">Measured at step 400</small></div>
-        <div><span>Skipped updates</span><strong id="skips">0</strong><small>Exposures may include skipped updates</small></div>
+        <div><span>Session elapsed</span><strong id="session-time">10h 12m 11s</strong><small>Trainer wall time</small></div>
+        <div><span>Cumulative elapsed</span><strong id="total-time">—</strong><small>Recorded trainer time only</small></div>
+        <div><span>Session throughput</span><strong id="throughput">13,501</strong><small>Tokens / second, includes evaluation &amp; checkpoint</small></div>
+        <div><span>Train loss</span><strong id="loss">3.1046</strong><small id="loss-step">Observed step 30,455 · logging rank</small></div>
+        <div><span>Validation</span><strong id="val-bpb">0.9202 <small>bpb</small></strong><small id="val-step">Measured at step 30,455</small></div>
+        <div><span>Skipped updates</span><strong id="skips">10</strong><small>Exposures may include skipped updates</small></div>
       </section>
       <section class="monitor-section" aria-labelledby="curves-title">
         <div class="monitor-section-head"><div><p class="bloom-eyebrow">Measured samples</p><h2 id="curves-title">Loss history.</h2></div><p>Lower is better. Different units, separate scales.</p></div>
@@ -85,21 +85,21 @@
           <figure><figcaption>Training loss · current session <span>Cross entropy</span></figcaption><div id="train-chart" class="monitor-chart" aria-hidden="true">Chart requires JavaScript.</div></figure>
           <figure><figcaption>Held-out validation <span>Bits per byte</span></figcaption><div id="val-chart" class="monitor-chart" aria-hidden="true">Chart requires JavaScript.</div></figure>
         </div>
-        <details class="monitor-history"><summary>Read measured history as a table</summary><div class="monitor-table-scroll" tabindex="0" role="region" aria-label="Training observations"><table><thead><tr><th scope="col">Session</th><th scope="col">Step</th><th scope="col">Exposures</th><th scope="col">Train loss</th><th scope="col">Validation bpb</th></tr></thead><tbody id="history"><tr><td>Rehearsal</td><td>30</td><td>1,966,080</td><td>7.8950</td><td>3.0986</td></tr><tr><td>Session 1</td><td>400</td><td>26,214,400</td><td>5.4257</td><td>1.9356</td></tr><tr><td>Session 1</td><td>503</td><td>32,964,608</td><td>5.4595</td><td>—</td></tr></tbody></table></div></details>
+        <details class="monitor-history"><summary>Read measured history as a table</summary><div class="monitor-table-scroll" tabindex="0" role="region" aria-label="Training observations"><table><thead><tr><th scope="col">Session</th><th scope="col">Step</th><th scope="col">Exposures</th><th scope="col">Train loss</th><th scope="col">Validation bpb</th></tr></thead><tbody id="history"><tr><td>Rehearsal</td><td>30</td><td>1,966,080</td><td>7.8950</td><td>3.0986</td></tr><tr><td>Session 1</td><td>1,526</td><td>100,007,936</td><td>3.8244</td><td>1.2585</td></tr><tr><td>Session 2</td><td>3,052</td><td>200,015,872</td><td>3.3961</td><td>1.0959</td></tr><tr><td>Session 3</td><td>7,630</td><td>500,039,680</td><td>3.0349</td><td>0.9731</td></tr><tr><td>Session 4</td><td>15,259</td><td>1,000,013,824</td><td>2.9880</td><td>0.9130</td></tr><tr><td>Session 5</td><td>22,888</td><td>1,499,987,968</td><td>2.9650</td><td>0.9346</td></tr><tr><td>Session 6</td><td>30,455</td><td>1,995,898,880</td><td>3.1046</td><td>0.9202</td></tr></tbody></table></div></details>
       </section>
       <section class="monitor-section" aria-labelledby="checkpoint-title">
         <p class="bloom-eyebrow">Resume and verification</p><h2 id="checkpoint-title">Checkpoint lineage.</h2>
         <dl class="monitor-keyval">
-          <div><dt>Session</dt><dd id="session-name">Session 1</dd></div>
-          <div><dt>Resumed from</dt><dd id="resumed">Step 30 · 1,966,080 exposures</dd></div>
-          <div><dt>Latest in-session save</dt><dd id="local-checkpoint">Step 400 · not yet durable</dd></div>
-          <div><dt>Verified durable checkpoint</dt><dd id="durable-checkpoint">Step 30 · 1,966,080 exposures</dd></div>
-          <div><dt>Current data stage</dt><dd id="dataset">Existing English-oriented seven-source text mixture</dd></div>
-          <div><dt>Model / compute</dt><dd id="architecture">197,655,552 parameters · 2 × NVIDIA Tesla T4</dd></div>
+          <div><dt>Session</dt><dd id="session-name">Session 6</dd></div>
+          <div><dt>Resumed from</dt><dd id="resumed">Step 22,888 · 1,499,987,968 exposures</dd></div>
+          <div><dt>Latest in-session save</dt><dd id="local-checkpoint">Step 30,455 · not yet durable</dd></div>
+          <div><dt>Verified durable checkpoint</dt><dd id="durable-checkpoint">Step 22,888 · 1,499,987,968 exposures</dd></div>
+          <div><dt>Current data stage</dt><dd id="dataset">session-5 manifest (Kaggle)</dd></div>
+          <div><dt>Model / compute</dt><dd id="architecture">197,655,552 parameters · 2x NVIDIA Tesla T4</dd></div>
         </dl>
         <p class="monitor-note">A periodic save is not necessarily available outside the active compute session. A durable checkpoint is shown only after its output is verified. A completed session is not a released model.</p>
         <p class="monitor-note">The public monitor contains sanitized metrics only. An observation may be delayed; it does not advance progress between updates.</p>
-        <p><a href="../">← Centauri Bloom</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues/82">Monitor implementation ↗</a></p>
+        <p><a href="../">← Centauri Bloom</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/telemetry.md">Telemetry notes ↗</a> · <a href="https://github.com/InterstellarNerd8760/centauri-bloom/issues/82">Monitor implementation ↗</a></p>
       </section>
     </div>
   </main>

@@ -10,7 +10,7 @@ import {
 
 const root = document.querySelector('#bloom-playground');
 const HF_ROOT = 'https://huggingface.co';
-const BASELINE_URL = 'https://raw.githubusercontent.com/InterstellarNerd8760/centauri-bloom/main/experiments/baseline-001/model.safetensors';
+const BASELINE_URL = 'https://github.com/InterstellarNerd8760/centauri-bloom/releases/download/baseline-001-experimental/model.safetensors';
 const BASELINE_SHA = 'f44d8fa110384e32eb917cd6e102924e8af5a006fa4f8d32f9c47314d8f84027';
 const BASELINE_CFG = { vocab_size: 256, context: 32, width: 64, heads: 4, layers: 2 };
 // Adding a published model is one catalog entry. Optional entries enable

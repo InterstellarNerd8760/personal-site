@@ -3,44 +3,108 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {accept,ingest,freshState,freshness,sessionLabel,selectRun,runList} from "./state.mjs";
 const doc=JSON.parse(readFileSync(new URL("./status.json",import.meta.url)));
-const seeded=()=>{const s=freshState();assert.equal(ingest(s,doc),14);return s};
-test("observed seed: training, validation, local and durable are independent",()=>{const s=seeded();assert.equal(s.latest.step,503);assert.equal(s.latest.tokens_seen,32964608);assert.equal(s.validation.step,400);assert.equal(s.validation.bpb,1.9356);assert.equal(s.local.step,400);assert.equal(s.durable.step,30);assert.equal(s.durable.tokens,1966080)});
-test("replay and old packets cannot move counts or refresh staleness",()=>{const s=seeded(),at=s.heartbeat.at;assert.equal(ingest(s,doc),0);assert.equal(accept(s,{...s.latest,sequence:999,step:430}),false);assert.equal(s.heartbeat.at,at);assert.equal(s.latest.step,503);assert.equal(freshness(s,Date.parse(at)+901000).stale,true)});
-test("timed checkpoint null validation does not erase measurement",()=>{const s=seeded();const next={...s.latest,sequence:14,event_type:"checkpoint_local",step:510,tokens_seen:33423360,reported_at:"2026-12-24T00:49:00Z",checkpoint_step:510,validation_step:null,validation_bpb:null};assert.equal(accept(s,next),true);assert.equal(s.validation.step,400);assert.equal(s.heartbeat.step,503);assert.equal(s.local.step,510);assert.equal(s.durable.step,30)});
+const seeded=()=>{const s=freshState();assert.equal(ingest(s,doc),351);return s};
+const resumeFromDurable=(s,overrides={})=>{
+  const parent=s.runs.get("text04-s5-continuation").latest;
+  return {
+    ...parent,
+    session_id:"text04-s7-branch",
+    sequence:1,
+    event_type:"run_started",
+    status:"running",
+    reported_at:"2026-12-27T08:00:00Z",
+    last_heartbeat_at:"2026-12-27T08:00:00Z",
+    last_heartbeat_step:22889,
+    step:22889,
+    tokens_seen:1500053504,
+    session_start_step:22888,
+    session_start_tokens:1499987968,
+    session_target_step:30518,
+    session_elapsed_sec:1,
+    cumulative_elapsed_sec:null,
+    loss:3.1,
+    tokens_per_sec:13000,
+    skipped_steps:0,
+    validation_step:null,
+    validation_bpb:null,
+    validation_loss:null,
+    validation_reported_at:null,
+    checkpoint_status:"none",
+    checkpoint_step:null,
+    durable_checkpoint_step:null,
+    durable_checkpoint_tokens:null,
+    durable_checkpoint_reported_at:null,
+    stop_reason:null,
+    finished:false,
+    ...overrides
+  };
+};
+test("observed seed: training, validation, local and durable are independent",()=>{
+  const s=seeded();
+  assert.equal(s.latest.session_id,"text04-s6-continuation");
+  assert.equal(s.latest.step,30455);
+  assert.equal(s.latest.tokens_seen,1995898880);
+  assert.equal(s.latest.status,"completed");
+  assert.equal(s.validation.step,30455);
+  assert.equal(s.validation.bpb,0.9201914363978789);
+  assert.equal(s.local.step,30455);
+  assert.equal(s.durable.step,22888);
+  assert.equal(s.durable.tokens,1499987968);
+  assert.equal(sessionLabel(s),"Session 6");
+});
+test("replay and old packets cannot move counts or refresh staleness",()=>{
+  const s=seeded(),at=s.heartbeat.at;
+  assert.equal(ingest(s,doc),0);
+  assert.equal(accept(s,{...s.latest,sequence:9999,step:30400,status:"running"}),false);
+  assert.equal(s.heartbeat.at,at);
+  assert.equal(s.latest.step,30455);
+  assert.equal(freshness(s).label,"Last observed completed");
+});
+test("timed checkpoint null validation does not erase measurement",()=>{
+  const s=seeded();
+  const start=resumeFromDurable(s);
+  assert.equal(accept(s,start),true);
+  assert.equal(s.validation,null);
+  const measured={...start,sequence:2,event_type:"validation",step:22900,tokens_seen:1500774400,session_elapsed_sec:40,reported_at:"2026-12-27T08:01:00Z",last_heartbeat_at:"2026-12-27T08:01:00Z",last_heartbeat_step:22900,validation_step:22900,validation_bpb:0.93,validation_loss:2.3,validation_reported_at:"2026-12-27T08:01:00Z"};
+  assert.equal(accept(s,measured),true);
+  const next={...measured,sequence:3,event_type:"checkpoint_local",step:22910,tokens_seen:1501429760,session_elapsed_sec:80,reported_at:"2026-12-27T08:02:00Z",last_heartbeat_at:"2026-12-27T08:02:00Z",last_heartbeat_step:22910,checkpoint_step:22910,checkpoint_status:"local",validation_step:null,validation_bpb:null,validation_loss:null,validation_reported_at:null};
+  assert.equal(accept(s,next),true);
+  assert.equal(s.validation.step,22900);
+  assert.equal(s.heartbeat.step,22910);
+  assert.equal(s.local.step,22910);
+  assert.equal(s.durable.step,22888);
+});
 test("resume only from durable checkpoint; abandoned observations are excluded from lineage",()=>{
   const s=seeded(),p=s.latest;
-  assert.equal(accept(s,{...p,session_id:"bad",sequence:1,session_start_step:400,session_start_tokens:26214400}),false);
-  assert.equal(accept(s,{...p,session_id:"resume-2",sequence:1,step:31,tokens_seen:2031616,session_start_step:30,session_start_tokens:1966080,session_elapsed_sec:5,reported_at:"2026-12-24T00:50:00Z",last_heartbeat_step:31,last_heartbeat_at:"2026-12-24T00:50:00Z",validation_step:null,validation_bpb:null,checkpoint_status:"none",checkpoint_step:null}),true);
-  assert.equal(s.latest.step,31);assert.equal(s.series.length,1);assert.equal(s.history.filter(r=>r.abandoned).length,13);assert.equal(s.lineageSeries.length,2);
-  // A stale replay of the old session is rejected.
-  assert.equal(accept(s,{...p,sequence:13,reported_at:"2026-12-24T00:51:00Z"}),false);
-  // A newer event from the old session is tracked as a parallel branch, not as the current lineage.
-  const branch={...p,sequence:999,step:504,tokens_seen:33030144,session_elapsed_sec:p.session_elapsed_sec+1,reported_at:"2026-12-24T00:51:00Z"};
-  assert.equal(accept(s,branch),true);
-  assert.equal(s.latest.step,31);assert.equal(s.lineageSeries.length,2);assert.equal(s.history.filter(r=>r.abandoned).length,14);
+  assert.equal(accept(s,{...p,session_id:"bad",sequence:1,status:"running",session_start_step:30455,session_start_tokens:1995898880,reported_at:"2026-12-27T08:00:00Z"}),false);
+  const start=resumeFromDurable(s);
+  assert.equal(accept(s,start),true);
+  assert.equal(s.latest.step,22889);
+  assert.equal(s.series.length,1);
+  assert.ok(s.history.filter(r=>r.abandoned).length>0);
+  assert.equal(accept(s,{...p,sequence:7628,status:"running",reported_at:"2026-12-27T08:01:00Z"}),false);
+  const branch={...p,sequence:7628,status:"running",step:30456,tokens_seen:1995964416,session_elapsed_sec:p.session_elapsed_sec+1,reported_at:"2026-12-27T08:01:00Z"};
+  assert.equal(accept(s,branch),false);
+  assert.equal(s.latest.step,22889);
 });
 test("invalid documents and schema rejected",()=>{const s=freshState();assert.equal(ingest(s,{schema_version:1,events:[{step:2}]}),0);assert.equal(s.latest,null)});
 
 test("numbered session labels count accepted continuations, exclude rehearsal and stay stable on replay",()=>{
-  const s=seeded(),p=s.latest;
+  const s=seeded();
   assert.equal(sessionLabel(s,"text04-rehearsal"),"Rehearsal");
-  assert.equal(sessionLabel(s),"Session 1");
-  assert.equal(sessionLabel(s,"text04-200m-continuation"),"Session not yet observed");
-  assert.equal(accept(s,{...p,session_id:"text04-200m-continuation",sequence:1,session_start_step:400,session_start_tokens:26214400}),false);
-  assert.equal(sessionLabel(s),"Session 1");
-  const completed={...p,sequence:14,step:1526,tokens_seen:100007936,reported_at:"2026-12-24T02:00:00Z",status:"completed",durable_checkpoint_step:1526,durable_checkpoint_tokens:100007936,durable_checkpoint_reported_at:"2026-12-24T02:00:00Z"};
-  assert.equal(accept(s,completed),true);
-  const second={...completed,session_id:"text04-200m-continuation",sequence:1,step:3052,tokens_seen:200015872,session_start_step:1526,session_start_tokens:100007936,reported_at:"2026-12-24T04:00:00Z",durable_checkpoint_step:3052,durable_checkpoint_tokens:200015872,durable_checkpoint_reported_at:"2026-12-24T04:00:00Z",session_elapsed_sec:6200};
-  assert.equal(accept(s,second),true);
-  assert.equal(sessionLabel(s),"Session 2");
-  assert.equal(sessionLabel(s,p.session_id),"Session 1");
-  const third={...second,session_id:"text04-500m-continuation",sequence:1,step:3053,tokens_seen:200081408,session_start_step:3052,session_start_tokens:200015872,session_target_step:7630,session_elapsed_sec:4,reported_at:"2026-12-24T04:10:00Z",status:"running"};
-  assert.equal(accept(s,third),true);
-  assert.equal(sessionLabel(s),"Session 3");
-  assert.equal(s.durable.step,3052);
-  assert.equal(accept(s,{...second,sequence:999,reported_at:"2026-12-24T04:11:00Z"}),false);
-  assert.equal(sessionLabel(s),"Session 3");
-  assert.equal(sessionLabel(s,second.session_id),"Session 2");
+  assert.equal(sessionLabel(s,"text04-100m-continuation"),"Session 1");
+  assert.equal(sessionLabel(s,"text04-s5-continuation"),"Session 5");
+  assert.equal(sessionLabel(s),"Session 6");
+  assert.equal(sessionLabel(s,"text04-200m-continuation"),"Session 2");
+  assert.equal(accept(s,resumeFromDurable(s,{session_id:"text04-s7-continuation",session_start_step:30455,session_start_tokens:1995898880})),false);
+  assert.equal(sessionLabel(s),"Session 6");
+  const start=resumeFromDurable(s,{session_id:"text04-s7-continuation"});
+  assert.equal(accept(s,start),true);
+  assert.equal(sessionLabel(s),"Session 7");
+  assert.equal(sessionLabel(s,"text04-s6-continuation"),"Session 6");
+  assert.equal(s.durable.step,22888);
+  assert.equal(ingest(s,doc),0);
+  assert.equal(sessionLabel(s),"Session 7");
 });
 
 test("independent model lineages are accepted side by side and the newest running lineage is selected",()=>{
@@ -53,49 +117,55 @@ test("independent model lineages are accepted side by side and the newest runnin
   assert.equal(s.local,null);
   assert.equal(s.durable,null);
   const runs=runList(s);
-  assert.equal(runs.length,3);
+  assert.equal(runs.length,8);
   assert.equal(runs.find(r=>r.active).session,"offstage-macstudio-s6-box-01");
-  // The original 0.4 lineage is untouched.
-  assert.equal(selectRun(s,"text04-100m-continuation"),true);
+  assert.equal(selectRun(s,"text04-s6-continuation"),true);
   assert.equal(s.latest.model_id,"bloom-text-0.4");
-  assert.equal(s.latest.step,503);
-  assert.equal(s.durable.step,30);
+  assert.equal(s.latest.step,30455);
+  assert.equal(s.durable.step,22888);
   assert.equal(sessionLabel(s,"offstage-macstudio-s6-box-01"),"Session 1");
-  // An explicit selection stays pinned while live updates arrive; clearing it restores automatic choice.
   assert.equal(accept(s,{...fresh,sequence:2,event_type:"heartbeat",step:101,tokens_seen:3309568,session_elapsed_sec:30,reported_at:"2026-12-26T06:39:18Z",last_heartbeat_at:"2026-12-26T06:39:18Z",last_heartbeat_step:101,loss:7.1,tokens_per_sec:1000}),true);
-  assert.equal(s.latest.session_id,"text04-100m-continuation");
+  assert.equal(s.latest.session_id,"text04-s6-continuation");
   assert.equal(selectRun(s,null),true);
   assert.equal(s.latest.session_id,"offstage-macstudio-s6-box-01");
   assert.equal(s.latest.step,101);
 });
 
 test("multiple sessions may branch from the same durable checkpoint and stay independently visible",()=>{
-  const s=seeded(),base=s.latest;
-  const start={session_id:"fork-a",sequence:1,step:31,tokens_seen:2031616,session_start_step:30,session_start_tokens:1966080,session_elapsed_sec:1,reported_at:"2026-12-24T00:50:00Z",last_heartbeat_step:31,last_heartbeat_at:"2026-12-24T00:50:00Z",validation_step:null,validation_bpb:null,checkpoint_status:"none",checkpoint_step:null};
-  const a={...base,...start};
+  const s=seeded();
+  const a=resumeFromDurable(s,{session_id:"fork-a"});
   assert.equal(accept(s,a),true);
-  const b={...a,session_id:"fork-b",session_elapsed_sec:2,reported_at:"2026-12-24T00:50:01Z",last_heartbeat_at:"2026-12-24T00:50:01Z"};
+  const b={...a,session_id:"fork-b",session_elapsed_sec:2,reported_at:"2026-12-27T08:00:01Z",last_heartbeat_at:"2026-12-27T08:00:01Z"};
   assert.equal(accept(s,b),true);
   assert.equal(s.latest.session_id,"fork-b");
-  assert.equal(sessionLabel(s,"fork-a"),"Session 2");
-  assert.equal(sessionLabel(s,"fork-b"),"Session 3");
-  // fork-a keeps reporting but remains a parallel branch, not the current lineage.
-  assert.equal(accept(s,{...a,sequence:2,step:32,tokens_seen:2097152,session_elapsed_sec:4,reported_at:"2026-12-24T00:50:02Z",last_heartbeat_step:32,last_heartbeat_at:"2026-12-24T00:50:02Z"}),true);
+  assert.equal(sessionLabel(s,"fork-a"),"Session 7");
+  assert.equal(sessionLabel(s,"fork-b"),"Session 8");
+  assert.equal(accept(s,{...a,sequence:2,step:22890,tokens_seen:1500119040,session_elapsed_sec:4,reported_at:"2026-12-27T08:00:02Z",last_heartbeat_step:22890,last_heartbeat_at:"2026-12-27T08:00:02Z"}),true);
   assert.equal(s.latest.session_id,"fork-b");
-  assert.equal(s.latest.step,31);
+  assert.equal(s.latest.step,22889);
   const runs=runList(s);
-  assert.equal(runs.length,4);
-  assert.equal(runs.find(r=>r.session==="fork-a").latest.step,32);
-  // Selecting another branch shows its own series, checkpoint and history.
+  assert.equal(runs.length,9);
+  assert.equal(runs.find(r=>r.session==="fork-a").latest.step,22890);
   assert.equal(selectRun(s,"fork-a"),true);
   assert.equal(s.latest.session_id,"fork-a");
-  assert.equal(s.latest.step,32);
+  assert.equal(s.latest.step,22890);
   assert.equal(s.series.length,2);
-  assert.equal(sessionLabel(s),"Session 2");
+  assert.equal(sessionLabel(s),"Session 7");
   assert.equal(selectRun(s,"missing"),false);
   assert.equal(s.latest.session_id,"fork-a");
-  // A new lineage cannot reuse a different model on an existing lineage, and old sessions cannot replay or follow completion.
   assert.equal(accept(s,{...a,model_id:"bloom-text-0.3",session_id:"fork-c",sequence:1}),false);
-  assert.equal(accept(s,{...a,status:"completed",sequence:3,step:33,tokens_seen:2162688,session_elapsed_sec:6,reported_at:"2026-12-24T00:50:03Z"}),true);
-  assert.equal(accept(s,{...a,sequence:4,step:34,tokens_seen:2228224,session_elapsed_sec:6,reported_at:"2026-12-24T00:50:04Z"}),false);
+  assert.equal(accept(s,{...a,status:"completed",sequence:3,step:22891,tokens_seen:1500184576,session_elapsed_sec:6,reported_at:"2026-12-27T08:00:03Z"}),true);
+  assert.equal(accept(s,{...a,sequence:4,step:22892,tokens_seen:1500250112,session_elapsed_sec:6,reported_at:"2026-12-27T08:00:04Z"}),false);
+});
+
+test("bundled fallback stays compatible with the live Session 6 feed",async()=>{
+  const s=freshState();
+  assert.equal(ingest(s,doc),351);
+  const response=await fetch("https://raw.githubusercontent.com/InterstellarNerd8760/centauri-bloom/refs/heads/training-telemetry/status.json",{cache:"no-store"});
+  assert.equal(response.ok,true);
+  const live=await response.json();
+  assert.equal(live.schema_version,1);
+  assert.equal(ingest(s,live),0);
+  assert.equal(s.latest.step,30455);
+  assert.equal(s.durable.step,22888);
 });

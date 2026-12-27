@@ -5,7 +5,9 @@ The current project overview and workflow are maintained on the [Centauri Bloom 
 For technical details, use the central GitHub repository:
 
 - [Architecture](https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/architecture.md)
-- [Roadmap](https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/roadmap.md)
+- [Training](https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/training.md)
+- [Datasets](https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/datasets.md)
+- [Telemetry](https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/docs/telemetry.md)
 - [Contributing](https://github.com/InterstellarNerd8760/centauri-bloom/blob/main/CONTRIBUTING.md)
 
 This file remains as a pointer for existing links, rather than a separate copy of the project documentation.
