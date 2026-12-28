@@ -1,6 +1,6 @@
 import {freshState,ingest,freshness,sessionLabel} from "./state.mjs";
 const $=id=>document.getElementById(id), set=(id,v)=>{$(id).textContent=v;};
-const state=freshState();
+let state=freshState();
 const FEED="https://raw.githubusercontent.com/InterstellarNerd8760/centauri-bloom/refs/heads/training-telemetry/status.json";
 const num=x=>Number.isFinite(x)?Math.round(x).toLocaleString("en-US"):"—";
 const compact=x=>Number.isFinite(x)?new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2}).format(x):"—";
@@ -46,11 +46,14 @@ let inFlight=false,timer;
 async function refresh(remote=true){
   if(inFlight)return;inFlight=true;$("refresh").disabled=true;
   try{
-    if(!state.latest){const local=await fetch("./status.json",{cache:"no-store",credentials:"omit"});if(local.ok)ingest(state,await local.json());render()}
     if(remote){
       const response=await fetch(FEED,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
-      if(response.ok){const added=ingest(state,await response.json());if(added)render()}
+      if(response.ok){
+        const next=freshState();
+        if(ingest(next,await response.json())){state=next;render()}
+      }
     }
+    if(!state.latest){const local=await fetch("./status.json",{cache:"no-store",credentials:"omit"});if(local.ok)ingest(state,await local.json());render()}
   }catch{ /* Retain the last accepted observation on network errors. */ }
   finally{inFlight=false;$("refresh").disabled=false;status()}
 }

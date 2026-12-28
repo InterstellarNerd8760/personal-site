@@ -134,6 +134,9 @@ export function sessionLabel(state,id=state.activeId){
   const run=state.runs.get(id);
   if(!run)return "Session not yet observed";
   if(id==="text04-rehearsal")return "Rehearsal";
+  if(Number.isSafeInteger(run.latest.session_number)&&run.latest.session_number>=1)return "Session "+run.latest.session_number;
+  const m=/-s(\d+)$/.exec(id);
+  if(m)return "Session "+Number(m[1]);
   const line=state.lineages.get(run.lineage);
   const number=line.sessions.filter(s=>s!=="text04-rehearsal").indexOf(id)+1;
   return "Session "+number;
