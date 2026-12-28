@@ -99,3 +99,12 @@ test("multiple sessions may branch from the same durable checkpoint and stay ind
   assert.equal(accept(s,{...a,status:"completed",sequence:3,step:33,tokens_seen:2162688,session_elapsed_sec:6,reported_at:"2026-12-24T00:50:03Z"}),true);
   assert.equal(accept(s,{...a,sequence:4,step:34,tokens_seen:2228224,session_elapsed_sec:6,reported_at:"2026-12-24T00:50:04Z"}),false);
 });
+
+test("sessionLabel prefers explicit session_number, then -sN suffix, then lineage order",()=>{
+  const s=freshState();
+  const base={schema_version:1,model_id:"bloom-text-0.4",lineage_id:"bloom04-text-from-scratch",session_id:"bloom-0.4-s8",sequence:1,step:30620,tokens_seen:2006712320,session_start_step:30532,session_start_tokens:2000945152,target_tokens:4000055296,session_target_step:61036,session_elapsed_sec:10,reported_at:"2026-12-28T16:36:28Z",status:"running"};
+  assert.equal(accept(s,base),true);
+  assert.equal(sessionLabel(s),"Session 8");
+  assert.equal(accept(s,{...base,sequence:2,step:30624,tokens_seen:2006974464,session_elapsed_sec:40,reported_at:"2026-12-28T16:37:02Z",session_number:9}),true);
+  assert.equal(sessionLabel(s),"Session 9");
+});
