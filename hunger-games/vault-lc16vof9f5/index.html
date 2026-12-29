@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101111">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Hunger Games asset gallery · Weston Rosch</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="../event.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <main id="content" class="wrap">
+    <header class="masthead">
+      <a class="home" href="https://westonrosch.com/">← westonrosch.com</a>
+      <span class="private">Private · unlisted</span>
+    </header>
+    <div class="gallery-head">
+      <p class="eyebrow">Minecraft Hunger Games</p>
+      <h1>Asset gallery</h1>
+      <p class="lede">Every custom sound and 3D asset made for the event, in one place. Drag a model to orbit it and scroll or pinch to zoom.</p>
+    </div>
+
+    <section class="gallery-section" aria-labelledby="sounds">
+      <h2 id="sounds">Sounds</h2>
+      <div class="grid">
+
+        <article class="card sound">
+          <h3>Launch gong</h3>
+          <p class="use">Plays at launch, when the countdown hits zero and the tributes are released into the arena (<code>capitol:launch</code>).</p>
+          <audio controls preload="metadata">
+            <source src="audio/launch-gong.ogg" type="audio/ogg; codecs=vorbis">
+            <source src="audio/launch-gong.m4a" type="audio/mp4; codecs=mp4a.40.2">
+            Your browser can't play this audio. <a href="audio/launch-gong.m4a">Download the M4A</a>.
+          </audio>
+          <p class="credit">“Gong2.aif” by <a href="https://freesound.org/people/DiArchangeli/sounds/457661/">DiArchangeli</a> on Freesound, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. The event edit trims 0.22 s of lead-in.</p>
+          <p class="files">Files: <a href="audio/launch-gong.ogg" download>launch-gong.ogg</a> · <a href="audio/launch-gong.m4a" download>launch-gong.m4a</a> (Safari-friendly copy)</p>
+          <p class="src">Source: <code>hunger-games-mc-: resource-pack/source/audio/launch.ogg (same file as capitol-resources-1.20.1.zip assets/capitol/sounds/launch.ogg)</code></p>
+        </article>
+
+        <article class="card sound">
+          <h3>Capitol anthem</h3>
+          <p class="use">Plays during the Fallen broadcast at sunset, with the seal and the fallen tributes' portraits.</p>
+          <audio controls preload="metadata">
+            <source src="audio/anthem.ogg" type="audio/ogg; codecs=vorbis">
+            <source src="audio/anthem.m4a" type="audio/mp4; codecs=mp4a.40.2">
+            Your browser can't play this audio. <a href="audio/anthem.m4a">Download the M4A</a>.
+          </audio>
+          <p class="credit">Bundled in the Capitol Broadcast mod. The repo doesn't record where this recording came from, and the project docs flag the anthem as needing cleared rights before any public release.</p>
+          <p class="files">Files: <a href="audio/anthem.ogg" download>anthem.ogg</a> · <a href="audio/anthem.m4a" download>anthem.m4a</a> (Safari-friendly copy)</p>
+          <p class="src">Source: <code>Capitol Broadcast jar: assets/capitol_broadcast/sounds/anthem_r9.ogg (same file as capitol-resources-1.20.1.zip assets/capitol/sounds/anthem.ogg)</code></p>
+        </article>
+
+        <article class="card sound">
+          <h3>HUD kill sound</h3>
+          <p class="use">Plays for a player when they get a kill, with the pitch rising on combo kills. From Loden's client HUD mod.</p>
+          <audio controls preload="metadata">
+            <source src="audio/hud-kill.ogg" type="audio/ogg; codecs=vorbis">
+            <source src="audio/hud-kill.m4a" type="audio/mp4; codecs=mp4a.40.2">
+            Your browser can't play this audio. <a href="audio/hud-kill.m4a">Download the M4A</a>.
+          </audio>
+          <p class="credit">From the MCHG Client HUD mod (mchghud 1.0.9), authors MCHungerGamesYT, MIT license.</p>
+          <p class="files">Files: <a href="audio/hud-kill.ogg" download>hud-kill.ogg</a> · <a href="audio/hud-kill.m4a" download>hud-kill.m4a</a> (Safari-friendly copy)</p>
+          <p class="src">Source: <code>dev.4.3 player pack: overrides/mods/mchghud-1.0.9-1.20.1-forge.jar assets/mchghud/sounds/kill.ogg</code></p>
+        </article>
+
+        <article class="card soon">
+          <p class="badge">Coming soon</p>
+          <h3>Capitol countdown voice</h3>
+          <p class="use">The system voice counting down from ten, plus any “sixty seconds” or “thirty seconds” calls. Not generated yet. Right now the countdown tick is the vanilla note-block hi-hat.</p>
+        </article>
+
+        <article class="card soon">
+          <p class="badge">Coming soon</p>
+          <h3>Cannon</h3>
+          <p class="use">A custom cannon boom for each death. Not made yet. Right now the cannon is the vanilla explosion sound at 0.6 pitch.</p>
+        </article>
+
+        <article class="card soon">
+          <p class="badge">Coming soon</p>
+          <h3>Announcement chime</h3>
+          <p class="use">The alert before a Gamemaker announcement. Not made yet. Right now it's the vanilla note-block pling.</p>
+        </article>
+      </div>
+      <p class="note">The other cues (elevator, victory) use vanilla Minecraft sounds, so there are no custom files for them.</p>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="models">
+      <h2 id="models">3D models</h2>
+
+      <article class="card model" data-viewer="uniforms">
+        <div class="model-head">
+          <h3>Tribute and Peacekeeper uniforms</h3>
+          <p class="use">Capitol Broadcast draws these as an extra layer over each player's own skin: the body, arms and legs for Tributes, plus a helmet for Peacekeepers. Here they're shown on a plain mannequin skin made for this page.</p>
+        </div>
+        <div class="pair">
+          <figure>
+            <div class="stage"><canvas class="viewer" data-uniform="tribute" width="360" height="440" aria-label="3D player wearing the Tribute uniform"></canvas><p class="loading">Loading viewer…</p></div>
+            <figcaption><strong>Tribute</strong><img class="flat" src="textures/tribute.png" alt="Tribute uniform texture sheet" width="64" height="64"></figcaption>
+          </figure>
+          <figure>
+            <div class="stage"><canvas class="viewer" data-uniform="peacekeeper" width="360" height="440" aria-label="3D player wearing the Peacekeeper uniform"></canvas><p class="loading">Loading viewer…</p></div>
+            <figcaption><strong>Peacekeeper</strong><img class="flat" src="textures/peacekeeper.png" alt="Peacekeeper uniform texture sheet" width="64" height="64"></figcaption>
+          </figure>
+        </div>
+        <p class="src">Source: Capitol Broadcast jar, <code>assets/capitol_broadcast/textures/entity/uniform/tribute.png</code> and <code>peacekeeper.png</code>. Rendered with skinview3d, walking animation.</p>
+      </article>
+
+      <article class="card model" data-viewer="countdown">
+        <div class="model-head">
+          <h3>Countdown numerals, 60 to 01</h3>
+          <p class="use">The big countdown over the Cornucopia before launch. Each second is a paper item with a custom model: a flat sprite extruded into a thin 3D plate, the same way Minecraft builds <code>item/generated</code> models.</p>
+        </div>
+        <div class="stage wide"><canvas class="viewer" id="countdown-canvas" width="720" height="440" aria-label="3D countdown numeral"></canvas><p class="loading">Loading viewer…</p></div>
+        <div class="controls">
+          <button type="button" id="cd-play" aria-pressed="false">Play countdown</button>
+          <label for="cd-range">Seconds left <output id="cd-out" for="cd-range">60</output></label>
+          <input type="range" id="cd-range" min="1" max="60" value="60" step="1">
+        </div>
+        <p class="src">Source: <code>capitol-resources-1.20.1.zip</code>, <code>assets/capitol/models/item/countdown_01.json</code> to <code>countdown_60.json</code> with <code>assets/capitol/textures/item/countdown_NN.png</code>. Rendered with three.js.</p>
+      </article>
+
+      <article class="card model" data-viewer="portrait">
+        <div class="model-head">
+          <h3>Fallen portrait head (placeholder)</h3>
+          <p class="use">A player-head cube model used for Fallen portraits (<code>custom_model_data</code> 876000). In the public pack its texture is a plain scanlined blue placeholder. Real portraits are built per tribute from approved skins.</p>
+        </div>
+        <div class="portrait-row">
+          <div class="stage"><canvas class="viewer" id="portrait-canvas" width="420" height="380" aria-label="3D portrait head cube"></canvas><p class="loading">Loading viewer…</p></div>
+          <figure class="tex"><img class="flat big" src="textures/portrait_0.png" alt="Placeholder portrait head texture, scanlined blue" width="128" height="64"><figcaption>portrait_0.png, 128 × 64</figcaption></figure>
+        </div>
+        <p class="src">Source: <code>capitol-resources-1.20.1.zip</code>, <code>assets/capitol/models/item/portrait_0.json</code> and <code>assets/capitol/textures/item/portrait_0.png</code>. Rendered with three.js.</p>
+      </article>
+
+      <article class="card note-card">
+        <h3>Not separate model files</h3>
+        <ul>
+          <li><strong>Fallen bust:</strong> drawn in code by Capitol Broadcast (<code>FallenBust.java</code>) from the fallen tribute's own skin, head, body and arms with a fade at the bottom. There's no model or texture file for it.</li>
+          <li><strong>K map (Gamemaker map):</strong> drawn in code (<code>StaffMap.java</code>, <code>TerrainTiles.java</code>) from terrain tiles of the world. There's no model file for it.</li>
+          <li><strong>District labels:</strong> a bitmap font (<code>assets/capitol/textures/font/districts.png</code>), not a model.</li>
+        </ul>
+        <p class="note">No Blockbench, OBJ or glTF models exist in either repo.</p>
+      </article>
+    </section>
+
+    <footer class="note">Viewers use <a href="vendor/LICENSE-skinview3d.txt">skinview3d 3.4.2</a> and <a href="vendor/LICENSE-three.txt">three.js 0.160.1</a>, both MIT, hosted on this site.</footer>
+  </main>
+  <script src="gallery.js" defer></script>
+</body>
+</html>

@@ -23,3 +23,12 @@
 
 /archive/records/photos/*
   Cache-Control: public, max-age=2592000
+
+/hunger-games/vault-lc16vof9f5
+  X-Robots-Tag: noindex, nofollow
+
+/hunger-games/vault-lc16vof9f5/
+  X-Robots-Tag: noindex, nofollow
+
+/hunger-games/vault-lc16vof9f5/*
+  X-Robots-Tag: noindex, nofollow
