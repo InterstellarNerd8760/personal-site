@@ -91,3 +91,29 @@ html[data-theme="rustic"] .bloom-page .bloom-chat button.btn-solid:hover:not(:di
 .bloom-page .bloom-live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.bloom-page .bloom-live-grid strong{font-size:clamp(1.15rem,2.5vw,1.65rem);overflow-wrap:anywhere}.bloom-page .bloom-live-grid>div:last-child strong{color:var(--white)}.bloom-page .bloom-live-raw{font-size:.85rem;margin:1rem 0}.bloom-page .bloom-live-raw summary{cursor:pointer}.bloom-page .bloom-live-raw pre{max-height:24rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.bloom-page [data-release-refresh]{background:var(--bg-2);color:var(--white);border:1px solid var(--line-2)}@media(max-width:600px){.bloom-page .bloom-live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .bloom-page .bloom-single-trainer{display:grid;grid-template-columns:minmax(0,1fr);margin:1.25rem 0}.bloom-page .bloom-single-trainer article{min-width:0}
+
+/* Project overview, contents, and combined contribution section. */
+.bloom-page .bloom-hero .project-actions{margin-bottom:0}
+.bloom-page .bloom-status{grid-column:1 / -1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;background:var(--bg-2)}
+.bloom-page .bloom-status-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.25rem 1rem;font-size:.95rem}
+.bloom-page .bloom-status-head strong{color:var(--white);font-weight:500}
+.bloom-page .bloom-status-head span{font:.75rem/1.5 var(--mono);color:var(--text-2)}
+.bloom-page .bloom-status progress{display:block;appearance:none;-webkit-appearance:none;width:100%;height:.45rem;margin:.65rem 0 .75rem;border:0;border-radius:999px;background:var(--line);overflow:hidden;accent-color:var(--bloom-accent)}
+.bloom-page .bloom-status progress::-webkit-progress-bar{background:var(--line);border-radius:999px}
+.bloom-page .bloom-status progress::-webkit-progress-value{background:var(--bloom-accent);border-radius:999px}
+.bloom-page .bloom-status progress::-moz-progress-bar{background:var(--bloom-accent);border-radius:999px}
+.bloom-page .bloom-status p{font-size:.9rem;margin:.3rem 0 0;overflow-wrap:anywhere}
+.bloom-page .bloom-toc{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.25rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.bloom-page .bloom-toc>.bloom-eyebrow{margin:0}
+.bloom-page .bloom-toc ul{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;list-style:none;margin:0;padding:0}
+.bloom-page .bloom-toc li{margin:0;padding:0;font-size:.9rem}
+.bloom-page .bloom-section,.bloom-page .bloom-section h2,.bloom-page .bloom-anchor{scroll-margin-top:6rem}
+.bloom-page .bloom-start-here{border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1.25rem 0 1.5rem;background:var(--bg-2)}
+.bloom-page .bloom-start-here h3{margin-top:0}
+.bloom-page .bloom-start-here p{font-size:.95rem}
+.bloom-page .bloom-start-here .bloom-training-options{margin-bottom:0}
+.bloom-page #help-build-bloom .bloom-roles h4{font:400 1.5rem/1.2 var(--serif);margin:0 0 .5rem;color:var(--white)}
+@media(max-width:640px){
+  .bloom-page .bloom-status,.bloom-page .bloom-start-here{padding:.85rem 1rem}
+  .bloom-page .bloom-toc ul{gap:.5rem 1rem}
+}
