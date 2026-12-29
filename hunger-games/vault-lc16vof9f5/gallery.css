@@ -30,8 +30,6 @@ figcaption { display: flex; align-items: center; gap: 12px; margin-top: 10px; co
 .flat { image-rendering: pixelated; width: 64px; height: 64px; border: 1px solid var(--line); background: repeating-conic-gradient(#222 0 25%, #2c2c2a 0 50%) 0 0 / 16px 16px; }
 .flat.big { width: 256px; height: 128px; max-width: 100%; }
 .tex figcaption { color: var(--muted); font-size: .8rem; }
-.portrait-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: center; }
-.portrait-row .stage { aspect-ratio: 11 / 10; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 14px 0 6px; }
 .controls label { color: var(--muted); font-size: .9rem; }
 .controls output { color: var(--fg); font-variant-numeric: tabular-nums; display: inline-block; min-width: 2ch; }
@@ -42,7 +40,7 @@ figcaption { display: flex; align-items: center; gap: 12px; margin-top: 10px; co
 .note-card strong { color: var(--fg); }
 footer.note { margin: 32px 0 56px; }
 @media (max-width: 670px) {
-  .pair, .portrait-row { grid-template-columns: 1fr; }
+  .pair { grid-template-columns: 1fr; }
 }
 .voice-intro { max-width: 72ch; margin: 0 0 20px; }
 .voice-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
@@ -52,3 +50,11 @@ footer.note { margin: 32px 0 56px; }
 .voice-line p { margin: 0; }
 .voice-line audio { margin: 12px 0 8px; }
 .voice-link { color: var(--warm); }
+.bust-stage { aspect-ratio: 4 / 3; max-width: 800px; margin-inline: auto; background: linear-gradient(#53677d 0%, #827f91 58%, #a38c83 100%); }
+.bust-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+#bust-district { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); min-height: 44px; padding: 4px 8px; margin-left: 6px; }
+.bust-help { max-width: 72ch; }
+@media (max-width: 670px) {
+  .bust-stage { aspect-ratio: 1 / 1; }
+}
+#cd-voice { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); min-height: 44px; padding: 4px 8px; margin-left: 6px; max-width: 100%; }

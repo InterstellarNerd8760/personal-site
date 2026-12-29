@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="../event.css">
-  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="gallery.css?v=bust-blip-1">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -78,6 +78,19 @@
           </audio>
           <p class="credit">Recording supplied by Weston.</p>
           <p class="files">Files: <a href="audio/cannon.ogg" download>cannon.ogg</a> · <a href="audio/cannon.m4a" download>cannon.m4a</a> (Safari-friendly copy)</p>
+        </article>
+
+        <article class="card sound" id="countdown-blip">
+          <h3>Countdown blip</h3>
+          <p class="use">Plays once every second during the countdown. This is the vanilla Minecraft note block hat (<code>minecraft:block.note_block.hat</code>), rendered at the game's pitch of 1.2 and volume of 0.6.</p>
+          <audio controls preload="metadata" aria-label="Countdown blip">
+            <source src="audio/countdown-blip.ogg" type="audio/ogg; codecs=vorbis">
+            <source src="audio/countdown-blip.m4a" type="audio/mp4; codecs=mp4a.40.2">
+            Your browser can't play this audio. <a href="audio/countdown-blip.m4a">Download the M4A</a>.
+          </audio>
+          <p class="credit">Vanilla Minecraft 1.20.1 sound, by Mojang Studios.</p>
+          <p class="files">Files: <a href="audio/countdown-blip.ogg" download>countdown-blip.ogg</a> · <a href="audio/countdown-blip.m4a" download>countdown-blip.m4a</a> (Safari-friendly copy)</p>
+          <p class="src">Source: <code>minecraft/sounds/note/hat.ogg</code>. Also used by <code>capitol:countdown</code>.</p>
         </article>
 
         <article class="card soon">
@@ -224,26 +237,48 @@
           <button type="button" id="cd-play" aria-pressed="false">Play countdown</button>
           <label for="cd-range">Seconds left <output id="cd-out" for="cd-range">60</output></label>
           <input type="range" id="cd-range" min="1" max="60" value="60" step="1">
+          <button type="button" id="cd-final">Play final 10 seconds</button>
+          <label for="cd-voice">Countdown audio
+            <select id="cd-voice">
+              <option value="">Blips only</option>
+              <option value="zara">Blips + Zara (haughty)</option>
+              <option value="aurora">Blips + Aurora (resonant)</option>
+              <option value="lily">Blips + Lily (classy)</option>
+              <option value="georgia-k">Blips + Georgia K (polished)</option>
+            </select>
+          </label>
         </div>
+        <p class="use bust-help"><a class="voice-link" href="#countdown-blip">Countdown blip</a>: playing the countdown sounds the vanilla Minecraft note block hat on every number. If you choose a voice sample, it plays during the final ten seconds.</p>
         <p class="src">Source: <code>capitol-resources-1.20.1.zip</code>, <code>assets/capitol/models/item/countdown_01.json</code> to <code>countdown_60.json</code> with <code>assets/capitol/textures/item/countdown_NN.png</code>. Rendered with three.js.</p>
       </article>
 
       <article class="card model" data-viewer="portrait">
         <div class="model-head">
-          <h3>Fallen portrait head (placeholder)</h3>
-          <p class="use">A player-head cube model used for Fallen portraits (<code>custom_model_data</code> 876000). In the public pack its texture is a plain scanlined blue placeholder. Real portraits are built per tribute from approved skins.</p>
+          <h3>Fallen portrait: player bust</h3>
+          <p class="use">During the Fallen broadcast, Capitol Broadcast draws a blue bust of each eliminated tribute from that player's own skin: head, shoulders, torso and arms, with the skin's outer layers. The uniform isn't applied. The bust is still, turned slightly toward the viewer, and fades out at the bottom. The tribute's name and district appear underneath. Shown here with Centaurity's skin; the district is an example you can change.</p>
         </div>
-        <div class="portrait-row">
-          <div class="stage"><canvas class="viewer" id="portrait-canvas" width="420" height="380" aria-label="3D portrait head cube"></canvas><p class="loading">Loading viewer…</p></div>
-          <figure class="tex"><img class="flat big" src="textures/portrait_0.png" alt="Placeholder portrait head texture, scanlined blue" width="128" height="64"><figcaption>portrait_0.png, 128 × 64</figcaption></figure>
+        <div class="stage bust-stage"><canvas class="viewer" id="portrait-canvas" width="640" height="640" aria-label="Fallen bust of Centaurity"></canvas><p class="loading">Loading viewer…</p></div>
+        <p class="sr-only" id="bust-caption" aria-live="polite"></p>
+        <div class="controls">
+          <div class="bust-controls" role="group" aria-label="Portrait view">
+            <button type="button" data-bust-mode="sky" aria-pressed="true">In the sky</button>
+            <button type="button" data-bust-mode="hud" aria-pressed="false">HUD fallback</button>
+          </div>
+          <div class="bust-controls" role="group" aria-label="Portrait skin">
+            <button type="button" data-bust-skin="0" aria-pressed="true">Centaurity</button>
+            <button type="button" data-bust-skin="1" aria-pressed="false">Mannequin</button>
+          </div>
+          <label for="bust-district">District <select id="bust-district"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+          <button type="button" id="bust-reset">Reset view</button>
         </div>
-        <p class="src">Source: <code>capitol-resources-1.20.1.zip</code>, <code>assets/capitol/models/item/portrait_0.json</code> and <code>assets/capitol/textures/item/portrait_0.png</code>. Rendered with three.js.</p>
+        <p class="use bust-help">This is a web recreation of the in-game display, using <span id="bust-source-skin">Centaurity's Minecraft skin</span>. Drag to look around the 3D bust and reset the view to return to the game's angle. When the sky can't be seen, the game shows the flat HUD fallback instead.</p>
+        <p class="src">Source: <code>Capitol Broadcast: FallenBust.java and Projection.java</code>. Drawn in code; there's no model file for it. Rendered with three.js.</p>
       </article>
 
       <article class="card note-card">
         <h3>Not separate model files</h3>
         <ul>
-          <li><strong>Fallen bust:</strong> drawn in code by Capitol Broadcast (<code>FallenBust.java</code>) from the fallen tribute's own skin, head, body and arms with a fade at the bottom. There's no model or texture file for it.</li>
+          <li><strong>Fallen bust:</strong> drawn in code by Capitol Broadcast (<code>FallenBust.java</code>) from the fallen tribute's own skin, head, body and arms with a fade at the bottom. It's recreated in the viewer above; there's no model file for it.</li>
           <li><strong>K map (Gamemaker map):</strong> drawn in code (<code>StaffMap.java</code>, <code>TerrainTiles.java</code>) from terrain tiles of the world. There's no model file for it.</li>
           <li><strong>District labels:</strong> a bitmap font (<code>assets/capitol/textures/font/districts.png</code>), not a model.</li>
         </ul>
@@ -253,6 +288,6 @@
 
     <footer class="note">Viewers use <a href="vendor/LICENSE-skinview3d.txt">skinview3d 3.4.2</a> and <a href="vendor/LICENSE-three.txt">three.js 0.160.1</a>, both MIT, hosted on this site.</footer>
   </main>
-  <script src="gallery.js" defer></script>
+  <script src="gallery.js?v=bust-blip-1" defer></script>
 </body>
 </html>
