@@ -36,7 +36,6 @@ PUBLIC_PAGES = {
     "projects/centauri-academy/index.html": ("https://westonrosch.com/projects/centauri-academy/", "/og/centauri-academy-home.png", 1200, 630),
     "projects/centauri-bloom/index.html": ("https://westonrosch.com/projects/centauri-bloom/", "/og/centauri-bloom-project.png", 1200, 630),
     "projects/centauri-bloom/legacy/index.html": ("https://westonrosch.com/projects/centauri-bloom/legacy/", "/og/centauri-bloom-history.png", 1200, 630),
-    "projects/centauri-bloom/training/index.html": ("https://westonrosch.com/projects/centauri-bloom/training/", "/og/centauri-bloom-training.png", 1200, 630),
     "projects/index.html": ("https://westonrosch.com/projects/", "/og/projects.png", 1200, 630),
     "projects/lunar-atlas/index.html": ("https://westonrosch.com/projects/lunar-atlas/", "/og/lunar-atlas.png", 1200, 630),
     "projects/lunar-atlas/photos/index.html": ("https://westonrosch.com/projects/lunar-atlas/photos/", "/og/lunar-atlas-photos.png", 1200, 630),
