@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="./bloom.css?v=9">
+  <link rel="stylesheet" href="./bloom.css?v=10">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://westonrosch.com/projects/centauri-bloom/#page","name":"Centauri Bloom | Small Open-Source Language Models","description":"Centauri Bloom is an open-source small language model project. Explore Text and Chat 0.3, the experimental 0.4 base model, benchmarks and browser demo.","url":"https://westonrosch.com/projects/centauri-bloom/","dateModified":"2026-12-29","inLanguage":"en","author":{"@id":"https://westonrosch.com/#person"},"relatedLink":["https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3","https://chat.westonrosch.com/","https://github.com/Centauri-Bloom/centauri-bloom/blob/main/docs/session-guide.md"],"mainEntity":{"@type":"SoftwareSourceCode","@id":"https://westonrosch.com/projects/centauri-bloom/#project","name":"Centauri Bloom","description":"Independent research project for small language models trained from scratch. Text 0.3 is a 98,425,344-parameter base model; Chat 0.3 is instruction-tuned from that base.","codeRepository":"https://github.com/Centauri-Bloom/centauri-bloom","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":["Python","JavaScript"],"url":"https://westonrosch.com/projects/centauri-bloom/"}}</script>
 </head>
 <body class="subpage">
@@ -59,11 +59,26 @@
       <p class="kicker"><a href="/projects/">Projects</a> / Open research · Updated <time datetime="2026-12-29">December 29, 2026</time></p>
       <section class="bloom-hero" aria-labelledby="bloom-title">
         <div><h1 id="bloom-title">Centauri <em>Bloom.</em></h1>
-        <p class="entry-meta"><span class="dot dot-dev"></span> Experimental models · 0.4 Session 10 reached step 39,724 · Contributions welcome</p>
-        <p class="bloom-tagline">Open-source small language models, built from scratch for research.</p>
-        <p>Centauri Bloom is an independent open-source research project started by Weston Rosch to train small language models from scratch on accessible hardware. <strong>Bloom Text 0.3</strong> is the 98.4-million-parameter base model. <strong>Bloom Chat 0.3</strong> is instruction-tuned from it and has the same parameter count. Both are experimental; the <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.3">Hugging Face model card</a> links to their pinned checkpoints. <strong>Bloom Text 0.4</strong> (197,655,552 parameters) reached step 39,724 in Session 10 on Offstage on December 29, 2026, with 2,603,352,064 cumulative token exposures (about 65% of its 4B-token schedule of 61,036 steps at 65,536 tokens per step). This is an experimental base model; Chat 0.4 is not available. <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.4/discussions/7">View the Session 10 checkpoint ↗</a>.</p>
-        <p class="project-actions"><a class="btn btn-solid" href="https://github.com/Centauri-Bloom/centauri-bloom" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn btn-ghost" href="https://huggingface.co/Centauri-Bloom">Hugging Face ↗</a><a class="btn btn-ghost" href="https://discord.gg/mThAEaEgWf" target="_blank" rel="noopener noreferrer">Join Discord ↗</a><a class="btn btn-ghost" href="https://chat.westonrosch.com/">Chat with Bloom</a><a class="btn btn-ghost" href="#models">Models &amp; benchmarks</a><a class="btn btn-ghost" href="#contribute">Contribute</a></p></div><svg viewBox="0 0 240 240" aria-hidden="true" class="bloom-mark"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(0 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(60 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(120 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(180 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(240 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(300 120 120)"/><circle cx="120" cy="120" r="11"/><circle cx="120" cy="120" r="105" stroke-dasharray="1 8"/></g></svg>
+        <p>Centauri Bloom is an independent open-source research project that trains small language models from scratch on accessible hardware. The released 98.4-million-parameter Bloom 0.3 models include the base model Bloom Text 0.3 and the instruction-tuned Bloom Chat 0.3. We are now pretraining Bloom Text 0.4, an experimental base model with 197.7 million parameters.</p>
+        <p class="project-actions"><a class="btn btn-solid" href="https://github.com/Centauri-Bloom/centauri-bloom" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn btn-ghost" href="https://huggingface.co/Centauri-Bloom">Hugging Face ↗</a><a class="btn btn-ghost" href="https://chat.westonrosch.com/">Chat</a><a class="btn btn-ghost" href="https://discord.gg/mThAEaEgWf" target="_blank" rel="noopener noreferrer">Discord ↗</a></p></div><svg viewBox="0 0 240 240" aria-hidden="true" class="bloom-mark"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(0 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(60 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(120 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(180 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(240 120 120)"/><ellipse cx="120" cy="82" rx="27" ry="54" transform="rotate(300 120 120)"/><circle cx="120" cy="120" r="11"/><circle cx="120" cy="120" r="105" stroke-dasharray="1 8"/></g></svg>
+        <div class="bloom-status" role="group" aria-labelledby="bloom-status-title">
+          <div class="bloom-status-head"><strong id="bloom-status-title">Bloom Text 0.4 · Pretraining</strong><span>Step 39,724 of 61,036 · 65%</span></div>
+          <progress value="39724" max="61036" aria-label="Bloom Text 0.4 pretraining progress">65%</progress>
+          <p><strong>Latest checkpoint:</strong> <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.4/discussions/7">Session 10 on Hugging Face ↗</a></p>
+          <p><strong>Next:</strong> Finish pretraining (estimated January 2–3, 2027), then fine-tune on Jaron's new data.</p>
+        </div>
       </section>
+      <nav class="bloom-toc" aria-label="On this page">
+        <span class="bloom-eyebrow">Contents</span>
+        <ul>
+          <li><a href="#models">Models</a></li>
+          <li><a href="#datasets">Data</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#contribute">Help Build Bloom</a></li>
+          <li><a href="#about-bloom">About</a></li>
+        </ul>
+      </nav>
       <section class="bloom-section" id="models" aria-labelledby="models-title">
         <p class="bloom-eyebrow">Model family</p><h2 id="models-title">Current public models.</h2>
         <p>Text models complete prompts; Chat models are instruction-tuned variants, not separate parameter scales. The public 0.3 checkpoints and browser demo remain available; 0.4 is a separate base-model training experiment.</p>
@@ -119,7 +134,7 @@
         <p><strong>Can I build my own?</strong> Yes. The <a href="https://github.com/Centauri-Bloom/centauri-bloom/tree/main/bloom">100M training code and shard builder</a> are public, and the model weights can be downloaded. Starting from a published checkpoint and training your own variant is different from rebuilding the shipped checkpoint: the exact prepared Text shards and the complete versioned Chat data mix are not linked in the public release record. See the <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/docs/datasets.md">model lineage and rebuild notes</a>.</p>
         <p>The locked arithmetic benchmark is held out. See the <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/docs/datasets.md">dataset guide</a> for the documented pretraining mixtures and provenance.</p>
         <p>For the prototype, earlier 14M and 50M datasets and their evaluation results, see the <a href="./legacy/#model-history">historical model archive</a>.</p>
-        <p>The s5 Wikipedia slice is filtered and does not represent a full dump. A larger English Wikipedia stage, website-writing pilot and 0.4 instruction tuning are not part of the verified 0.4 milestone. See the <a href="https://github.com/Centauri-Bloom/centauri-bloom/issues/11">dataset audit</a> and <a href="https://github.com/Centauri-Bloom/centauri-bloom/issues/83">Wikipedia stage proposal</a> for provenance and licensing review.</p>
+        <p>The s5 Wikipedia slice is filtered and does not represent a full dump. The website-writing pilot and 0.4 instruction tuning are not part of the verified 0.4 milestone. See the <a href="https://github.com/Centauri-Bloom/centauri-bloom/issues/11">dataset audit</a> for provenance and licensing review.</p>
       </section>
 
       <section class="bloom-section" id="roadmap" aria-labelledby="roadmap-title">
@@ -127,14 +142,14 @@
         <div class="bloom-progress">
           <p><span class="bloom-state">Released</span> <span>~100M: preserve existing released checkpoints and improve evaluation, documentation and reproducibility.</span></p>
           <p><span class="bloom-state bloom-pending">In progress</span> <span><a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/docs/session-guide.md">Bloom 0.4 (~200M)</a>: <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.4/discussions/7">Session 10 on Hugging Face</a> reached step 39,724 (2.60B tokens, about 65%). Pretraining has a 4B-token schedule (61,036 steps) and, as of December 29, 2026, is expected to finish around January 2–3, 2027, after about eight more sessions, subject to available compute.</span></p>
-          <p><span class="bloom-state bloom-planned">Next</span> <span>After 0.4 pretraining: fine-tune Bloom 0.4 on Jaron's new data. A larger English Wikipedia stage also remains planned.</span></p>
+          <p><span class="bloom-state bloom-planned">Next</span> <span>Fine-tune Bloom 0.4 on Jaron's new data.</span></p>
           <p><span class="bloom-state bloom-planned">Deferred</span> <span>1B: outside the current budget; reconsider only with substantial donated GPU capacity or thousands of dollars in compute credits. No delivery date.</span></p>
         </div>
         <p>The original collaborative training ambition remains a research direction, not a functioning distributed network. Contributions remain welcome, including evaluation, data audits, inference, reproducibility and compute support. Get in touch through <a href="https://discord.gg/mThAEaEgWf">Discord</a>, <a href="https://github.com/Centauri-Bloom/centauri-bloom/issues">GitHub</a> or the contact links below.</p>
       </section>
       <p class="bloom-release-details"><a href="./legacy/#model-history">Model history archive</a> · <a id="bloom-playground" href="/projects/centauri-bloom/legacy/#bloom-playground">Legacy playground</a> · <a id="research" href="/projects/centauri-bloom/legacy/#research">Legacy checkpoint metrics</a></p>
       <section class="bloom-section" aria-labelledby="workflow">
-        <p class="bloom-eyebrow">02 / How it works</p>
+        <p class="bloom-eyebrow">How it works</p>
         <h2 id="workflow">A proposed collaborative training workflow.</h2>
         <div class="bloom-flow" aria-label="Proposed collaborative training workflow">
           <div><span>01</span><strong>Assign</strong><p>Common model and distinct data shards.</p></div>
@@ -144,75 +159,40 @@
         </div>
         <p>GitHub coordinates code and research. Discord is for discussion. Hugging Face is intended for reviewed model and dataset artifacts. See the <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">architecture</a> for technical details.</p>
       </section>
-      <section class="bloom-section" id="train" aria-labelledby="training-tracks">
-        <p class="bloom-eyebrow">Training / Contribute compute</p>
-        <h2 id="training-tracks">Train the model.</h2>
-        <p>Use the <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/notebooks/train.ipynb">universal training notebook</a> for Text 0.3 and 0.4. Choose the model preset and compatible shard dataset, then authorize the run. Public checkpoints can be downloaded without a token. Publishing a candidate is optional and requires your own credentials. Coordinate with the maintainer for 0.4 and check the <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.4">Bloom 0.4 repository</a> and its <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.4/discussions">checkpoint pull requests</a> before resuming.</p>
-        <h3>Bloom 0.4 training on Offstage</h3>
-        <p>Session 10 ran on Offstage, using Apple arm64 Macs through the <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/.github/workflows/train-offstage.yml">train-offstage.yml GitHub Actions workflow</a>. The plan is to run 10-hour sessions back-to-back on Offstage: each session publishes a Hugging Face pull request and queues the next session. Offstage runs at about 5,400 tokens/sec; a Kaggle T4 ran at about 7,600 tokens/sec.</p>
-        <div class="bloom-roles bloom-single-trainer"><article>
-          <h3>Universal Bloom Trainer</h3>
-          <p>Import the notebook into Kaggle, attach compatible shards and select your hardware. The notebook verifies the parent checkpoint and writes a training summary with the output.</p>
+      <section class="bloom-section" id="help-build-bloom" aria-labelledby="contribute">
+        <span id="train" class="bloom-anchor"></span><span id="training-tracks" class="bloom-anchor"></span><span id="community" class="bloom-anchor"></span>
+        <p class="bloom-eyebrow">Contribute</p>
+        <h2 id="contribute">Help Build Bloom</h2>
+        <div class="bloom-start-here">
+          <h3>Start here: train the model</h3>
+          <p>Start with the training guide and import the universal notebook into Kaggle, or train on Offstage through the <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/.github/workflows/train-offstage.yml" target="_blank" rel="noopener noreferrer">train-offstage.yml workflow</a>. Bloom 0.4 is training on Offstage in back-to-back 10-hour sessions; coordinate with the maintainer and check the <a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.4/discussions">checkpoint pull requests</a> before starting a 0.4 run.</p>
           <div class="bloom-training-options"><a class="btn btn-solid" href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/notebooks/train.ipynb" target="_blank" rel="noopener noreferrer">Open notebook ↗</a><a class="btn btn-ghost" href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/docs/training.md" target="_blank" rel="noopener noreferrer">Training guide ↗</a></div>
-          <p>Review the configuration before starting. Keep credentials in your own environment or Kaggle Secrets.</p>
-
-        </article></div>
-        <p><a href="https://huggingface.co/Centauri-Bloom/Bloom-Text-0.1/discussions" target="_blank" rel="noopener noreferrer">Historical submissions ↗</a> · <a href="https://github.com/Centauri-Bloom/centauri-bloom/issues" target="_blank" rel="noopener noreferrer">Training issues ↗</a></p>
-      </section>
-      <section class="bloom-section" aria-labelledby="contribute">
-        <p class="bloom-eyebrow">03 / Participate</p>
-        <h2 id="contribute">Help build Bloom.</h2>
-        <div class="bloom-start-here" style="border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem;background:var(--bg-2)">
-          <p style="margin:0 0 .4rem;font:500 .75rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bloom-accent)">Start here</p>
-          <p style="margin:0 0 .4rem;font-size:.92rem">New contributors welcome. Start with CPU inference checks, dataset audits, documentation or evaluation work. Some tasks need no GPU.</p>
-          <p style="margin:0;font-size:.92rem">Read the <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contribution guide</a>, then pick a first issue.</p>
         </div>
+        <h3>Other ways to contribute</h3>
         <div class="bloom-roles bloom-task-grid">
           <article>
-            <p class="bloom-eyebrow">Evaluate</p>
-            <h3>Run benchmarks</h3>
-            <p>Verify Bloom Text 0.3 GGUF inference on CPU and report results. No GPU required.</p>
+            <h4>Evaluate and test</h4>
+            <p>Verify Bloom Text 0.3 inference on CPU and report your results. No GPU required.</p>
             <a href="https://github.com/Centauri-Bloom/centauri-bloom/issues/72" target="_blank" rel="noopener noreferrer">Verify CPU inference ↗</a>
           </article>
           <article>
-            <p class="bloom-eyebrow">Docs</p>
-            <h3>Improve guides</h3>
-            <p>Training guide, architecture and release policy for the next contributor.</p>
-            <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/docs/training.md" target="_blank" rel="noopener noreferrer">Training guide ↗</a>
+            <h4>Improve code, data, and docs</h4>
+            <p>Help with documentation, dataset audits, and reproducibility.</p>
+            <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribution guide ↗</a>
           </article>
           <article>
-            <p class="bloom-eyebrow">Compute</p>
-            <h3>Run bounded training</h3>
-            <p>Use the universal notebook with a compatible shard dataset. Coordinate 0.4 runs with the maintainer before starting.</p>
-            <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/notebooks/train.ipynb" target="_blank" rel="noopener noreferrer">Open universal notebook ↗</a>
-          </article>
-          <article>
-            <p class="bloom-eyebrow">Community</p>
-            <h3>Discuss &amp; triage</h3>
-            <p>Join Discord to discuss research and triage issues.</p>
-            <a href="https://discord.gg/mThAEaEgWf" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
+            <h4>Discuss and triage</h4>
+            <p>Report problems, help triage issues, or pick a first task.</p>
+            <a href="https://github.com/Centauri-Bloom/centauri-bloom/issues" target="_blank" rel="noopener noreferrer">GitHub issues ↗</a>
           </article>
         </div>
-        <p class="project-actions"><a class="btn btn-solid" href="https://github.com/Centauri-Bloom/centauri-bloom/issues" target="_blank" rel="noopener noreferrer">Choose a first issue ↗</a></p>
+        <p>Community experiments, such as <a href="https://mironox.de/Bloom/Chat/" target="_blank" rel="noopener noreferrer">Mironox Bloom Chat ↗</a>, are independent projects and separate from official Bloom releases.</p>
       </section>
-      
-      <section class="bloom-section" aria-labelledby="community">
-        <p class="bloom-eyebrow">04 / Community</p>
-        <h2 id="community">Community experiments.</h2>
-        <p>Independent projects built around Bloom. These are separate from official Bloom releases and benchmark results.</p>
-        <div class="bloom-roles bloom-task-grid">
-          <article>
-            <p class="bloom-eyebrow">Independent project</p>
-            <h3>Mironox Bloom Chat</h3>
-            <p>A browser chat with a built-in benchmark and GGUF lab.</p>
-            <a href="https://mironox.de/Bloom/Chat/" target="_blank" rel="noopener noreferrer">Open Mironox Bloom Chat ↗</a>
-          </article>
-        </div>
-      </section>
+
       <section class="bloom-section" aria-labelledby="about-bloom">
-        <p class="bloom-eyebrow">05 / About</p>
+        <p class="bloom-eyebrow">About</p>
         <h2 id="about-bloom">Open research, built from scratch.</h2>
-        <p>Bloom's name was inspired by the <a href="https://anti-doomer.si/" target="_blank" rel="noopener noreferrer">Anti-Doomer</a> community. The aim of this project is to prove that many individuals working together can bring to reality the ideas of free open-source compute for all made by all. The Bloom models are currently very stupid which is ok because the current goal is to be a proof of concept. This independent project is not affiliated with that community or BigScience BLOOM. Original code and documentation are Apache 2.0; official model releases target the Open Source AI Definition 1.0 after review.</p>
+        <p>Bloom's name was inspired by the <a href="https://anti-doomer.si/" target="_blank" rel="noopener noreferrer">Anti-Doomer</a> community, though the project is not affiliated with that community or BigScience BLOOM. The current models are an early proof of concept, with the goal of showing that individuals working together can make free, open-source computing available to everyone. Original code and documentation are Apache 2.0, and official model releases aim to meet the Open Source AI Definition 1.0 after review.</p>
         <p><a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/GOVERNANCE.md" target="_blank" rel="noopener noreferrer">Governance proposal</a> · <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/DESIGN.md" target="_blank" rel="noopener noreferrer">Design system</a> · <a href="https://github.com/Centauri-Bloom/centauri-bloom/blob/main/docs/session-guide.md" target="_blank" rel="noopener noreferrer">Session guide</a></p>
       </section>
     </div>
