@@ -44,3 +44,11 @@ footer.note { margin: 32px 0 56px; }
 @media (max-width: 670px) {
   .pair, .portrait-row { grid-template-columns: 1fr; }
 }
+.voice-intro { max-width: 72ch; margin: 0 0 20px; }
+.voice-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.voice-style { display: inline-block; margin-left: 8px; font-size: .72rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
+.voice-line { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.voice-line h4 { margin: 0 0 6px; font-size: 1rem; }
+.voice-line p { margin: 0; }
+.voice-line audio { margin: 12px 0 8px; }
+.voice-link { color: var(--warm); }

@@ -68,16 +68,16 @@
           <p class="src">Source: <code>dev.4.3 player pack: overrides/mods/mchghud-1.0.9-1.20.1-forge.jar assets/mchghud/sounds/kill.ogg</code></p>
         </article>
 
-        <article class="card soon">
-          <p class="badge">Coming soon</p>
-          <h3>Capitol countdown voice</h3>
-          <p class="use">The system voice counting down from ten, plus any “sixty seconds” or “thirty seconds” calls. Not generated yet. Right now the countdown tick is the vanilla note-block hi-hat.</p>
-        </article>
-
-        <article class="card soon">
-          <p class="badge">Coming soon</p>
+        <article class="card sound">
           <h3>Cannon</h3>
-          <p class="use">A custom cannon boom for each death. Not made yet. Right now the cannon is the vanilla explosion sound at 0.6 pitch.</p>
+          <p class="use">The custom cannon boom chosen for each death. 5.18 seconds.</p>
+          <audio controls preload="metadata" aria-label="Cannon">
+            <source src="audio/cannon.ogg" type="audio/ogg; codecs=vorbis">
+            <source src="audio/cannon.m4a" type="audio/mp4; codecs=mp4a.40.2">
+            Your browser can't play this audio. <a href="audio/cannon.m4a">Download the M4A</a>.
+          </audio>
+          <p class="credit">Recording supplied by Weston.</p>
+          <p class="files">Files: <a href="audio/cannon.ogg" download>cannon.ogg</a> · <a href="audio/cannon.m4a" download>cannon.m4a</a> (Safari-friendly copy)</p>
         </article>
 
         <article class="card soon">
@@ -86,7 +86,111 @@
           <p class="use">The alert before a Gamemaker announcement. Not made yet. Right now it's the vanilla note-block pling.</p>
         </article>
       </div>
+      <p class="note"><a href="#capitol-voices" class="voice-link">Compare the Capitol countdown and border voice samples ↓</a></p>
       <p class="note">The other cues (elevator, victory) use vanilla Minecraft sounds, so there are no custom files for them.</p>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="capitol-voices">
+      <h2 id="capitol-voices">Pick the Capitol voice</h2>
+      <p class="voice-intro">Four candidate voices for the Capitol system, each reading the countdown and the border warning. These are samples for choosing a voice; none has been selected yet.</p>
+      <div class="grid voice-grid">
+
+        <article class="card voice-card" aria-labelledby="voice-zara">
+          <h3 id="voice-zara">Zara <span class="voice-style">Haughty</span></h3>
+          <div class="voice-line">
+            <h4>Countdown</h4>
+            <p class="use">“Ten. Nine. Eight. Seven. Six. Five. Four. Three. Two. One.”</p>
+            <audio controls preload="metadata" aria-label="Zara (Haughty) — Countdown">
+              <source src="audio/voice-zara-countdown.ogg" type="audio/ogg; codecs=vorbis">
+              <source src="audio/voice-zara-countdown.m4a" type="audio/mp4; codecs=mp4a.40.2">
+              Your browser can't play this audio. <a href="audio/voice-zara-countdown.m4a">Download the M4A</a>.
+            </audio>
+            <p class="files"><a href="audio/voice-zara-countdown.ogg" download>OGG</a> · <a href="audio/voice-zara-countdown.m4a" download>M4A</a> (Safari-friendly copy)</p>
+          </div>
+          <div class="voice-line">
+            <h4>Border warning</h4>
+            <p class="use">“Warning. The arena perimeter is contracting. Proceed toward the center.”</p>
+            <audio controls preload="metadata" aria-label="Zara (Haughty) — Border warning">
+              <source src="audio/voice-zara-border.ogg" type="audio/ogg; codecs=vorbis">
+              <source src="audio/voice-zara-border.m4a" type="audio/mp4; codecs=mp4a.40.2">
+              Your browser can't play this audio. <a href="audio/voice-zara-border.m4a">Download the M4A</a>.
+            </audio>
+            <p class="files"><a href="audio/voice-zara-border.ogg" download>OGG</a> · <a href="audio/voice-zara-border.m4a" download>M4A</a> (Safari-friendly copy)</p>
+          </div>
+        </article>
+
+        <article class="card voice-card" aria-labelledby="voice-aurora">
+          <h3 id="voice-aurora">Aurora <span class="voice-style">Resonant</span></h3>
+          <div class="voice-line">
+            <h4>Countdown</h4>
+            <p class="use">“Ten. Nine. Eight. Seven. Six. Five. Four. Three. Two. One.”</p>
+            <audio controls preload="metadata" aria-label="Aurora (Resonant) — Countdown">
+              <source src="audio/voice-aurora-countdown.ogg" type="audio/ogg; codecs=vorbis">
+              <source src="audio/voice-aurora-countdown.m4a" type="audio/mp4; codecs=mp4a.40.2">
+              Your browser can't play this audio. <a href="audio/voice-aurora-countdown.m4a">Download the M4A</a>.
+            </audio>
+            <p class="files"><a href="audio/voice-aurora-countdown.ogg" download>OGG</a> · <a href="audio/voice-aurora-countdown.m4a" download>M4A</a> (Safari-friendly copy)</p>
+          </div>
+          <div class="voice-line">
+            <h4>Border warning</h4>
+            <p class="use">“Warning. The arena perimeter is contracting. Proceed toward the center.”</p>
+            <audio controls preload="metadata" aria-label="Aurora (Resonant) — Border warning">
+              <source src="audio/voice-aurora-border.ogg" type="audio/ogg; codecs=vorbis">
+              <source src="audio/voice-aurora-border.m4a" type="audio/mp4; codecs=mp4a.40.2">
+              Your browser can't play this audio. <a href="audio/voice-aurora-border.m4a">Download the M4A</a>.
+            </audio>
+            <p class="files"><a href="audio/voice-aurora-border.ogg" download>OGG</a> · <a href="audio/voice-aurora-border.m4a" download>M4A</a> (Safari-friendly copy)</p>
+          </div>
+        </article>
+
+        <article class="card voice-card" aria-labelledby="voice-lily">
+          <h3 id="voice-lily">Lily <span class="voice-style">Classy</span></h3>
+          <div class="voice-line">
+            <h4>Countdown</h4>
+            <p class="use">“Ten. Nine. Eight. Seven. Six. Five. Four. Three. Two. One.”</p>
+            <audio controls preload="metadata" aria-label="Lily (Classy) — Countdown">
+              <source src="audio/voice-lily-countdown.ogg" type="audio/ogg; codecs=vorbis">
+              <source src="audio/voice-lily-countdown.m4a" type="audio/mp4; codecs=mp4a.40.2">
+              Your browser can't play this audio. <a href="audio/voice-lily-countdown.m4a">Download the M4A</a>.
+            </audio>
+            <p class="files"><a href="audio/voice-lily-countdown.ogg" download>OGG</a> · <a href="audio/voice-lily-countdown.m4a" download>M4A</a> (Safari-friendly copy)</p>
+          </div>
+          <div class="voice-line">
+            <h4>Border warning</h4>
+            <p class="use">“Warning. The arena perimeter is contracting. Proceed toward the center.”</p>
+            <audio controls preload="metadata" aria-label="Lily (Classy) — Border warning">
+              <source src="audio/voice-lily-border.ogg" type="audio/ogg; codecs=vorbis">
+              <source src="audio/voice-lily-border.m4a" type="audio/mp4; codecs=mp4a.40.2">
+              Your browser can't play this audio. <a href="audio/voice-lily-border.m4a">Download the M4A</a>.
+            </audio>
+            <p class="files"><a href="audio/voice-lily-border.ogg" download>OGG</a> · <a href="audio/voice-lily-border.m4a" download>M4A</a> (Safari-friendly copy)</p>
+          </div>
+        </article>
+
+        <article class="card voice-card" aria-labelledby="voice-georgia-k">
+          <h3 id="voice-georgia-k">Georgia K <span class="voice-style">Polished</span></h3>
+          <div class="voice-line">
+            <h4>Countdown</h4>
+            <p class="use">“Ten. Nine. Eight. Seven. Six. Five. Four. Three. Two. One.”</p>
+            <audio controls preload="metadata" aria-label="Georgia K (Polished) — Countdown">
+              <source src="audio/voice-georgia-k-countdown.ogg" type="audio/ogg; codecs=vorbis">
+              <source src="audio/voice-georgia-k-countdown.m4a" type="audio/mp4; codecs=mp4a.40.2">
+              Your browser can't play this audio. <a href="audio/voice-georgia-k-countdown.m4a">Download the M4A</a>.
+            </audio>
+            <p class="files"><a href="audio/voice-georgia-k-countdown.ogg" download>OGG</a> · <a href="audio/voice-georgia-k-countdown.m4a" download>M4A</a> (Safari-friendly copy)</p>
+          </div>
+          <div class="voice-line">
+            <h4>Border warning</h4>
+            <p class="use">“Warning. The arena perimeter is contracting. Proceed toward the center.”</p>
+            <audio controls preload="metadata" aria-label="Georgia K (Polished) — Border warning">
+              <source src="audio/voice-georgia-k-border.ogg" type="audio/ogg; codecs=vorbis">
+              <source src="audio/voice-georgia-k-border.m4a" type="audio/mp4; codecs=mp4a.40.2">
+              Your browser can't play this audio. <a href="audio/voice-georgia-k-border.m4a">Download the M4A</a>.
+            </audio>
+            <p class="files"><a href="audio/voice-georgia-k-border.ogg" download>OGG</a> · <a href="audio/voice-georgia-k-border.m4a" download>M4A</a> (Safari-friendly copy)</p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="gallery-section" aria-labelledby="models">
