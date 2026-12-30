@@ -58,3 +58,32 @@ footer.note { margin: 32px 0 56px; }
   .bust-stage { aspect-ratio: 1 / 1; }
 }
 #cd-voice { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); min-height: 44px; padding: 4px 8px; margin-left: 6px; max-width: 100%; }
+.badge-intro { max-width: 76ch; }
+.badge-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.badge-card h4 { margin: 0 0 12px; font-size: 1.15rem; }
+.badge-dark { background: rgba(0,0,0,.45); background-color: #101010; padding: 12px; color: #bcb9b1; min-width: 0; }
+.badge-kind { margin: 12px 0 6px; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #aaa69d; }
+.badge-dark > .badge-kind:first-child { margin-top: 0; }
+.badge-img { display: block; image-rendering: pixelated; image-rendering: crisp-edges; max-width: none; flex: none; height: auto; }
+.badge-card figure, .badge-npc figure { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; margin: 0; }
+.badge-card figcaption, .badge-npc figcaption, .badge-small { display: block; font-size: .68rem; line-height: 1.2; color: #aaa69d; margin: 0; }
+.badge-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.badge-fallen { display: flex; flex-direction: column; gap: 8px; }
+.badge-bottom { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.badge-bottom .badge-kind { margin-top: 0; }
+.badge-sign-board { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-around; gap: 8px; padding: 10px; background: linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)), url("textures/badges/dark-oak-planks.png") 0 0 / 32px 32px; }
+.badge-sign .badge-small { margin-top: 5px; }
+.badge-meta { margin: 12px 0 0; font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+.badge-stack { display: grid; gap: 14px; }
+.badge-subhead { margin-top: 36px; }
+.badge-details { margin-top: 20px; }
+.badge-details summary { cursor: pointer; color: var(--warm); min-height: 32px; }
+.badge-npc { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 18px; }
+@media (max-width: 1050px) { .badge-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 670px) {
+ .badge-grid { grid-template-columns: 1fr; }
+ .badge-npc { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 380px) {
+ .badge-bottom { grid-template-columns: 1fr; }
+}
