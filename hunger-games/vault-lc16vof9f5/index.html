@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="../event.css">
-  <link rel="stylesheet" href="gallery.css?v=badges-2">
+  <link rel="stylesheet" href="gallery.css?v=badges-3">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -213,12 +213,14 @@
         <p>“In-game size” means one Minecraft font or interface pixel to one screen pixel. Minecraft enlarges these depending on the player's GUI scale or distance in the world. The Fallen district glyphs are defined at 12 interface pixels high and appear as a world display, whose size depends on viewing distance. The original 128 × 32 texture cells are mostly transparent around the lettering; the views below hide that empty margin. The full sheet is linked below.</p>
       </div>
       <h3>District badges</h3>
-      <p class="badge-intro">The Fallen label for vanilla clients uses the four-by-three image <a class="voice-link" href="textures/badges/districts.png">districts.png</a>. Its white glyphs are tinted <code>#A6C7DA</code>. Name tags, prep-room signs and the Gamemaker map use their own colors. Player names shown are examples.</p>
+      <p class="badge-intro">Each district is assigned a glazed terracotta, used on its pedestals and elevator shafts: D1 white, D2 gray, D3 cyan, D4 blue, D5 yellow, D6 orange, D7 brown, D8 pink, D9 lime, D10 red, D11 light gray, D12 black. As of dev.4.4.2, every district label uses that terracotta's color: the Fallen district label (the <a class="voice-link" href="textures/badges/districts.png">districts.png</a> glyphs on vanilla clients, and the "DISTRICT n" caption drawn by Capitol Broadcast), the name tag and player list, the prep-room signs, the Gamemaker map markers and the rehearsal NPC labels. The colors come from Minecraft's dye colors for each terracotta, which match the glazed blocks. Gray, blue and black are lightened so they stay readable on dark backgrounds. The player name after the tag uses the closest of Minecraft's 16 chat colors, and NPC labels use those same 16 colors. Player names shown are examples.</p>
       <div class="badge-grid">
         <article class="card badge-card" id="district-badge-1">
           <h4>District 1</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: white</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-1-terracotta-glazed.png" width="64" height="64" alt="White glazed terracotta, District 1's assigned block"><figcaption>White glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-1-terracotta-plain.png" width="64" height="64" alt="White terracotta"><figcaption>White terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#F9FFFE" title="#F9FFFE"></span><figcaption>District color <code>#F9FFFE</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-1-fallen.png" width="48" height="12" alt="District 1 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-1-fallen.png" width="128" height="32" alt="District 1 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-1-fallen.png" width="256" height="64" alt="District 1 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -238,12 +240,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E100</code> · texture cell x 0–127, y 0–31<br>Name-tag color: gold (#FFAA00)</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E100</code> · texture cell x 0–127, y 0–31<br>District color: <code>#F9FFFE</code> (white terracotta) · player-name team color: white</p>
         </article>
         <article class="card badge-card" id="district-badge-2">
           <h4>District 2</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: gray</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-2-terracotta-glazed.png" width="64" height="64" alt="Gray glazed terracotta, District 2's assigned block"><figcaption>Gray glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-2-terracotta-plain.png" width="64" height="64" alt="Gray terracotta"><figcaption>Gray terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#8A9499" title="#8A9499"></span><figcaption>District color <code>#8A9499</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-2-fallen.png" width="48" height="12" alt="District 2 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-2-fallen.png" width="128" height="32" alt="District 2 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-2-fallen.png" width="256" height="64" alt="District 2 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -263,12 +267,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E101</code> · texture cell x 128–255, y 0–31<br>Name-tag color: aqua (#55FFFF)</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E101</code> · texture cell x 128–255, y 0–31<br>District color: <code>#8A9499</code> (gray terracotta) · player-name team color: gray</p>
         </article>
         <article class="card badge-card" id="district-badge-3">
           <h4>District 3</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: cyan</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-3-terracotta-glazed.png" width="64" height="64" alt="Cyan glazed terracotta, District 3's assigned block"><figcaption>Cyan glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-3-terracotta-plain.png" width="64" height="64" alt="Cyan terracotta"><figcaption>Cyan terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#169C9C" title="#169C9C"></span><figcaption>District color <code>#169C9C</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-3-fallen.png" width="48" height="12" alt="District 3 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-3-fallen.png" width="128" height="32" alt="District 3 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-3-fallen.png" width="256" height="64" alt="District 3 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -288,12 +294,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E102</code> · texture cell x 256–383, y 0–31<br>Name-tag color: green (#55FF55)</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E102</code> · texture cell x 256–383, y 0–31<br>District color: <code>#169C9C</code> (cyan terracotta) · player-name team color: dark aqua</p>
         </article>
         <article class="card badge-card" id="district-badge-4">
           <h4>District 4</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: blue</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-4-terracotta-glazed.png" width="64" height="64" alt="Blue glazed terracotta, District 4's assigned block"><figcaption>Blue glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-4-terracotta-plain.png" width="64" height="64" alt="Blue terracotta"><figcaption>Blue terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#5C6CFF" title="#5C6CFF"></span><figcaption>District color <code>#5C6CFF</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-4-fallen.png" width="48" height="12" alt="District 4 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-4-fallen.png" width="128" height="32" alt="District 4 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-4-fallen.png" width="256" height="64" alt="District 4 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -313,12 +321,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E103</code> · texture cell x 384–511, y 0–31<br>Name-tag color: blue (#5555FF)</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E103</code> · texture cell x 384–511, y 0–31<br>District color: <code>#5C6CFF</code> (blue terracotta) · player-name team color: blue</p>
         </article>
         <article class="card badge-card" id="district-badge-5">
           <h4>District 5</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: yellow</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-5-terracotta-glazed.png" width="64" height="64" alt="Yellow glazed terracotta, District 5's assigned block"><figcaption>Yellow glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-5-terracotta-plain.png" width="64" height="64" alt="Yellow terracotta"><figcaption>Yellow terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#FED83D" title="#FED83D"></span><figcaption>District color <code>#FED83D</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-5-fallen.png" width="48" height="12" alt="District 5 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-5-fallen.png" width="128" height="32" alt="District 5 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-5-fallen.png" width="256" height="64" alt="District 5 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -338,12 +348,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E104</code> · texture cell x 0–127, y 32–63<br>Name-tag color: yellow (#FFFF55)</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E104</code> · texture cell x 0–127, y 32–63<br>District color: <code>#FED83D</code> (yellow terracotta) · player-name team color: yellow</p>
         </article>
         <article class="card badge-card" id="district-badge-6">
           <h4>District 6</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: orange</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-6-terracotta-glazed.png" width="64" height="64" alt="Orange glazed terracotta, District 6's assigned block"><figcaption>Orange glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-6-terracotta-plain.png" width="64" height="64" alt="Orange terracotta"><figcaption>Orange terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#F9801D" title="#F9801D"></span><figcaption>District color <code>#F9801D</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-6-fallen.png" width="48" height="12" alt="District 6 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-6-fallen.png" width="128" height="32" alt="District 6 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-6-fallen.png" width="256" height="64" alt="District 6 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -363,12 +375,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E105</code> · texture cell x 128–255, y 32–63<br>Name-tag color: red (#FF5555)</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E105</code> · texture cell x 128–255, y 32–63<br>District color: <code>#F9801D</code> (orange terracotta) · player-name team color: gold</p>
         </article>
         <article class="card badge-card" id="district-badge-7">
           <h4>District 7</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: brown</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-7-terracotta-glazed.png" width="64" height="64" alt="Brown glazed terracotta, District 7's assigned block"><figcaption>Brown glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-7-terracotta-plain.png" width="64" height="64" alt="Brown terracotta"><figcaption>Brown terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#B07A4E" title="#B07A4E"></span><figcaption>District color <code>#B07A4E</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-7-fallen.png" width="48" height="12" alt="District 7 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-7-fallen.png" width="128" height="32" alt="District 7 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-7-fallen.png" width="256" height="64" alt="District 7 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -388,12 +402,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E106</code> · texture cell x 256–383, y 32–63<br>Name-tag color: #A6FF4D</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E106</code> · texture cell x 256–383, y 32–63<br>District color: <code>#B07A4E</code> (brown terracotta) · player-name team color: gold</p>
         </article>
         <article class="card badge-card" id="district-badge-8">
           <h4>District 8</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: pink</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-8-terracotta-glazed.png" width="64" height="64" alt="Pink glazed terracotta, District 8's assigned block"><figcaption>Pink glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-8-terracotta-plain.png" width="64" height="64" alt="Pink terracotta"><figcaption>Pink terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#F38BAA" title="#F38BAA"></span><figcaption>District color <code>#F38BAA</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-8-fallen.png" width="48" height="12" alt="District 8 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-8-fallen.png" width="128" height="32" alt="District 8 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-8-fallen.png" width="256" height="64" alt="District 8 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -413,12 +429,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E107</code> · texture cell x 384–511, y 32–63<br>Name-tag color: light purple (#FF55FF)</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E107</code> · texture cell x 384–511, y 32–63<br>District color: <code>#F38BAA</code> (pink terracotta) · player-name team color: light purple</p>
         </article>
         <article class="card badge-card" id="district-badge-9">
           <h4>District 9</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: lime</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-9-terracotta-glazed.png" width="64" height="64" alt="Lime glazed terracotta, District 9's assigned block"><figcaption>Lime glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-9-terracotta-plain.png" width="64" height="64" alt="Lime terracotta"><figcaption>Lime terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#80C71F" title="#80C71F"></span><figcaption>District color <code>#80C71F</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-9-fallen.png" width="48" height="12" alt="District 9 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-9-fallen.png" width="128" height="32" alt="District 9 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-9-fallen.png" width="256" height="64" alt="District 9 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -438,12 +456,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E108</code> · texture cell x 0–127, y 64–95<br>Name-tag color: #3CE6D2</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E108</code> · texture cell x 0–127, y 64–95<br>District color: <code>#80C71F</code> (lime terracotta) · player-name team color: green</p>
         </article>
         <article class="card badge-card" id="district-badge-10">
           <h4>District 10</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: red</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-10-terracotta-glazed.png" width="64" height="64" alt="Red glazed terracotta, District 10's assigned block"><figcaption>Red glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-10-terracotta-plain.png" width="64" height="64" alt="Red terracotta"><figcaption>Red terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#D9483F" title="#D9483F"></span><figcaption>District color <code>#D9483F</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-10-fallen.png" width="48" height="12" alt="District 10 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-10-fallen.png" width="128" height="32" alt="District 10 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-10-fallen.png" width="256" height="64" alt="District 10 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -463,12 +483,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E109</code> · texture cell x 128–255, y 64–95<br>Name-tag color: #FF9F1C</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E109</code> · texture cell x 128–255, y 64–95<br>District color: <code>#D9483F</code> (red terracotta) · player-name team color: red</p>
         </article>
         <article class="card badge-card" id="district-badge-11">
           <h4>District 11</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: light gray</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-11-terracotta-glazed.png" width="64" height="64" alt="Light gray glazed terracotta, District 11's assigned block"><figcaption>Light gray glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-11-terracotta-plain.png" width="64" height="64" alt="Light gray terracotta"><figcaption>Light gray terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#9D9D97" title="#9D9D97"></span><figcaption>District color <code>#9D9D97</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-11-fallen.png" width="48" height="12" alt="District 11 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-11-fallen.png" width="128" height="32" alt="District 11 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-11-fallen.png" width="256" height="64" alt="District 11 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -488,12 +510,14 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E10A</code> · texture cell x 256–383, y 64–95<br>Name-tag color: white (#FFFFFF)</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E10A</code> · texture cell x 256–383, y 64–95<br>District color: <code>#9D9D97</code> (light gray terracotta) · player-name team color: gray</p>
         </article>
         <article class="card badge-card" id="district-badge-12">
           <h4>District 12</h4>
           <div class="badge-dark">
-            <p class="badge-kind">Fallen display for vanilla clients</p>
+<p class="badge-kind">Assigned terracotta: black</p>
+            <div class="badge-pair badge-terra"><figure><img class="badge-img" src="textures/badges/district-12-terracotta-glazed.png" width="64" height="64" alt="Black glazed terracotta, District 12's assigned block"><figcaption>Black glazed terracotta</figcaption></figure><figure><img class="badge-img" src="textures/badges/district-12-terracotta-plain.png" width="64" height="64" alt="Black terracotta"><figcaption>Black terracotta</figcaption></figure><figure><span class="terra-swatch" style="background:#7E7E8A" title="#7E7E8A"></span><figcaption>District color <code>#7E7E8A</code></figcaption></figure></div>
+                        <p class="badge-kind">Fallen display for vanilla clients</p>
             <div class="badge-fallen">
                 <div class="badge-pair"><figure><div class="glyph-trim glyph-small"><img class="badge-img" src="textures/badges/district-12-fallen.png" width="48" height="12" alt="District 12 Fallen glyph, in-game font size"></div><figcaption>In-game font size</figcaption></figure><figure><div class="glyph-trim glyph-native"><img class="badge-img" src="textures/badges/district-12-fallen.png" width="128" height="32" alt="District 12 Fallen glyph, original texture"></div><figcaption>Original texture</figcaption></figure></div>
                 <figure><div class="glyph-trim glyph-large"><img class="badge-img" src="textures/badges/district-12-fallen.png" width="256" height="64" alt="District 12 Fallen glyph, texture enlarged 2×"></div><figcaption>Texture enlarged 2×</figcaption></figure>
@@ -513,7 +537,7 @@
               </div>
             </div>
           </div>
-          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E10B</code> · texture cell x 384–511, y 64–95<br>Name-tag color: #D6D6D6</p>
+          <p class="badge-meta">Font <code>capitol:district</code> · <code>U+E10B</code> · texture cell x 384–511, y 64–95<br>District color: <code>#7E7E8A</code> (black terracotta) · player-name team color: dark gray</p>
         </article>
       </div>
       <details class="badge-details">

@@ -97,3 +97,6 @@ footer.note { margin: 32px 0 56px; }
 .glyph-large { width: 224px; height: 32px; }
 .glyph-large > img { left: -10px; top: -16px; }
 .badge-fallen .badge-pair { align-items: flex-end; }
+
+.terra-swatch { display: block; width: 64px; height: 64px; border: 1px solid rgba(255,255,255,.18); }
+.badge-terra { align-items: flex-start; margin-bottom: 6px; }
