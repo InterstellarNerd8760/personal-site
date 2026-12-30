@@ -561,7 +561,8 @@
         <article class="card badge-card">
           <h4>Capitol</h4>
           <div class="badge-dark"><div class="badge-stack"><div class="badge-pair"><figure><img class="badge-img" src="textures/badges/role-capitol.png" width="30" height="9" alt="Capitol PANEM seal at in-game size"><figcaption>In-game size</figcaption></figure><figure><img class="badge-img" src="textures/badges/role-capitol.png" width="90" height="27" alt="Capitol PANEM seal enlarged"><figcaption>Enlarged 3×</figcaption></figure></div><div class="badge-pair"><figure><img class="badge-img" src="textures/badges/role-capitol-chat.png" width="166" height="9" alt="Capitol chat message at in-game size"><figcaption>In-game size</figcaption></figure><figure><img class="badge-img" src="textures/badges/role-capitol-chat.png" width="332" height="18" alt="Capitol chat message enlarged"><figcaption>Enlarged 2×</figcaption></figure></div></div></div>
-          <p class="badge-meta">The Capitol seal is the word <code>PANEM</code>. The current font has no Capitol picture. Capitol chat messages begin with a gold <code>[CAPITOL]</code>.</p>
+          <div class="badge-dark" style="margin-top:10px;text-align:center"><img src="textures/seal/capitol-seal-hologram.png" width="118" height="140" alt="Capitol seal in hologram blue, as shown on the Fallen display" style="image-rendering:auto"></div>
+          <p class="badge-meta">As of dev.4.4.3 the Capitol seal is the Capitol seal image (ring with CAPITOL, eagle, laurels and the C medallion), drawn in the Fallen bust's hologram blue (RGB 175, 220, 255 at about 94% opacity) at its original proportions. Font <code>capitol:seal</code>, <code>U+E200</code>. Clients without the resources still see the fallback word <code>PANEM</code>. Capitol chat messages begin with a gold <code>[CAPITOL]</code>.</p>
         </article>
         <article class="card badge-card">
           <h4>Camera</h4>
@@ -621,6 +622,24 @@
         </div>
         <p class="use bust-help"><a class="voice-link" href="#countdown-blip">Countdown blip</a>: playing the countdown sounds the vanilla Minecraft note block hat on every number. If you choose a voice sample, it plays during the final ten seconds.</p>
         <p class="src">Source: <code>capitol-resources-1.20.1.zip</code>, <code>assets/capitol/models/item/countdown_01.json</code> to <code>countdown_60.json</code> with <code>assets/capitol/textures/item/countdown_NN.png</code>. Rendered with three.js.</p>
+      </article>
+
+      <article class="card model" id="capitol-seal">
+        <div class="model-head">
+          <h3>Capitol seal</h3>
+          <p class="use">At the opening and closing of the Fallen broadcast, the Capitol seal is drawn high in the sky above the "THE FALLEN" / "IN MEMORIAM" title, or on the HUD fallback when the sky can't be seen. Since dev.4.4.3 it is the Capitol seal image instead of the word PANEM, tinted the same hologram blue as the Fallen bust, with no drop shadow.</p>
+        </div>
+        <div class="pair">
+          <figure>
+            <div class="stage" style="display:flex;align-items:center;justify-content:center;background:#101d29"><img src="textures/seal/capitol-seal-hologram.png" width="210" height="250" alt="Capitol seal as drawn in game, hologram blue"></div>
+            <figcaption><strong>In game (dev.4.4.3)</strong>: hologram blue, RGB 175, 220, 255, about 94% opacity</figcaption>
+          </figure>
+          <figure>
+            <div class="stage" style="display:flex;align-items:center;justify-content:center;background:#ffffff"><img src="textures/seal/capitol-seal-gold-original.png" width="165" height="196" alt="Original gold Capitol seal"></div>
+            <figcaption><strong>Original artwork</strong>: the gold Capitol seal the in-game version is made from</figcaption>
+          </figure>
+        </div>
+        <p class="src">Source: Capitol Broadcast jar, <code>assets/capitol/textures/font/seal.png</code>, <code>assets/capitol/font/seal.json</code> (bitmap glyph, height 28, ascent 28, so the 526 × 625 image keeps its proportions). The same files ship in the server resource pack.</p>
       </article>
 
       <article class="card model" data-viewer="portrait">
