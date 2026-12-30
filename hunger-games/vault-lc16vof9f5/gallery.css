@@ -87,3 +87,13 @@ footer.note { margin: 32px 0 56px; }
 @media (max-width: 380px) {
  .badge-bottom { grid-template-columns: 1fr; }
 }
+
+.glyph-trim { position: relative; overflow: hidden; flex: none; }
+.glyph-trim > img { position: absolute; max-width: none; }
+.glyph-small { width: 42px; height: 5px; }
+.glyph-small > img { left: -1.875px; top: -3.5px; }
+.glyph-native { width: 112px; height: 16px; }
+.glyph-native > img { left: -5px; top: -8px; }
+.glyph-large { width: 224px; height: 32px; }
+.glyph-large > img { left: -10px; top: -16px; }
+.badge-fallen .badge-pair { align-items: flex-end; }
