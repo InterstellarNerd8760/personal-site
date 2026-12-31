@@ -12,7 +12,7 @@ const chat = fileURLToPath(new URL('../chat/', import.meta.url));
 
 try {
   execFileSync('git', ['init', '--quiet', checkout], { stdio: 'inherit' });
-  execFileSync('git', ['fetch', '--depth=1', 'https://github.com/InterstellarNerd8760/centauri-bloom.git', revision], { cwd: checkout, stdio: 'inherit' });
+  execFileSync('git', ['fetch', '--depth=1', 'https://github.com/Centauri-Bloom/centauri-bloom.git', revision], { cwd: checkout, stdio: 'inherit' });
   execFileSync('git', ['checkout', '--quiet', 'FETCH_HEAD', '--', 'web'], { cwd: checkout, stdio: 'inherit' });
   execFileSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: web, stdio: 'inherit' });
   execFileSync('npm', ['run', 'build', '--', '--base=/chat/'], { cwd: web, stdio: 'inherit' });
