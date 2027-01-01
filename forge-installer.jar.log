@@ -1,0 +1,14 @@
+JVM info: Ubuntu - 17.0.21.1 - 17.0.21.1+2-1-24.04.1-Ubuntu
+java.net.preferIPv4Stack=true
+Current Time: 01/01/2027 07:18:39
+Host: files.minecraftforge.net [172.67.161.211, 104.21.58.163]
+Host: maven.minecraftforge.net [104.21.58.163, 172.67.161.211]
+Host: libraries.minecraft.net [150.171.109.178]
+Host: launchermeta.mojang.com [150.171.110.212]
+Host: piston-meta.mojang.com [150.171.110.210]
+Host: sessionserver.mojang.com [150.171.110.210]
+Host: authserver.mojang.com [Unknown]
+Target Directory: /tmp/hgtest/prodclient
+Data kindly mirrored by CreeperHost at https://www.creeperhost.net/
+There is no Minecraft launcher profile in "/tmp/hgtest/prodclient", you need to run the launcher first!
+There was an error during installation
