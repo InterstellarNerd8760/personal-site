@@ -32,3 +32,8 @@
 
 /hunger-games/vault-lc16vof9f5/*
   X-Robots-Tag: noindex, nofollow
+/resume.pdf
+  Link: <https://westonrosch.com/resume/>; rel="canonical"
+
+/resumes/*
+  Link: <https://westonrosch.com/resume/>; rel="canonical"
