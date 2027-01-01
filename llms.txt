@@ -5,7 +5,6 @@ Weston Rosch is a high school builder in San Francisco, California. He is the fo
 ## Site map
 
 - Home: https://westonrosch.com/
-- About: https://westonrosch.com/about/
 - Projects: https://westonrosch.com/projects/
 - Centauri Bloom (open-source language models): https://westonrosch.com/projects/centauri-bloom/
 - Centauri Academy (ham radio exam prep): https://westonrosch.com/projects/centauri-academy/
@@ -13,7 +12,7 @@ Weston Rosch is a high school builder in San Francisco, California. He is the fo
 - WALL-E (high-altitude balloon): https://westonrosch.com/projects/wall-e/
 - Writing: https://westonrosch.com/writing/
 - Weekly build log (Vault): https://westonrosch.com/vault/
-- Resume (PDF): https://westonrosch.com/resume.pdf
+- Resume: https://westonrosch.com/resume/
 
 ## Profiles
 

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Existing article-specific Vault screenshots are retained at their native ratio.
 # path: (canonical URL, image URL path, exact pixel width, exact pixel height)
 PUBLIC_PAGES = {
-    "about/index.html": ("https://westonrosch.com/about/", "/og/about.png", 1200, 630),
+    "resume/index.html": ("https://westonrosch.com/resume/", "/og/resume.png", 1200, 630),
     "archive/brief.html": ("https://westonrosch.com/archive/brief", "/og/archive-brief.png", 1200, 630),
     "archive/discovery.html": ("https://westonrosch.com/archive/discovery", "/og/archive-discovery.png", 1200, 630),
     "archive/encyclopedia.html": ("https://westonrosch.com/archive/encyclopedia", "/og/archive-encyclopedia.png", 1200, 630),
