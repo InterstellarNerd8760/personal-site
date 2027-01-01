@@ -636,3 +636,6 @@ html[data-theme="rustic"] .cv a.btn-solid { color: #fffaf2; }
   .home-personal .closer-title { font-size: min(2rem, 8vw); }
   .home-personal .closer-title span { white-space: nowrap; }
 }
+
+.telemetry-head-wall-e { flex-wrap: wrap; gap: .35rem .8rem; }
+.telemetry-head-wall-e > span { white-space: nowrap; }
