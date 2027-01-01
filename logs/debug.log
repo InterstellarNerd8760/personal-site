@@ -1,0 +1,329 @@
+[01Jan2027 07:33:00.808] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclient, --fml.forgeVersion, 47.4.28, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --username, Dev, --version, 1.20.1-forge-47.4.28, --gameDir, /tmp/hgtest/prodrun, --assetsDir, /home/hoplite/.gradle/caches/forge_gradle/assets, --assetIndex, 5, --quickPlayMultiplayer, 127.0.0.1:25565]
+[01Jan2027 07:33:00.841] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Ubuntu; OS Linux arch amd64 version 4.19.0-gvisor
+[01Jan2027 07:33:00.861] [main/DEBUG] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Found launch services [fmlclientdev,forgeclient,minecraft,forgegametestserverdev,fmlserveruserdev,fmlclient,fmldatauserdev,forgeserverdev,forgeserveruserdev,forgeclientdev,forgeclientuserdev,forgeserver,forgedatadev,fmlserver,fmlclientuserdev,fmlserverdev,forgedatauserdev,testharness,forgegametestserveruserdev]
+[01Jan2027 07:33:00.870] [main/DEBUG] [cpw.mods.modlauncher.NameMappingServiceHandler/MODLAUNCHER]: Found naming services : [srgtomcp]
+[01Jan2027 07:33:00.880] [main/DEBUG] [cpw.mods.modlauncher.LaunchPluginHandler/MODLAUNCHER]: Found launch plugins: [mixin,eventbus,slf4jfixer,object_holder_definalize,runtime_enum_extender,capability_token_subclass,accesstransformer,runtimedistcleaner]
+[01Jan2027 07:33:00.890] [main/DEBUG] [cpw.mods.modlauncher.TransformationServicesHandler/MODLAUNCHER]: Discovering transformation services
+[01Jan2027 07:33:00.893] [main/DEBUG] [net.minecraftforge.fml.loading.FMLPaths/CORE]: Path GAMEDIR is /tmp/hgtest/prodrun
+[01Jan2027 07:33:00.893] [main/DEBUG] [net.minecraftforge.fml.loading.FMLPaths/CORE]: Path MODSDIR is /tmp/hgtest/prodrun/mods
+[01Jan2027 07:33:00.893] [main/DEBUG] [net.minecraftforge.fml.loading.FMLPaths/CORE]: Path CONFIGDIR is /tmp/hgtest/prodrun/config
+[01Jan2027 07:33:00.894] [main/DEBUG] [net.minecraftforge.fml.loading.FMLPaths/CORE]: Path FMLCONFIG is /tmp/hgtest/prodrun/config/fml.toml
+[01Jan2027 07:33:00.974] [main/DEBUG] [cpw.mods.modlauncher.TransformationServicesHandler/MODLAUNCHER]: Found additional transformation services from discovery services: 
+[01Jan2027 07:33:00.978] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[01Jan2027 07:33:01.074] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[01Jan2027 07:33:01.105] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[01Jan2027 07:33:01.152] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[01Jan2027 07:33:01.175] [main/DEBUG] [cpw.mods.modlauncher.TransformationServicesHandler/MODLAUNCHER]: Found transformer services : [mixin,fml]
+[01Jan2027 07:33:01.175] [main/DEBUG] [cpw.mods.modlauncher.TransformationServicesHandler/MODLAUNCHER]: Transformation services loading
+[01Jan2027 07:33:01.175] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Loading service mixin
+[01Jan2027 07:33:01.176] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Loaded service mixin
+[01Jan2027 07:33:01.176] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Loading service fml
+[01Jan2027 07:33:01.176] [main/DEBUG] [net.minecraftforge.fml.loading.LauncherVersion/CORE]: Found FMLLauncher version 1.0
+[01Jan2027 07:33:01.177] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: FML 1.0 loading
+[01Jan2027 07:33:01.177] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: FML found ModLauncher version : 10.0.9+10.0.9+main.dcd20f30
+[01Jan2027 07:33:01.177] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: Requesting CoreMods to not apply the fix for ASMAPI.findFirstInstructionBefore by default
+[01Jan2027 07:33:01.177] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: FML found AccessTransformer version : 8.0.4+66+master.c09db6d7
+[01Jan2027 07:33:01.177] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: FML found EventBus version : 6.2.33
+[01Jan2027 07:33:01.178] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: Found Runtime Dist Cleaner
+[01Jan2027 07:33:01.179] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/]: CoreMods will preserve legacy behavior of ASMAPI.findFirstInstructionBefore for backwards-compatibility
+[01Jan2027 07:33:01.179] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: FML found CoreMod version : 5.2.4
+[01Jan2027 07:33:01.179] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: Found ForgeSPI package implementation version 7.0.1+7.0.1+master.d2b38bf6
+[01Jan2027 07:33:01.180] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: Found ForgeSPI package specification 5
+[01Jan2027 07:33:01.180] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Loaded service fml
+[01Jan2027 07:33:01.180] [main/DEBUG] [cpw.mods.modlauncher.TransformationServicesHandler/MODLAUNCHER]: Configuring option handling for services
+[01Jan2027 07:33:01.183] [main/DEBUG] [cpw.mods.modlauncher.TransformationServicesHandler/MODLAUNCHER]: Transformation services initializing
+[01Jan2027 07:33:01.184] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Initializing transformation service mixin
+[01Jan2027 07:33:01.197] [main/DEBUG] [mixin/]: MixinService [ModLauncher] was successfully booted in cpw.mods.cl.ModuleClassLoader@ef9296d
+[01Jan2027 07:33:01.246] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/hgtest/prodclient/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23124!/ Service=ModLauncher Env=CLIENT
+[01Jan2027 07:33:01.249] [main/DEBUG] [mixin/]: Initialising Mixin Platform Manager
+[01Jan2027 07:33:01.249] [main/DEBUG] [mixin/]: Adding mixin platform agents for container ModLauncher Root Container(ModLauncher:4f56a0a2)
+[01Jan2027 07:33:01.250] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for ModLauncher Root Container(ModLauncher:4f56a0a2)
+[01Jan2027 07:33:01.254] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 20.1.2, 256 bits) GL version 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Mesa
+[01Jan2027 07:33:01.271] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container ModLauncher Root Container(ModLauncher:4f56a0a2)
+[01Jan2027 07:33:01.272] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for ModLauncher Root Container(ModLauncher:4f56a0a2)
+[01Jan2027 07:33:01.272] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container ModLauncher Root Container(ModLauncher:4f56a0a2)
+[01Jan2027 07:33:01.275] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Initialized transformation service mixin
+[01Jan2027 07:33:01.275] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Initializing transformation service fml
+[01Jan2027 07:33:01.275] [main/DEBUG] [net.minecraftforge.fml.loading.FMLServiceProvider/CORE]: Setting up basic FML game directories
+[01Jan2027 07:33:01.276] [main/DEBUG] [net.minecraftforge.fml.loading.FMLPaths/CORE]: Path GAMEDIR is /tmp/hgtest/prodrun
+[01Jan2027 07:33:01.276] [main/DEBUG] [net.minecraftforge.fml.loading.FMLPaths/CORE]: Path MODSDIR is /tmp/hgtest/prodrun/mods
+[01Jan2027 07:33:01.276] [main/DEBUG] [net.minecraftforge.fml.loading.FMLPaths/CORE]: Path CONFIGDIR is /tmp/hgtest/prodrun/config
+[01Jan2027 07:33:01.276] [main/DEBUG] [net.minecraftforge.fml.loading.FMLPaths/CORE]: Path FMLCONFIG is /tmp/hgtest/prodrun/config/fml.toml
+[01Jan2027 07:33:01.276] [main/DEBUG] [net.minecraftforge.fml.loading.FMLServiceProvider/CORE]: Loading configuration
+[01Jan2027 07:33:01.278] [main/DEBUG] [net.minecraftforge.fml.loading.FMLServiceProvider/CORE]: Preparing ModFile
+[01Jan2027 07:33:01.281] [main/DEBUG] [net.minecraftforge.fml.loading.FMLServiceProvider/CORE]: Preparing launch handler
+[01Jan2027 07:33:01.282] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: Using forgeclient as launch service
+[01Jan2027 07:33:01.291] [main/DEBUG] [net.minecraftforge.fml.loading.FMLLoader/CORE]: Received command line version data  : VersionInfo[forgeVersion=47.4.28, mcVersion=1.20.1, mcpVersion=20230612.114412, forgeGroup=net.minecraftforge]
+[01Jan2027 07:33:01.292] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Initialized transformation service fml
+[01Jan2027 07:33:01.292] [main/DEBUG] [cpw.mods.modlauncher.NameMappingServiceHandler/MODLAUNCHER]: Current naming domain is 'srg'
+[01Jan2027 07:33:01.293] [main/DEBUG] [cpw.mods.modlauncher.NameMappingServiceHandler/MODLAUNCHER]: Identified name mapping providers {}
+[01Jan2027 07:33:01.293] [main/DEBUG] [cpw.mods.modlauncher.TransformationServicesHandler/MODLAUNCHER]: Transformation services begin scanning
+[01Jan2027 07:33:01.293] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Beginning scan trigger - transformation service mixin
+[01Jan2027 07:33:01.293] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: End scan trigger - transformation service mixin
+[01Jan2027 07:33:01.294] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Beginning scan trigger - transformation service fml
+[01Jan2027 07:33:01.294] [main/DEBUG] [net.minecraftforge.fml.loading.FMLServiceProvider/CORE]: Initiating mod scan
+[01Jan2027 07:33:01.303] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModListHandler/CORE]: Found mod coordinates from lists: []
+[01Jan2027 07:33:01.305] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModDiscoverer/CORE]: Found Mod Locators : (mods folder:null),(maven libs:null),(exploded directory:null),(minecraft:null),(userdev classpath:null)
+[01Jan2027 07:33:01.305] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModDiscoverer/CORE]: Found Dependency Locators : (JarInJar:null)
+[01Jan2027 07:33:01.339] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodrun/mods/capitol-broadcast-0.1.0-dev.4.4.6.jar
+[01Jan2027 07:33:01.379] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file capitol-broadcast-0.1.0-dev.4.4.6.jar with {capitol_broadcast} mods - versions {0.1.0}
+[01Jan2027 07:33:01.380] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodrun/mods/capitol-gamemaker-0.1.0-dev.4.4.6.jar
+[01Jan2027 07:33:01.381] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file capitol-gamemaker-0.1.0-dev.4.4.6.jar with {capitol_gamemaker} mods - versions {0.1.0}
+[01Jan2027 07:33:01.383] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodrun/mods/DistantHorizons-3.5.0-1.20.1-fabric-forge.jar
+[01Jan2027 07:33:01.387] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file DistantHorizons-3.5.0-1.20.1-fabric-forge.jar with {distanthorizons} mods - versions {3.5.0}
+[01Jan2027 07:33:01.389] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodrun/mods/oculus-mc1.20.1-1.8.0.jar
+[01Jan2027 07:33:01.390] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file oculus-mc1.20.1-1.8.0.jar with {oculus} mods - versions {1.8.0}
+[01Jan2027 07:33:01.679] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file client-1.20.1-20230612.114412-srg.jar with {minecraft} mods - versions {1.20.1}
+[01Jan2027 07:33:01.681] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodclient/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.28/fmlcore-1.20.1-47.4.28.jar
+[01Jan2027 07:33:01.682] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /tmp/hgtest/prodclient/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.28/fmlcore-1.20.1-47.4.28.jar is missing mods.toml file
+[01Jan2027 07:33:01.683] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodclient/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.28/javafmllanguage-1.20.1-47.4.28.jar
+[01Jan2027 07:33:01.683] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /tmp/hgtest/prodclient/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.28/javafmllanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[01Jan2027 07:33:01.684] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodclient/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.28/lowcodelanguage-1.20.1-47.4.28.jar
+[01Jan2027 07:33:01.684] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /tmp/hgtest/prodclient/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.28/lowcodelanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[01Jan2027 07:33:01.685] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodclient/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.28/mclanguage-1.20.1-47.4.28.jar
+[01Jan2027 07:33:01.686] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /tmp/hgtest/prodclient/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.28/mclanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[01Jan2027 07:33:01.689] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodclient/libraries/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-universal.jar
+[01Jan2027 07:33:01.689] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file forge-1.20.1-47.4.28-universal.jar with {forge} mods - versions {47.4.28}
+[01Jan2027 07:33:01.697] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from client-1.20.1-20230612.114412-srg.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.698] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from forge-1.20.1-47.4.28-universal.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.698] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from capitol-gamemaker-0.1.0-dev.4.4.6.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.698] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from capitol-broadcast-0.1.0-dev.4.4.6.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.698] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from DistantHorizons-3.5.0-1.20.1-fabric-forge.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.698] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from mclanguage-1.20.1-47.4.28.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.698] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from javafmllanguage-1.20.1-47.4.28.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.698] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from fmlcore-1.20.1-47.4.28.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.698] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from lowcodelanguage-1.20.1-47.4.28.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.785] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileDependencyLocator/]: Failed to load resource META-INF/jarjar/metadata.json from jcpp-1.4.14.jar, it does not contain dependency information.
+[01Jan2027 07:33:01.843] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[01Jan2027 07:33:01.845] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file client-1.20.1-20230612.114412-srg.jar with {minecraft} mods - versions {1.20.1}
+[01Jan2027 07:33:01.846] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Loading mod file /tmp/hgtest/prodclient/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar with languages [LanguageSpec[languageName=minecraft, acceptedVersions=1]]
+[01Jan2027 07:33:01.847] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodclient/libraries/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-universal.jar
+[01Jan2027 07:33:01.848] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file forge-1.20.1-47.4.28-universal.jar with {forge} mods - versions {47.4.28}
+[01Jan2027 07:33:01.848] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Loading mod file /tmp/hgtest/prodclient/libraries/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-universal.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[24,]]]
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Found coremod field_to_method with Javascript path coremods/field_to_method.js
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Found coremod field_to_instanceof with Javascript path coremods/field_to_instanceof.js
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Found coremod add_bouncer_method with Javascript path coremods/add_bouncer_method.js
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Found coremod method_redirector with Javascript path coremods/method_redirector.js
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Found coremod coremods/field_to_method.js
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Found coremod coremods/field_to_instanceof.js
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Found coremod coremods/add_bouncer_method.js
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Found coremod coremods/method_redirector.js
+[01Jan2027 07:33:01.850] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodrun/mods/capitol-gamemaker-0.1.0-dev.4.4.6.jar
+[01Jan2027 07:33:01.851] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file capitol-gamemaker-0.1.0-dev.4.4.6.jar with {capitol_gamemaker} mods - versions {0.1.0}
+[01Jan2027 07:33:01.851] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Loading mod file /tmp/hgtest/prodrun/mods/capitol-gamemaker-0.1.0-dev.4.4.6.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[47,48)]]
+[01Jan2027 07:33:01.851] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodrun/mods/oculus-mc1.20.1-1.8.0.jar
+[01Jan2027 07:33:01.852] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file oculus-mc1.20.1-1.8.0.jar with {oculus} mods - versions {1.8.0}
+[01Jan2027 07:33:01.852] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Loading mod file /tmp/hgtest/prodrun/mods/oculus-mc1.20.1-1.8.0.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=*]]
+[01Jan2027 07:33:01.852] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodrun/mods/capitol-broadcast-0.1.0-dev.4.4.6.jar
+[01Jan2027 07:33:01.853] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file capitol-broadcast-0.1.0-dev.4.4.6.jar with {capitol_broadcast} mods - versions {0.1.0}
+[01Jan2027 07:33:01.853] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Loading mod file /tmp/hgtest/prodrun/mods/capitol-broadcast-0.1.0-dev.4.4.6.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[47,48)]]
+[01Jan2027 07:33:01.853] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Considering mod file candidate /tmp/hgtest/prodrun/mods/DistantHorizons-3.5.0-1.20.1-fabric-forge.jar
+[01Jan2027 07:33:01.854] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFileInfo/LOADING]: Found valid mod file DistantHorizons-3.5.0-1.20.1-fabric-forge.jar with {distanthorizons} mods - versions {3.5.0}
+[01Jan2027 07:33:01.854] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Loading mod file /tmp/hgtest/prodrun/mods/DistantHorizons-3.5.0-1.20.1-fabric-forge.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=*]]
+[01Jan2027 07:33:01.854] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Loading mod file  with languages []
+[01Jan2027 07:33:01.854] [main/DEBUG] [net.minecraftforge.fml.loading.moddiscovery.ModFile/LOADING]: Loading mod file  with languages []
+[01Jan2027 07:33:01.855] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: End scan trigger - transformation service fml
+[01Jan2027 07:33:01.862] [main/DEBUG] [net.minecraftforge.fml.loading.LanguageLoadingProvider/CORE]: Found 3 language providers
+[01Jan2027 07:33:01.862] [main/DEBUG] [net.minecraftforge.fml.loading.LanguageLoadingProvider/CORE]: Found language provider minecraft, version 1.0
+[01Jan2027 07:33:01.862] [main/DEBUG] [net.minecraftforge.fml.loading.LanguageLoadingProvider/CORE]: Found language provider lowcodefml, version 47
+[01Jan2027 07:33:01.862] [main/DEBUG] [net.minecraftforge.fml.loading.LanguageLoadingProvider/CORE]: Found language provider javafml, version 47
+[01Jan2027 07:33:01.865] [main/DEBUG] [net.minecraftforge.fml.loading.UniqueModListBuilder/]: Found 2 mods for first modid jcpp, selecting most recent based on version data
+[01Jan2027 07:33:01.865] [main/DEBUG] [net.minecraftforge.fml.loading.UniqueModListBuilder/]: Selected file jcpp-1.4.14.jar for modid jcpp with version 1.4.14
+[01Jan2027 07:33:01.866] [main/DEBUG] [net.minecraftforge.fml.loading.ModSorter/]: Configured system mods: [minecraft, forge]
+[01Jan2027 07:33:01.866] [main/DEBUG] [net.minecraftforge.fml.loading.ModSorter/]: Found system mod: minecraft
+[01Jan2027 07:33:01.866] [main/DEBUG] [net.minecraftforge.fml.loading.ModSorter/]: Found system mod: forge
+[01Jan2027 07:33:01.868] [main/DEBUG] [net.minecraftforge.fml.loading.ModSorter/LOADING]: Found 8 mod requirements (6 mandatory, 2 optional)
+[01Jan2027 07:33:01.868] [main/DEBUG] [net.minecraftforge.fml.loading.ModSorter/LOADING]: Found 0 mod requirements missing (0 mandatory, 0 optional)
+[01Jan2027 07:33:02.286] [main/DEBUG] [cpw.mods.modlauncher.TransformationServicesHandler/MODLAUNCHER]: Transformation services loading transformers
+[01Jan2027 07:33:02.288] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Initializing transformers for transformation service mixin
+[01Jan2027 07:33:02.289] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Initialized transformers for transformation service mixin
+[01Jan2027 07:33:02.289] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Initializing transformers for transformation service fml
+[01Jan2027 07:33:02.289] [main/DEBUG] [net.minecraftforge.fml.loading.FMLServiceProvider/CORE]: Loading coremod transformers
+[01Jan2027 07:33:02.289] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/COREMOD]: Loading CoreMod from coremods/field_to_method.js
+[01Jan2027 07:33:02.545] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/COREMOD]: CoreMod loaded successfully
+[01Jan2027 07:33:02.545] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/COREMOD]: Loading CoreMod from coremods/field_to_instanceof.js
+[01Jan2027 07:33:02.693] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/COREMOD]: CoreMod loaded successfully
+[01Jan2027 07:33:02.693] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/COREMOD]: Loading CoreMod from coremods/add_bouncer_method.js
+[01Jan2027 07:33:02.776] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/COREMOD]: CoreMod loaded successfully
+[01Jan2027 07:33:02.776] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/COREMOD]: Loading CoreMod from coremods/method_redirector.js
+[01Jan2027 07:33:02.875] [main/DEBUG] [net.minecraftforge.coremod.CoreModEngine/COREMOD]: CoreMod loaded successfully
+[01Jan2027 07:33:02.881] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@25d0cb3a to Target : CLASS {Lnet/minecraft/world/level/biome/Biome;} {} {V}
+[01Jan2027 07:33:02.882] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2f4b98f6 to Target : CLASS {Lnet/minecraft/world/level/levelgen/structure/Structure;} {} {V}
+[01Jan2027 07:33:02.882] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@421def93 to Target : CLASS {Lnet/minecraft/world/effect/MobEffectInstance;} {} {V}
+[01Jan2027 07:33:02.883] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@58c1da09 to Target : CLASS {Lnet/minecraft/world/level/block/LiquidBlock;} {} {V}
+[01Jan2027 07:33:02.883] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2b2954e1 to Target : CLASS {Lnet/minecraft/world/item/BucketItem;} {} {V}
+[01Jan2027 07:33:02.883] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@58d6e55a to Target : CLASS {Lnet/minecraft/world/level/block/StairBlock;} {} {V}
+[01Jan2027 07:33:02.883] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@751ae8a4 to Target : CLASS {Lnet/minecraft/world/level/block/FlowerPotBlock;} {} {V}
+[01Jan2027 07:33:02.883] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@235d659c to Target : CLASS {Lnet/minecraft/world/item/ItemStack;} {} {V}
+[01Jan2027 07:33:02.883] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@4232b34a to Target : CLASS {Lnet/minecraft/network/play/client/CClientSettingsPacket;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/monster/Evoker$EvokerSummonSpellGoal;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/monster/Spider;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/level/levelgen/structure/structures/SwampHutPiece;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/npc/CatSpawner;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/monster/Strider;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/npc/Villager;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/level/levelgen/structure/structures/OceanMonumentPieces$OceanMonumentPiece;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/ai/village/VillageSiege;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/server/commands/SummonCommand;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/level/levelgen/PatrolSpawner;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/level/levelgen/structure/structures/OceanRuinPieces$OceanRuinPiece;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/animal/frog/Tadpole;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/monster/ZombieVillager;} {} {V}
+[01Jan2027 07:33:02.934] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/level/levelgen/PhantomSpawner;} {} {V}
+[01Jan2027 07:33:02.935] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/EntityType;} {} {V}
+[01Jan2027 07:33:02.935] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/raid/Raid;} {} {V}
+[01Jan2027 07:33:02.935] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/level/NaturalSpawner;} {} {V}
+[01Jan2027 07:33:02.935] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/animal/horse/SkeletonTrapGoal;} {} {V}
+[01Jan2027 07:33:02.935] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/entity/monster/Zombie;} {} {V}
+[01Jan2027 07:33:02.935] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$WoodlandMansionPiece;} {} {V}
+[01Jan2027 07:33:02.935] [main/DEBUG] [cpw.mods.modlauncher.TransformStore/MODLAUNCHER]: Adding transformer net.minecraftforge.coremod.transformer.CoreModClassTransformer@2da16263 to Target : CLASS {Lnet/minecraft/server/commands/RaidCommand;} {} {V}
+[01Jan2027 07:33:02.935] [main/DEBUG] [cpw.mods.modlauncher.TransformationServiceDecorator/MODLAUNCHER]: Initialized transformers for transformation service fml
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(minecraft)
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(minecraft)
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(minecraft)
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(minecraft)
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(minecraft)
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(minecraft)]
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(forge)
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(forge)
+[01Jan2027 07:33:03.343] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(forge)
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(forge)
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(forge)
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(forge)]
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(oculus)
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(oculus)
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(oculus)
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(oculus)
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(oculus)
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(oculus)]
+[01Jan2027 07:33:03.344] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.json
+[01Jan2027 07:33:03.353] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.354] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.fantastic.json
+[01Jan2027 07:33:03.355] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.fantastic.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.355] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.vertexformat.json
+[01Jan2027 07:33:03.356] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.vertexformat.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.357] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.bettermipmaps.json
+[01Jan2027 07:33:03.362] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.bettermipmaps.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.362] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.fixes.maxfpscrash.json
+[01Jan2027 07:33:03.363] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.fixes.maxfpscrash.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.363] [main/DEBUG] [mixin/]: Registering mixin config: oculus-batched-entity-rendering.mixins.json
+[01Jan2027 07:33:03.364] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by oculus-batched-entity-rendering.mixins.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.364] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.sodium.json
+[01Jan2027 07:33:03.365] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.sodium.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.365] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.indigo.json
+[01Jan2027 07:33:03.366] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.indigo.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.366] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.indium.json
+[01Jan2027 07:33:03.366] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.indium.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.367] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.dh.json
+[01Jan2027 07:33:03.367] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.dh.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.368] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.pixelmon.json
+[01Jan2027 07:33:03.368] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.pixelmon.json is lower than the default level supported by the current mixin service (JAVA_16).
+[01Jan2027 07:33:03.368] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(capitol_broadcast)
+[01Jan2027 07:33:03.369] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(capitol_broadcast)
+[01Jan2027 07:33:03.369] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(capitol_broadcast)
+[01Jan2027 07:33:03.369] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(capitol_broadcast)
+[01Jan2027 07:33:03.369] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(capitol_broadcast)
+[01Jan2027 07:33:03.369] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(capitol_broadcast)]
+[01Jan2027 07:33:03.369] [main/DEBUG] [mixin/]: Registering mixin config: capitol.client.mixins.json
+[01Jan2027 07:33:03.369] [main/DEBUG] [mixin/]: Compatibility level JAVA_17 specified by capitol.client.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[01Jan2027 07:33:03.371] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(capitol_gamemaker)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(capitol_gamemaker)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(capitol_gamemaker)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(capitol_gamemaker)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(capitol_gamemaker)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(capitol_gamemaker)]
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(distanthorizons)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(distanthorizons)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(distanthorizons)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(distanthorizons)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(distanthorizons)
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(distanthorizons)]
+[01Jan2027 07:33:03.372] [main/DEBUG] [mixin/]: Registering mixin config: DistantHorizons.forge.mixins.json
+[01Jan2027 07:33:03.373] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(jcpp)
+[01Jan2027 07:33:03.373] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(jcpp)
+[01Jan2027 07:33:03.373] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(jcpp)
+[01Jan2027 07:33:03.373] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(jcpp)
+[01Jan2027 07:33:03.373] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(jcpp)
+[01Jan2027 07:33:03.373] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(jcpp)]
+[01Jan2027 07:33:03.373] [main/DEBUG] [mixin/]: inject() running with 8 agents
+[01Jan2027 07:33:03.373] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+[01Jan2027 07:33:03.374] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(minecraft)]
+[01Jan2027 07:33:03.374] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(forge)]
+[01Jan2027 07:33:03.374] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(oculus)]
+[01Jan2027 07:33:03.374] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(capitol_broadcast)]
+[01Jan2027 07:33:03.374] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(capitol_gamemaker)]
+[01Jan2027 07:33:03.374] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(distanthorizons)]
+[01Jan2027 07:33:03.374] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(jcpp)]
+[01Jan2027 07:33:03.374] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.4.28, --gameDir, /tmp/hgtest/prodrun, --assetsDir, /home/hoplite/.gradle/caches/forge_gradle/assets, --username, Dev, --assetIndex, 5, --quickPlayMultiplayer, 127.0.0.1:25565]
+[01Jan2027 07:33:03.444] [main/DEBUG] [mixin/]: Error cleaning class output directory: .mixin.out
+[01Jan2027 07:33:03.445] [main/DEBUG] [mixin/]: Preparing mixins for MixinEnvironment[DEFAULT]
+[01Jan2027 07:33:03.445] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.json
+[01Jan2027 07:33:03.458] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.fantastic.json
+[01Jan2027 07:33:03.461] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.vertexformat.json
+[01Jan2027 07:33:03.465] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.bettermipmaps.json
+[01Jan2027 07:33:03.468] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.fixes.maxfpscrash.json
+[01Jan2027 07:33:03.471] [main/DEBUG] [mixin/]: Selecting config oculus-batched-entity-rendering.mixins.json
+[01Jan2027 07:33:03.474] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.sodium.json
+[01Jan2027 07:33:03.475] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.indigo.json
+[01Jan2027 07:33:03.534] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.indium.json
+[01Jan2027 07:33:03.542] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.dh.json
+[01Jan2027 07:33:03.544] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.pixelmon.json
+[01Jan2027 07:33:03.547] [main/DEBUG] [mixin/]: Selecting config capitol.client.mixins.json
+[01Jan2027 07:33:03.548] [main/DEBUG] [mixin/]: Selecting config DistantHorizons.forge.mixins.json
+[01Jan2027 07:33:03.558] [main/DEBUG] [mixin/]: Preparing mixins.oculus.json (88)
+[01Jan2027 07:33:03.771] [main/DEBUG] [net.minecraftforge.coremod.transformer.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/biome/Biome
+[01Jan2027 07:33:03.958] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[01Jan2027 07:33:03.959] [main/DEBUG] [mixin/]: Skipping virtual target mekanism/client/render/entity/RenderFlame for mixins.oculus.json:entity_render_context.MixinRenderFlame
+[01Jan2027 07:33:03.960] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[01Jan2027 07:33:03.960] [main/DEBUG] [mixin/]: Skipping virtual target mekanism/client/render/armor/MekaSuitArmor for mixins.oculus.json:entity_render_context.MixinRenderMekasuit
+[01Jan2027 07:33:03.986] [main/DEBUG] [mixin/]: Preparing mixins.oculus.fantastic.json (5)
+[01Jan2027 07:33:04.037] [main/DEBUG] [mixin/]: Preparing mixins.oculus.vertexformat.json (8)
+[01Jan2027 07:33:04.044] [main/DEBUG] [mixin/]: @Mixin target net/minecraft/client/renderer/chunk/ChunkRenderDispatcher$RenderChunk$RebuildTask is public in mixins.oculus.vertexformat.json:block_rendering.MixinChunkRebuildTask and should be specified in value
+[01Jan2027 07:33:04.047] [main/DEBUG] [mixin/]: Preparing mixins.oculus.bettermipmaps.json (0)
+[01Jan2027 07:33:04.047] [main/DEBUG] [mixin/]: Preparing mixins.oculus.fixes.maxfpscrash.json (1)
+[01Jan2027 07:33:04.047] [main/DEBUG] [mixin/]: Preparing oculus-batched-entity-rendering.mixins.json (17)
+[01Jan2027 07:33:04.055] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.sodium.json (49)
+[01Jan2027 07:33:04.078] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.indigo.json (1)
+[01Jan2027 07:33:04.079] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.indium.json (1)
+[01Jan2027 07:33:04.079] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.dh.json (4)
+[01Jan2027 07:33:04.082] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.pixelmon.json (1)
+[01Jan2027 07:33:04.083] [main/DEBUG] [mixin/]: Preparing capitol.client.mixins.json (2)
+[01Jan2027 07:33:04.085] [main/DEBUG] [mixin/]: Preparing DistantHorizons.forge.mixins.json (14)
+[01Jan2027 07:33:04.086] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.server.MixinUtilBackgroundThread] -> [net.minecraft.Util]...
+[01Jan2027 07:33:04.087] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.server.MixinChunkGenerator] -> [net.minecraft.world.level.chunk.ChunkGenerator]...
+[01Jan2027 07:33:04.088] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.server.MixinTFChunkGenerator] -> [net.minecraft.world.level.chunk.ChunkGenerator]...
+[01Jan2027 07:33:04.088] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.server.MixinChunkMap] -> [net.minecraft.server.level.ChunkMap]...
+[01Jan2027 07:33:04.088] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.server.MixinServerPlayer] -> [net.minecraft.server.level.ServerPlayer]...
+[01Jan2027 07:33:04.089] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.server.MixinEntity] -> [net.minecraft.world.entity.Entity]...
+[01Jan2027 07:33:04.090] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.server.MixinServerLevelStructureManager] -> [net.minecraft.server.level.ServerLevel]...
+[01Jan2027 07:33:04.168] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.client.MixinClientPacketListener] -> [net.minecraft.client.multiplayer.ClientPacketListener]...
+[01Jan2027 07:33:04.169] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.client.MixinDebugScreenOverlay] -> [net.minecraft.client.gui.components.DebugScreenOverlay]...
+[01Jan2027 07:33:04.169] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.client.MixinFogRenderer] -> [net.minecraft.client.renderer.FogRenderer]...
+[01Jan2027 07:33:04.169] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.client.MixinLevelRenderer] -> [net.minecraft.client.renderer.LevelRenderer]...
+[01Jan2027 07:33:04.170] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.client.MixinOculusFrameBuffer] -> [net.irisshaders.iris.gl.framebuffer.GlFramebuffer]...
+[01Jan2027 07:33:04.170] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.client.MixinLightTexture] -> [net.minecraft.client.renderer.LightTexture]...
+[01Jan2027 07:33:04.171] [main/INFO] [DistantHorizons-DistantHorizons-com.seibel.distanthorizons.common.commonMixins.AbstractDhMixinPlugin/]: Apply DH mixin [com.seibel.distanthorizons.forge.mixins.client.MixinOptionsScreen] -> [net.minecraft.client.gui.screens.OptionsScreen]...
+[01Jan2027 07:33:04.171] [main/DEBUG] [mixin/]: @Mixin target net.irisshaders.iris.gl.framebuffer.GlFramebuffer is public in DistantHorizons.forge.mixins.json:client.MixinOculusFrameBuffer and should be specified in value
+[01Jan2027 07:33:04.185] [main/DEBUG] [mixin/]: Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[01Jan2027 07:33:04.187] [main/DEBUG] [mixin/]: Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[01Jan2027 07:33:04.233] [main/DEBUG] [mixin/]: Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[01Jan2027 07:33:04.239] [main/DEBUG] [mixin/]: Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[01Jan2027 07:33:04.240] [main/DEBUG] [mixin/]: Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[01Jan2027 07:33:04.240] [main/DEBUG] [mixin/]: Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[01Jan2027 07:33:04.283] [main/DEBUG] [mixin/]: Prepared 137 mixins in 0.837 sec (6.1ms avg) (0ms load, 0ms transform, 0ms plugin)
+[01Jan2027 07:33:04.334] [main/DEBUG] [mixin/]: Mixing texture.MixinAbstractTexture from mixins.oculus.json into net.minecraft.client.renderer.texture.AbstractTexture
+[01Jan2027 07:33:04.336] [main/DEBUG] [mixin/]: mixins.oculus.json:texture.MixinAbstractTexture: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_8 supports class version 52)
+[01Jan2027 07:33:04.369] [main/DEBUG] [mixin/]: Mixing texture.SimpleTextureAccessor from mixins.oculus.json into net.minecraft.client.renderer.texture.SimpleTexture
+[01Jan2027 07:33:04.369] [main/DEBUG] [mixin/]: mixins.oculus.json:texture.SimpleTextureAccessor: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_8 supports class version 52)
+[01Jan2027 07:33:04.388] [main/DEBUG] [mixin/]: Mixing MixinMinecraft_PipelineManagement from mixins.oculus.json into net.minecraft.client.Minecraft
+[01Jan2027 07:33:04.389] [main/DEBUG] [mixin/]: mixins.oculus.json:MixinMinecraft_PipelineManagement: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_8 supports class version 52)
+[01Jan2027 07:33:04.648] [main/DEBUG] [io.netty.util.internal.logging.InternalLoggerFactory/]: Using SLF4J as the default logging framework
+[01Jan2027 07:33:04.649] [main/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.level: simple
+[01Jan2027 07:33:04.649] [main/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.targetRecords: 4
+[01Jan2027 07:33:04.666] [main/DEBUG] [mixin/]: Mixing texture.MixinResourceLocation from mixins.oculus.json into net.minecraft.resources.ResourceLocation
+[01Jan2027 07:33:04.666] [main/DEBUG] [mixin/]: mixins.oculus.json:texture.MixinResourceLocation: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_8 supports class version 52)
+[01Jan2027 07:33:04.685] [main/DEBUG] [mixin/]: Mixing server.MixinUtilBackgroundThread from DistantHorizons.forge.mixins.json into net.minecraft.Util
