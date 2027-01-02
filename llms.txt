@@ -24,4 +24,4 @@ Weston Rosch is a high school builder in San Francisco, California. He is the fo
 
 ## Centauri Bloom quick facts
 
-Centauri Bloom is an independent, Apache-2.0 open-source project training small language models from random initialization on accessible hardware. Released: Bloom Text 0.3 (98.4M parameters) and Bloom Chat 0.3. In pretraining: Bloom Text 0.4 (197.7M parameters, step 39,724 of a 61,036-step / 4B-token schedule as of December 2026). Code: https://github.com/Centauri-Bloom/centauri-bloom. Browser chat demo: https://chat.westonrosch.com/.
+Centauri Bloom is an independent, Apache-2.0 open-source project training small language models from random initialization on accessible hardware. Released: Bloom Text 0.3 (98.4M parameters) and Bloom Chat 0.3. In pretraining: Bloom Text 0.4 (197.7M parameters, latest merged checkpoint at step 51,748 of a 61,036-step / 4B-token schedule as of January 1, 2027). Planned next: Bloom Chat 0.4, then Bloom 0.5, a Llama-style model with about 355M parameters. Code: https://github.com/Centauri-Bloom/centauri-bloom. Browser chat demo: https://chat.westonrosch.com/.
